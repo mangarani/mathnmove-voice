@@ -1,0 +1,165 @@
+/* Class 7 simulations, loaded from GitHub Pages */
+(()=>{const{SIMS,sv,T}=window.MM_SIM;
+// --- Class 7 · Geometric Twins (congruence) — follows the textbook: superimpose, SSS, SAS, SSA ✗, ASA/AAS, RHS, AAA ✗, isosceles ---
+const TW=(()=>{const R=d=>d*Math.PI/180,D=r=>r*180/Math.PI,r1=v=>Math.round(v*10)/10;
+  const cen=p=>[p.reduce((t,q)=>t+q[0],0)/p.length,p.reduce((t,q)=>t+q[1],0)/p.length];
+  const tf=(p,ang,flip,dx,dy)=>{const c=cen(p),a=R(ang);return p.map(q=>{let x=q[0]-c[0],y=q[1]-c[1];if(flip)x=-x;return[c[0]+dx+x*Math.cos(a)-y*Math.sin(a),c[1]+dy+x*Math.sin(a)+y*Math.cos(a)];});};
+  const sss=(c,a,b)=>{const x=(b*b+c*c-a*a)/(2*c),y=Math.sqrt(Math.max(0,b*b-x*x));return[[0,0],[c,0],[x,y]];};
+  const len=(p,q)=>Math.hypot(p[0]-q[0],p[1]-q[1]);
+  const angAt=(p,i)=>{const a=p[i],b=p[(i+1)%p.length],c=p[(i+p.length-1)%p.length];let t=Math.abs(Math.atan2(b[1]-a[1],b[0]-a[0])-Math.atan2(c[1]-a[1],c[0]-a[0]));if(t>Math.PI)t=2*Math.PI-t;return D(t);};
+  // draw: shapes in cm coords, fitted into W×H
+  const draw=(shapes,extra,W,H)=>{W=W||400;H=H||230;const pts=[];shapes.forEach(s=>pts.push(...s.p));(extra||[]).forEach(e=>(e.pts||[]).forEach(q=>pts.push(q)));
+    const xs=pts.map(q=>q[0]),ys=pts.map(q=>q[1]),mnx=Math.min(...xs),mxx=Math.max(...xs),mny=Math.min(...ys),mxy=Math.max(...ys);
+    const k=Math.min(42,(W-60)/Math.max(.1,mxx-mnx),(H-50)/Math.max(.1,mxy-mny)),ox=(W-(mxx-mnx)*k)/2-mnx*k,oy=(H+(mxy-mny)*k)/2+mny*k;
+    const M=q=>[ox+q[0]*k,oy-q[1]*k],f=v=>Math.round(v*10)/10;let b='';
+    (extra||[]).forEach(e=>{if(e.t==='line'){const a=M(e.pts[0]),c=M(e.pts[1]);b+='<line x1="'+f(a[0])+'" y1="'+f(a[1])+'" x2="'+f(c[0])+'" y2="'+f(c[1])+'" stroke="'+(e.c||'#94a3b8')+'" stroke-width="'+(e.w||2)+'" '+(e.dash?'stroke-dasharray="6 5"':'')+'/>';}
+      if(e.t==='arc'){const c=M(e.c0),r=e.r*k;b+='<path d="M'+f(c[0]+r*Math.cos(R(e.a0)))+' '+f(c[1]-r*Math.sin(R(e.a0)))+' A'+f(r)+' '+f(r)+' 0 '+(e.a1-e.a0>180?1:0)+' 0 '+f(c[0]+r*Math.cos(R(e.a1)))+' '+f(c[1]-r*Math.sin(R(e.a1)))+'" fill="none" stroke="'+(e.col||'#a855f7')+'" stroke-width="2" stroke-dasharray="5 4"/>';}
+      if(e.t==='dot'){const a=M(e.pts[0]);b+='<circle cx="'+f(a[0])+'" cy="'+f(a[1])+'" r="4" fill="'+(e.c||'#111')+'"/>'+(e.n?T(f(a[0]+7),f(a[1]-7),e.n,'font-weight="900" font-size="14" fill="#14313a"'):'');}});
+    shapes.forEach(s=>{const P=s.p.map(M),c=cen(P);
+      b+='<polygon points="'+P.map(q=>f(q[0])+','+f(q[1])).join(' ')+'" fill="'+(s.fill||'rgba(59,130,246,.18)')+'" stroke="'+(s.stroke||'#2563eb')+'" stroke-width="3" '+(s.dash?'stroke-dasharray="7 5"':'')+' stroke-linejoin="round"/>';
+      P.forEach((q,i)=>{const n=(i+1)%P.length,m=[(q[0]+P[n][0])/2,(q[1]+P[n][1])/2],dx=P[n][0]-q[0],dy=P[n][1]-q[1],L=Math.hypot(dx,dy)||1,nx=-dy/L,ny=dx/L,sg=((m[0]-c[0])*nx+(m[1]-c[1])*ny)>0?1:-1;
+        if(s.ticks&&s.ticks[i]){const t=s.ticks[i];for(let j=0;j<t;j++){const o=(j-(t-1)/2)*6,px=m[0]+dx/L*o,py=m[1]+dy/L*o;b+='<line x1="'+f(px-nx*7)+'" y1="'+f(py-ny*7)+'" x2="'+f(px+nx*7)+'" y2="'+f(py+ny*7)+'" stroke="'+(s.stroke||'#2563eb')+'" stroke-width="2.5"/>';}}
+        if(s.sl&&s.sl[i])b+=T(f(m[0]+nx*sg*16),f(m[1]+ny*sg*16+5),s.sl[i],'text-anchor="middle" font-size="13" font-weight="800" fill="'+(s.slc&&s.slc[i]||'#334155')+'"');
+        if(s.n&&s.n[i]){const vx=q[0]-c[0],vy=q[1]-c[1],vl=Math.hypot(vx,vy)||1;b+=T(f(q[0]+vx/vl*14),f(q[1]+vy/vl*14+5),s.n[i],'text-anchor="middle" font-weight="900" font-size="15" fill="#14313a"');}
+        if(s.al&&s.al[i]){const vx=c[0]-q[0],vy=c[1]-q[1],vl=Math.hypot(vx,vy)||1,o=Math.min(30,vl*.45);b+=T(f(q[0]+vx/vl*o),f(q[1]+vy/vl*o+5),s.al[i],'text-anchor="middle" font-size="12.5" font-weight="800" fill="'+(s.alc&&s.alc[i]||'#16a34a')+'"');}
+        if(s.rt===i){const a=P[(i+1)%3],z=P[(i+2)%3],u=[(a[0]-q[0]),(a[1]-q[1])],w=[(z[0]-q[0]),(z[1]-q[1])],lu=Math.hypot(...u),lw=Math.hypot(...w),e=12;
+          b+='<path d="M'+f(q[0]+u[0]/lu*e)+' '+f(q[1]+u[1]/lu*e)+' L'+f(q[0]+u[0]/lu*e+w[0]/lw*e)+' '+f(q[1]+u[1]/lu*e+w[1]/lw*e)+' L'+f(q[0]+w[0]/lw*e)+' '+f(q[1]+w[1]/lw*e)+'" fill="none" stroke="#dc2626" stroke-width="2"/>';}});});
+    return sv(W,H,b);};
+  const ok=t=>'<b style="color:#16a34a">✓ '+t+'</b>',no=t=>'<b style="color:#dc2626">✗ '+t+'</b>';
+  const BLUE={fill:'rgba(59,130,246,.18)',stroke:'#2563eb'},ORG={fill:'rgba(249,115,22,.18)',stroke:'#ea580c'},GRN={fill:'rgba(34,197,94,.16)',stroke:'#16a34a'};
+  const sc=['#2563eb','#ea580c','#16a34a'];
+  return{R,D,r1,tf,sss,len,angAt,draw,ok,no,BLUE,ORG,GRN,sc};})();
+SIMS.twins={c:[{id:'m',l:'Explore (as in the textbook)',opts:['9.1 Superimpose','SSS','SAS','SSA ✗','ASA / AAS','RHS','AAA ✗','9.3 Isosceles'],v:0},
+  {id:'rot',l:'Rotate the twin (°)',min:0,max:360,s:15,v:90,show:V=>V.m===0},{id:'fl',l:'Flip the twin',opts:['Not flipped','Flipped'],v:1,show:V=>V.m===0},
+  {id:'c',l:V=>V.m===5?'Side QR (cm)':'Side AB (cm)',min:3,max:8,s:.5,v:6,show:V=>V.m>=1&&V.m<=5},
+  {id:'a',l:'Side BC (cm)',min:2,max:9,s:.5,v:5,show:V=>V.m===1||V.m===3},
+  {id:'h',l:'Hypotenuse PR (cm)',min:3,max:10,s:.5,v:8,show:V=>V.m===5},
+  {id:'b',l:'Side CA (cm)',min:2,max:9,s:.5,v:4,show:V=>V.m===1||V.m===2},
+  {id:'A',l:'Angle A (°)',min:20,max:140,s:5,v:50,show:V=>V.m>=2&&V.m<=4||V.m===6||V.m===7},
+  {id:'B',l:'Angle B (°)',min:20,max:120,s:5,v:60,show:V=>V.m===4||V.m===6},
+  {id:'sd',l:'Where is the equal side?',opts:['Between the angles (ASA)','Not between (AAS)'],v:0,show:V=>V.m===4},
+  {id:'k',l:'Size of the second triangle (×)',min:.5,max:2,s:.25,v:1.5,show:V=>V.m===6},
+  {id:'L',l:'Equal sides AB = AC (cm)',min:3,max:8,s:.5,v:5,show:V=>V.m===7}],
+ d:V=>{const{tf,sss,len,angAt,draw,ok,no,BLUE,ORG,GRN,r1,R}=TW;const m=V.m;
+  if(m===0){const P=[[0,0],[4,0],[1,3]],Q=tf(P,V.rot,V.fl,6.5,0),G=tf(P,0,0,6.5,0),fit=V.rot%360===0&&!V.fl;
+    return[draw([{p:P,...BLUE,n:['A','B','C'],ticks:[1,2,3]},{p:G,fill:'none',stroke:'#94a3b8',dash:1},{p:Q,...(fit?GRN:ORG),n:['X','Y','Z'],ticks:[1,2,3]}]),
+      fit?ok('The twin fits exactly over the outline: △ABC ≅ △XYZ')+' — same shape and same size. A→X, B→Y, C→Z.':'Rotate'+(V.fl?' and flip':'')+' the orange twin until it sits exactly on the dashed outline. Turning or flipping a figure does <b>not</b> change its shape or size, so it stays congruent.'];}
+  if(m===1){const c=V.c,a=V.a,b=V.b;if(a+b<=c||a+c<=b||b+c<=a)return[sv(400,70,T(10,30,'No triangle: any two sides must add to more than the third','font-size="15" fill="#dc2626" font-weight="800"')+T(10,55,a+' + '+b+' = '+(a+b)+(a+b<=c?' ≤ '+c:''),'font-size="14" fill="#334155"')),''];
+    const P=sss(c,a,b),F=[P[0],P[1],[P[2][0],-P[2][1]]];
+    return[draw([{p:P,...BLUE,n:['A','B','E'],sl:[c+' cm',a+' cm',b+' cm'],ticks:[0,2,1]},{p:F,...ORG,n:['','','F'],ticks:[0,2,1]}],[{t:'arc',c0:P[0],r:b,a0:-80,a1:80,col:'#a855f7'},{t:'arc',c0:P[1],r:a,a0:100,a1:260,col:'#a855f7'}]),
+      'Arcs of '+b+' cm from A and '+a+' cm from B meet at E (above) and F (below). △ABE and △ABF have the same three sides, and one is just the other flipped over AB. '+ok('SSS: same sidelengths → congruent')];}
+  if(m===2){const c=V.c,b=V.b,A=V.A,P=[[0,0],[c,0],[b*Math.cos(R(A)),b*Math.sin(R(A))]],a=r1(len(P[1],P[2])),Q=tf(P,40,0,c+4,0);
+    return[draw([{p:P,...BLUE,n:['A','B','C'],sl:[c+'',' ',b+''],al:[A+'°'],ticks:[1,0,2]},{p:Q,...ORG,n:['X','Y','Z'],al:[A+'°'],ticks:[1,0,2]}]),
+      'AB = XY = '+c+' cm, AC = XZ = '+b+' cm and the angle <b>between</b> them ∠A = ∠X = '+A+'°. Only one triangle can be drawn, so BC = YZ ≈ '+a+' cm automatically. '+ok('SAS → △ABC ≅ △XYZ')];}
+  if(m===3){const c=V.c,a=V.a,A=V.A,h=c*Math.sin(R(A)),ux=Math.cos(R(A)),uy=Math.sin(R(A)),pr=c*ux,ex=[{t:'line',pts:[[0,0],[ux*(c+a+1),uy*(c+a+1)]],dash:1},{t:'arc',c0:[c,0],r:a,a0:60,a1:240,col:'#a855f7'}];
+    if(a<h-1e-9)return[draw([{p:[[0,0],[c,0],[ux*c,uy*c]],fill:'none',stroke:'#cbd5e1',dash:1,n:['A','B','']}],ex),'BC = '+a+' cm is too short: the arc from B does not reach the ray from A. No triangle.'];
+    const d=Math.sqrt(Math.max(0,a*a-h*h)),t1=pr-d,t2=pr+d,C1=[ux*t1,uy*t1],C2=[ux*t2,uy*t2];
+    if(t1>0.05&&Math.abs(d)>1e-6)return[draw([{p:[[0,0],[c,0],C2],...BLUE,n:['A','B','C₁'],sl:[c+'',a+'',''],al:[A+'°']},{p:[[0,0],[c,0],C1],...ORG,n:['','','C₂'],sl:['',a+'','']}],ex),
+      'AB = '+c+' cm, BC = '+a+' cm, ∠A = '+A+'°. The angle is <b>not between</b> the two sides. The arc from B cuts the ray twice, giving two <b>different</b> triangles ABC₁ and ABC₂. '+no('SSA does not guarantee congruence')];
+    return[draw([{p:[[0,0],[c,0],C2],...BLUE,n:['A','B','C'],sl:[c+'',a+'',''],al:[A+'°']}],ex),'Here the arc meets the ray only once, so only one triangle is possible. This happens in special cases (e.g. RHS). In general '+no('SSA is NOT a congruence rule')];}
+  if(m===4){const A=V.A,B=V.B,C=180-A-B;if(C<=0)return[sv(400,60,T(10,35,'∠A + ∠B must be less than 180°','font-size="16" fill="#dc2626" font-weight="800"')),''];
+    const s=V.c,AB=V.sd?s*Math.sin(R(C))/Math.sin(R(A)):s,P=[[0,0],[AB,0],[0,0]];const AC=AB*Math.sin(R(B))/Math.sin(R(C));P[2]=[AC*Math.cos(R(A)),AC*Math.sin(R(A))];const Q=tf(P,-30,0,AB+3.5,0),sl=V.sd?['',s+' cm','']:[s+' cm','',''],tk=V.sd?[0,1,0]:[1,0,0];
+    return[draw([{p:P,...BLUE,n:['A','B','C'],al:[A+'°',B+'°',C+'°'],alc:['#16a34a','#16a34a','#94a3b8'],sl,ticks:tk},{p:Q,...ORG,n:['X','Y','Z'],al:[A+'°',B+'°',C+'°'],alc:['#16a34a','#16a34a','#94a3b8'],ticks:tk}]),
+      V.sd?'∠A = ∠X = '+A+'°, ∠B = ∠Y = '+B+'° and the side BC = YZ = '+s+' cm is <b>not between</b> them. The third angle is 180 − ('+A+' + '+B+') = '+C+'° in both, so ∠C = ∠Z and the side lies between ∠B and ∠C → it becomes ASA. '+ok('AAS → △ABC ≅ △XYZ')
+      :'∠A = ∠X = '+A+'°, ∠B = ∠Y = '+B+'° and the side AB = XY = '+s+' cm <b>between</b> them. The two arms meet at only one point C. '+ok('ASA → △ABC ≅ △XYZ')];}
+  if(m===5){const s=V.c,h=V.h;if(h<=s)return[sv(400,70,T(10,30,'The hypotenuse must be the longest side!','font-size="16" fill="#dc2626" font-weight="800"')+T(10,55,'Make PR longer than QR = '+s+' cm','font-size="14" fill="#334155"')),''];
+    const p=Math.sqrt(h*h-s*s),P=[[0,0],[s,0],[0,p]],P2=[[0,0],[s,0],[0,-p]];
+    return[draw([{p:P,...BLUE,n:['Q','R','P'],sl:[s+' cm',h+' cm (hyp)',''],rt:0,ticks:[1,2,0]},{p:P2,...ORG,n:['','',"P'"],rt:0,ticks:[1,2,0]}],[{t:'line',pts:[[0,-p-1],[0,p+1]],dash:1,c:'#64748b'},{t:'arc',c0:[s,0],r:h,a0:80,a1:280,col:'#a855f7'}]),
+      'Step 1: QR = '+s+' cm. Step 2: line l ⟂ QR at Q. Step 3: arc of '+h+' cm from R cuts l at P (and at P′ below). △PQR and △P′QR are mirror images, so they are congruent; PQ = √('+h+'² − '+s+'²) ≈ '+r1(p)+' cm. '+ok('RHS: Right angle, Hypotenuse, Side → congruent')];}
+  if(m===6){const A=V.A,B=V.B,C=180-A-B;if(C<=0)return[sv(400,60,T(10,35,'∠A + ∠B must be less than 180°','font-size="16" fill="#dc2626" font-weight="800"')),''];
+    const mk=c=>{const b=c*Math.sin(R(B))/Math.sin(R(C));return[[0,0],[c,0],[b*Math.cos(R(A)),b*Math.sin(R(A))]];},P=mk(3),Q=mk(3*V.k).map(q=>[q[0]+5,q[1]]);
+    return[draw([{p:P,...BLUE,n:['A','B','C'],al:[A+'°',B+'°',C+'°']},{p:Q,...ORG,n:['X','Y','Z'],al:[A+'°',B+'°',C+'°']}]),
+      'All three angles are equal ('+A+'°, '+B+'°, '+C+'°), but '+(V.k===1?'here the sizes happen to match. Change the size slider:':'the triangles have different sizes.')+' Same shape is not enough. '+no('AAA is NOT a congruence rule')];}
+  const A=V.A,L=V.L,Bc=r1((180-A)/2),hx=L*Math.sin(R(A/2)),hy=L*Math.cos(R(A/2)),P=[[0,hy],[-hx,0],[hx,0]],Dp=[0,0];
+  return[draw([{p:[P[0],P[1],Dp],...BLUE,n:['A','B','D'],al:['',Bc+'°',''],rt:2,ticks:[1,0,0]},{p:[P[0],Dp,P[2]],...ORG,n:['','','C'],al:['','',Bc+'°'],rt:1,ticks:[0,0,1]}]),
+    'AB = AC = '+L+' cm, ∠A = '+A+'°. Draw the altitude AD ⟂ BC. In △ADB and △ADC: AB = AC, ∠ADB = ∠ADC = 90°, AD is common → RHS, so △ADB ≅ △ADC and <b>∠B = ∠C</b> = (180 − '+A+') ÷ 2 = <b>'+Bc+'°</b>. Angles opposite equal sides are equal.'+(A===60?' '+ok('∠A = 60° → equilateral: all angles 60°'):'')];}};
+
+
+// --- Class 7 Ch 1 · Large Numbers Around Us (follows the textbook activities) ---
+SIMS.lakhs=(()=>{const fI=x=>x.toLocaleString('en-IN'),fA=x=>x.toLocaleString('en-US');
+ const amW=n=>{const b=Math.floor(n/1e9),m=Math.floor(n%1e9/1e6),t=Math.floor(n%1e6/1e3),r=n%1e3;return [b?b+' billion':'',m?m+' million':'',t?t+' thousand':'',r?r:''].filter(Boolean).join(' ')||'0';};
+ const inW=n=>{const a=Math.floor(n/1e9),c=Math.floor(n%1e9/1e7),l=Math.floor(n%1e7/1e5),t=Math.floor(n%1e5/1e3),r=n%1e3;return [a?a+' arab':'',c?c+' crore':'',l?l+' lakh':'',t?t+' thousand':'',r?r:''].filter(Boolean).join(' ')||'0';};
+ const bar=(items,mx,W)=>{let b='';const bw=Math.min(70,(W-40)/items.length-14);items.forEach((it,i)=>{const h=Math.max(2,150*it.v/mx),x=30+i*(bw+14);b+='<rect x="'+x+'" y="'+(175-h)+'" width="'+bw+'" height="'+h+'" rx="6" fill="'+it.c+'"/>'+T(x+bw/2,168-h,it.t,'text-anchor="middle" font-size="12" font-weight="800"')+T(x+bw/2,192,it.n,'text-anchor="middle" font-size="11"');});return b;};
+ const NB=[67285183,49999800,84736512,20549870],SUMS=[[463128,419682,1],[1463128,490020,-1]];
+ const SC=[['1 lakh buses × 50 people',100000,50,12442373,'Population of Mumbai'],['5000 Titanic ships × 2500',5000,2500,12442373,'Population of Mumbai'],['100 km a day × 365 × 10 years',36500,10,384400,'Earth to Moon (km)'],['1000 km a day × 365 × 100 years',365000,100,149600000,'Earth to Sun (km)'],['1 lakh sheets × 5 g',100000,5,50000,'50 kg — about what a child can lift (g)'],['250 babies × 60 min × 24 h',15000,24,1000000,'One million'],['1 coin a second × 86,400 s',86400,1,1000000,'One million coins']];
+ const BK=[100000,1000000,10000000,100000000,1000000000,9876501234,1278830];
+ return{c:[{id:'m',l:'Explore (as in the textbook)',opts:['1.1 How big is a lakh?','1.2 Land of Tens','1.3 Indian ↔ American','1.4 Nearest neighbours','1.4 Estimate','1.6 Did you ever wonder?'],v:0},
+  {id:'pd',l:'Rice varieties eaten each day',opts:['1','2','3'],v:0,show:V=>V.m===0},{id:'y',l:'Years',min:1,max:100,v:100,show:V=>V.m===0},
+  {id:'btn',l:'Calculator',opts:['Tedious Tens (+10)','Handy Hundreds (+100)','Thoughtful Thousands (+1000)','Systematic Sippy (fewest clicks)'],v:3,show:V=>V.m===1},
+  {id:'n',l:'Number to show',min:10,max:1000000,s:1,v:5072,show:V=>V.m===1},
+  {id:'bk',l:'Number',opts:['1 lakh','10 lakh','1 crore','10 crore','1 arab','9876501234','12,78,830'],v:5,show:V=>V.m===2},
+  {id:'nb',l:'Number',opts:['6,72,85,183','4,99,99,800','8,47,36,512','2,05,49,870'],v:0,show:V=>V.m===3},
+  {id:'es',l:'Expression',opts:['4,63,128 + 4,19,682','14,63,128 − 4,90,020'],v:0,show:V=>V.m===4},
+  {id:'sc',l:'Question',opts:['Mumbai in buses?','Mumbai in Titanics?','Reach the Moon?','Reach the Sun?','Lift 1 lakh sheets?','A million babies a day?','Count a million coins?'],v:0,show:V=>V.m===5}],
+ d:V=>{const m=V.m;
+  if(m===0){const per=V.pd+1,t=per*365*V.y,ok=t>=100000;
+   return[sv(400,200,bar([{n:per+' a day × '+V.y+' yr',v:t,t:fI(t),c:ok?'#22c55e':'#3b82f6'},{n:'1 lakh',v:100000,t:'1,00,000',c:'#f59e0b'}],Math.max(t,100000),400)),
+    per+' variet'+(per>1?'ies':'y')+' a day × 365 days × '+V.y+' years = <b>'+fI(t)+'</b>. '+(ok?'<b style="color:#16a34a">That reaches one lakh!</b>':'Still '+fI(100000-t)+' short of one lakh.')+' (1 lakh days ≈ 274 years.)'];}
+  if(m===1){const n=V.n,st=[10,100,1000][V.btn];
+   if(V.btn<3){const ok=n%st===0;return[sv(400,120,T(200,50,ok?'+'+fI(st)+' × '+fI(n/st):'Cannot show '+fI(n),'text-anchor="middle" font-size="26" font-weight="900" fill="'+(ok?'#0f6e78':'#dc2626')+'"')+T(200,90,ok?'= '+fI(n):'(it is not a multiple of '+fI(st)+')','text-anchor="middle" font-size="18" font-weight="800"')),
+     ok?'Press <b>+'+fI(st)+'</b> <b>'+fI(n/st)+'</b> times to show '+fI(n)+'. '+(st===10?'1 lakh needs 10,000 presses.':st===100?'1 lakh needs 1,000 presses.':'1 lakh needs 100 presses.'):'This calculator can only make multiples of '+fI(st)+'. Try Systematic Sippy.'];}
+   const P=[[1000000,'+10,00,000'],[100000,'+1,00,000'],[10000,'+10,000'],[1000,'+1,000'],[100,'+100'],[10,'+10'],[1,'+1']];let r=n,b='',tot=0,ex=[];
+   P.forEach(([v,l],i)=>{const k=Math.floor(r/v);r-=k*v;tot+=k;if(k)ex.push(k+' × '+fI(v));const y=14+i*24;b+=T(10,y+12,l,'font-size="13" font-weight="800"')+'<rect x="110" y="'+y+'" width="'+Math.max(0,k*26)+'" height="18" rx="4" fill="'+(k?'#22c55e':'#e2e8f0')+'"/>'+T(120+k*26,y+14,k,'font-size="13" font-weight="800"');});
+   return[sv(400,186,b),'Fewest clicks for <b>'+fI(n)+'</b>: '+ex.join(' + ')+' → <b>'+tot+' clicks</b>. The number of clicks on each button is just the digit in that place, so the fewest clicks = sum of the digits.'];}
+  if(m===2){const n=BK[V.bk],I=fI(n),A=fA(n);
+   return[sv(400,130,T(10,32,'Indian','font-size="12" fill="#0f6e78" font-weight="800"')+T(10,62,I,'font-size="28" font-weight="900" fill="#0f6e78"')+T(10,92,'American','font-size="12" fill="#7c3aed" font-weight="800"')+T(10,122,A,'font-size="28" font-weight="900" fill="#7c3aed"')),
+    '<b>Indian:</b> '+I+' — '+inW(n)+(n===9876501234?' (or 987 crore 65 lakh 1 thousand 234)':'')+'<br><b>American:</b> '+A+' — '+amW(n)+'<br>Indian commas: 3 digits from the right, then every 2. American: every 3. 1 lakh = 5 zeros, 1 crore = 7 zeros, 1 arab = 9 zeros.'];}
+  if(m===3){const n=NB[V.nb],R=[[1000,'thousand'],[10000,'ten thousand'],[100000,'lakh'],[1000000,'ten lakh'],[10000000,'crore']];let b='';
+   R.forEach(([u,l],i)=>{const r=Math.round(n/u)*u,y=20+i*34;b+=T(10,y+12,'Nearest '+l,'font-size="13"')+T(390,y+12,fI(r),'text-anchor="end" font-size="17" font-weight="900" fill="#0f6e78"')+'<line x1="10" y1="'+(y+22)+'" x2="390" y2="'+(y+22)+'" stroke="#e2e8f0"/>';});
+   return[sv(400,190,b),'The five nearest neighbours of <b>'+fI(n)+'</b>. For each, look at the next digit to the right: 5 or more → round up, less than 5 → round down.'+(V.nb===1?' Here all five are 5,00,00,000! Any number from 4,99,99,500 to 5,00,00,499 works.':'')];}
+  if(m===4){const[a,c,sg]=SUMS[V.es],ex=a+sg*c,lo=Math.floor(ex/100000)*100000,hi=lo+100000,X=x=>45+310*(x-lo)/100000,px=X(ex);
+   const b='<line x1="20" y1="70" x2="380" y2="70" stroke="#14313a" stroke-width="2"/>'+[lo,lo+50000,hi].map(v=>'<line x1="'+X(v)+'" y1="62" x2="'+X(v)+'" y2="78" stroke="#14313a" stroke-width="2"/>'+T(X(v),98,fI(v),'text-anchor="middle" font-size="11" font-weight="800"')).join('')+'<circle cx="'+px+'" cy="70" r="7" fill="#dc2626"/>'+T(px,50,fI(ex),'text-anchor="middle" font-size="14" font-weight="900" fill="#dc2626"');
+   const near=ex-lo<hi-ex?lo:hi;
+   return[sv(400,110,b),fI(a)+(sg>0?' + ':' − ')+fI(c)+' = <b>'+fI(ex)+'</b>. It lies between '+fI(lo)+' and '+fI(hi)+', '+(ex>lo+50000?'more':'less')+' than '+fI(lo+50000)+', and is closer to <b>'+fI(near)+'</b>. '+(sg>0?'Hasantika (near 8 lakh, more) and Srestha (near 9 lakh, less) are both right; Srestha is closer.':'Hasantika (near 10 lakh, less) and Srestha (near 9 lakh, more) are both right; Hasantika is closer.')];}
+  const[q,x,k,t,tl]=SC[V.sc],v=x*k,ok=v>=t;
+  return[sv(400,200,bar([{n:'We get',v,t:fI(v),c:ok?'#22c55e':'#3b82f6'},{n:tl.split(' (')[0].slice(0,22),v:t,t:fI(t),c:'#f59e0b'}],Math.max(v,t),400)),
+   q+' = <b>'+fI(v)+'</b>'+' compared with '+tl+' = <b>'+fI(t)+'</b>. '+(ok?'<b style="color:#16a34a">Yes!</b>':'<b style="color:#dc2626">No.</b>')+' Work in stages: per day → per year → many years.'];}};})();
+
+
+// --- Class 7 Ch 2 · Arithmetic Expressions (follows the textbook) ---
+SIMS.exprs=(()=>{const CMP=[['1023 + 125','1022 + 128',1023,125,1022,128,1],['113 − 25','112 − 24',113,25,112,24,-1],['245 + 289','246 + 285',245,289,246,285,1],['364 + 587','363 + 589',364,587,363,589,1],['124 + 245','129 + 245',124,245,129,245,1]];
+ const TE=[['30 + 5 × 4',[['30',30],['5 × 4',20]],'Mallesh has 30 marbles; Arun brings 5 bags of 4. Multiply inside the term first, then add the terms. (Purna added first and got 140 — wrong.)'],
+  ['(30 + 5) × 4',[['(30 + 5) × 4',140]],'With brackets, the whole bracket is one term: 35 × 4 = 140. Brackets change the meaning!'],
+  ['100 − (15 + 56)',[['100',100],['−(15 + 56)',-71]],'Irfan pays ₹100 for biscuits ₹15 and dal ₹56. The bracket is worked out first: change = ₹29.'],
+  ['4 × 23 + 5',[['4 × 23',92],['5',5]],'Four dosas at ₹23 each and a ₹5 tip: two terms, 92 and 5.'],
+  ['6 × 5 + 3',[['6 × 5',30],['3',3]],'Fire in the mountain: 33 children in groups of 5 → 6 groups and 3 children out.'],
+  ['4 + 100 ÷ 2',[['4',4],['100 ÷ 2',50]],'Raghu had 4 packets and packs 100 kg into 2 kg packets: 4 + 50 = 54 packets.'],
+  ['13 − 2 + 6',[['13',13],['−2',-2],['6',6]],'Subtraction is adding the inverse: 13 + (−2) + 6. Terms: 13, −2, 6.']];
+ const RB=[['200 − (40 + 3)','200 − 40 − 3',[0,1],157],['100 − (15 + 56)','100 − 15 − 56',[0,1],29],['500 − (250 − 100)','500 − 250 + 100',[0,1],350],['28 + (35 − 10)','28 + 35 − 10',[],53]];
+ const TK=[['(−7) + 10 + (−11)',[-7,10,-11]],['10 + (−11) + (−7)',[10,-11,-7]],['(−11) + (−7) + 10',[-11,-7,10]],['6 + (−4)  (Madhu’s drone)',[6,-4]],['(−4) + 6',[-4,6]]];
+ const col=['#2563eb','#ea580c','#16a34a'],fI=x=>x.toLocaleString('en-IN');
+ const barW=(v,mx)=>Math.max(4,300*v/mx);
+ return{c:[{id:'m',l:'Explore (as in the textbook)',opts:['2.1.1 Compare','2.2 Terms','2.2.3 Swap & group','Removing brackets','2.2.6 Tinker the terms','Distributive property'],v:0},
+  {id:'cp',l:'Which is greater?',opts:CMP.map(x=>x[0]+' ? '+x[1]),v:0,show:V=>V.m===0},
+  {id:'te',l:'Expression',opts:TE.map(x=>x[0]),v:0,show:V=>V.m===1},
+  {id:'tk',l:'Order of the terms',opts:TK.map(x=>x[0]),v:0,show:V=>V.m===2},
+  {id:'rb',l:'Expression',opts:RB.map(x=>x[0]),v:0,show:V=>V.m===3},
+  {id:'da',l:'Change the first term (53) by',min:-3,max:3,v:1,show:V=>V.m===4},{id:'db',l:'Change the second term (−16) by',min:-3,max:3,v:0,show:V=>V.m===4},
+  {id:'r1',l:'Rows of scouts',min:1,max:8,v:4,show:V=>V.m===5},{id:'r2',l:'Rows of guides',min:1,max:8,v:3,show:V=>V.m===5},{id:'n',l:'Children in each row',min:2,max:9,v:5,show:V=>V.m===5}],
+ d:V=>{const m=V.m;
+  if(m===0){const[e1,e2,a,b,c,d,sg]=CMP[V.cp],v1=a+sg*b,v2=c+sg*d,rel=v1>v2?'>':v1<v2?'<':'=',ba=Math.min(a,c),bb=Math.min(b,d);
+   const blk=(x,y,w,t,f)=>'<rect x="'+x+'" y="'+y+'" width="'+w+'" height="26" rx="6" fill="'+f+'"/>'+T(x+w/2,y+18,t,'text-anchor="middle" font-size="13" font-weight="800"');
+   const row=(y,nm,x0,ch)=>{let h=T(8,y+18,nm,'font-size="13" font-weight="800"'),x=56;h+=blk(x,y,130,fI(ba),'#bfdbfe');x+=132;if(x0>ba){h+=blk(x,y,34,'+'+(x0-ba),'#60a5fa');x+=36;}
+     h+=T(x+8,y+19,sg>0?'+':'−','text-anchor="middle" font-size="18" font-weight="900"');x+=18;h+=blk(x,y,110,fI(bb),sg>0?'#bbf7d0':'#fecaca');x+=112;if(ch>bb)h+=blk(x,y,34,'+'+(ch-bb),sg>0?'#4ade80':'#f87171');return h;};
+   const why=sg>0?'Raja starts with '+(a>c?(a-c)+' more':a<c?(c-a)+' fewer':'the same')+'; '+(b>d?'he gets '+(b-d)+' more':b<d?'Joy gets '+(d-b)+' more':'they get the same')+'.':'Raja has '+(a-c)+' more but also loses '+(b-d)+' more.';
+   return[sv(400,84,row(8,'Raja',a,b)+row(48,'Joy',c,d)),'<b>'+e1+' '+rel+' '+e2+'</b>. Only the extra parts (darker) are different. '+why+' No need to work out the totals!'];}
+  if(m===1){const[ex,ts,story]=TE[V.te];let b='',x=10;const w=380/ts.length-14;
+   ts.forEach(([t,v],i)=>{b+='<rect x="'+x+'" y="20" width="'+w+'" height="46" rx="10" fill="none" stroke="'+col[i%3]+'" stroke-width="3"/>'+T(x+w/2,49,t,'text-anchor="middle" font-size="16" font-weight="800" fill="'+col[i%3]+'"')+T(x+w/2,92,'= '+v,'text-anchor="middle" font-size="16" font-weight="900"');if(i<ts.length-1)b+=T(x+w+7,49,'+','text-anchor="middle" font-size="20" font-weight="900"');x+=w+14;});
+   const tot=ts.reduce((s,t)=>s+t[1],0);b+=T(200,124,'Sum of terms = '+tot,'text-anchor="middle" font-size="18" font-weight="900" fill="#0f6e78"');
+   return[sv(400,136,b),'<b>'+ex+' = '+tot+'</b>. Terms are the parts joined by +. '+story];}
+  if(m===2){const ts=TK[V.tk][1];let b='',y=12;const neg=ts.reduce((s,t)=>s+(t<0?-t:0),0),pos=ts.reduce((s,t)=>s+(t>0?t:0),0),pairs=Math.min(neg,pos);let pz=pairs,nz=pairs;
+   ts.forEach((t,i)=>{b+=T(10,y+17,(t>0?'+':'−')+Math.abs(t),'font-size="14" font-weight="900" fill="'+(t>0?'#16a34a':'#dc2626')+'"');for(let k=0;k<Math.abs(t);k++){let z=false;if(t>0&&pz>0){pz--;z=true;}if(t<0&&nz>0){nz--;z=true;}b+='<circle cx="'+(58+k*27)+'" cy="'+(y+12)+'" r="11" fill="'+(t>0?'#22c55e':'#ef4444')+'" opacity="'+(z?.3:1)+'"/>'+T(58+k*27,y+17,t>0?'+':'−','text-anchor="middle" font-size="14" font-weight="900" fill="#fff"');}y+=32;});
+   const s=ts.reduce((a,c)=>a+c,0);
+   return[sv(400,y+4,b),'Faded tokens are <b>zero pairs</b> (+1 and −1 cancel). What is left: <b>'+String(s).replace('-','−')+'</b>. Change the order — the answer stays '+String(s).replace('-','−')+'. Swapping (commutative) and grouping (associative) do not change a sum.'];}
+  if(m===3){const[e1,e2,fl,v]=RB[V.rb];const p=e2.split(' ');let b=T(200,34,e1,'text-anchor="middle" font-size="24" font-weight="900" fill="#2563eb"')+T(200,64,'=','text-anchor="middle" font-size="20" font-weight="900"');
+   let x=200-p.length*17,s='';p.forEach((w,i)=>{const sgn=i%2===1,k=(i-1)/2,red=sgn&&fl.includes(k);s+='<tspan fill="'+(red?'#dc2626':'#14313a')+'">'+w+' </tspan>';});
+   b+='<text x="200" y="96" text-anchor="middle" font-size="24" font-weight="900">'+s+'</text>'+T(200,128,'= '+v,'text-anchor="middle" font-size="22" font-weight="900" fill="#16a34a"');
+   return[sv(400,140,b),fl.length?'A <b>minus sign before the bracket</b>: removing the bracket <b style="color:#dc2626">changes the signs</b> of the terms inside. Both forms give '+v+'.':'A <b>plus sign before the bracket</b>: the signs inside stay the same. Both forms give '+v+'.'];}
+  if(m===4){const a=53+V.da,b2=-16+V.db,v=a+b2,ch=V.da+V.db;
+   return[sv(400,110,T(200,40,'53 + (−16) = 37','text-anchor="middle" font-size="22" font-weight="800" fill="#64748b"')+T(200,86,a+' + ('+String(b2).replace('-','−')+') = '+v,'text-anchor="middle" font-size="28" font-weight="900" fill="#0f6e78"')),
+    (V.da?'The first term is '+Math.abs(V.da)+(V.da>0?' more':' less')+'. ':'')+(V.db?'The second term is '+Math.abs(V.db)+(V.db>0?' more':' less')+'. ':'')+'So the value is '+(ch===0?'the same, 37':Math.abs(ch)+(ch>0?' more':' less')+' than 37 = <b>'+v+'</b>')+'. No need to add again!'];}
+  const r1=V.r1,r2=V.r2,n=V.n;let b='';for(let r=0;r<r1+r2;r++)for(let c=0;c<n;c++)b+='<circle cx="'+(30+c*30)+'" cy="'+(16+r*20)+'" r="8" fill="'+(r<r1?'#3b82f6':'#ec4899')+'"/>';
+  b+=T(310,16+(r1-1)*10+4,r1+' × '+n+' = '+r1*n,'font-size="13" font-weight="800" fill="#2563eb"')+T(310,16+(r1+(r2-1)/2)*20+4,r2+' × '+n+' = '+r2*n,'font-size="13" font-weight="800" fill="#db2777"');
+  return[sv(400,24+(r1+r2)*20,b),'Scouts '+r1+' × '+n+' + guides '+r2+' × '+n+' = '+(r1*n)+' + '+(r2*n)+' = <b>'+(r1+r2)*n+'</b>. Or count rows first: ('+r1+' + '+r2+') × '+n+' = <b>'+(r1+r2)*n+'</b>. The multiple of a sum = the sum of the multiples (distributive property). Quick trick: 97 × 25 = 100 × 25 − 3 × 25 = 2425.'];}};})();
+
+})();
