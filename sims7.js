@@ -855,6 +855,71 @@ GEN.c6c=function(){const t=(window.__TS?pick(window.__TS):pick([0,2,3,4,5,6,7,8,
  const i=rand(4,8),a=SQ[6][1](i),b=SQ[6][1](i+1);return mkQ('Virahanka numbers: <b>…, '+a+', '+b+', ?</b>',a+b,[a*2,b+1,b*2,a+b+1],'Each Virahanka number is the sum of the two before it: '+a+' + '+b+' = '+(a+b)+'.',a+' + '+b+' = '+(a+b));};
 })();
 
+
+// --- Class 6 Sem 1 · Ch 2 · Lines and Angles: points, segments, lines, rays, angles, degrees, clock, straight line ---
+(()=>{const{SIMS,sv,T}=window.MM_SIM;if(!SIMS)return;
+ const R=Math.PI/180,P=(cx,cy,r,a)=>[cx+r*Math.cos(-a*R),cy+r*Math.sin(-a*R)];
+ const ln=(a,b,c,w,ex)=>'<line x1="'+a[0]+'" y1="'+a[1]+'" x2="'+b[0]+'" y2="'+b[1]+'" stroke="'+c+'" stroke-width="'+(w||4)+'" stroke-linecap="round" '+(ex||'')+'/>';
+ const dt=(p,c,r)=>'<circle cx="'+p[0]+'" cy="'+p[1]+'" r="'+(r||6)+'" fill="'+(c||'#14313a')+'"/>';
+ const lb=(p,s,c)=>T(p[0],p[1],s,'text-anchor="middle" font-size="16" font-weight="800" fill="'+(c||'#14313a')+'"');
+ const arc=(cx,cy,r,a1,a2,c)=>{const s=P(cx,cy,r,a1),e=P(cx,cy,r,a2),big=(a2-a1)>180?1:0;return '<path d="M'+cx+','+cy+' L'+s[0]+','+s[1]+' A'+r+','+r+' 0 '+big+' 0 '+e[0]+','+e[1]+' Z" fill="'+c+'" opacity=".35"/>';};
+ const arr='<defs><marker id="ah6" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#1d4ed8"/></marker></defs>';
+ const cap=s=>T(200,222,s,'text-anchor="middle" font-size="15" font-weight="900" fill="#14313a"');
+ const typ=d=>d<90?'acute':d===90?'right':d<180?'obtuse':d===180?'straight':d<360?'reflex':'full turn';
+ const TC={acute:'#10b981',right:'#f59e0b',obtuse:'#3a86ff',straight:'#8b5cf6',reflex:'#ec4899','full turn':'#ef4444'};
+ const NL=['point','line segment','line','ray'];
+ SIMS.lines2={c:[{id:'m',l:'Explore (as in the textbook)',opts:['2.1–2.4 Point, segment, line, ray','2.5–2.11 Angle and its measure','Clock angles (Figure it Out 2.7)','Angles on a straight line','Lines through points'],v:1},
+  {id:'f',l:'Figure',opts:['Point','Line segment','Line','Ray'],v:3,show:V=>V.m===0},
+  {id:'a',l:'Turn the arm (degrees)',min:0,max:360,s:5,v:60,show:V=>V.m===1},
+  {id:'h',l:'Time (o’clock)',min:1,max:12,v:2,show:V=>V.m===2},
+  {id:'x',l:'∠TER (degrees)',min:10,max:170,s:5,v:80,show:V=>V.m===3},
+  {id:'n',l:'Number of points (no three on one line)',min:2,max:6,v:4,show:V=>V.m===4}],
+ d:V=>{let b=arr,info='';
+  if(V.m===0){const A=[110,110],B=[290,110];
+   if(V.f===0){b+=dt([200,110],'#ef4444',7)+lb([200,90],'P');info='A point shows an exact place. It has no length, breadth or height. Name it with a capital letter: point P.';b+=cap('Point P');}
+   if(V.f===1){b+=ln(A,B,'#1d4ed8')+dt(A)+dt(B)+lb([110,90],'A')+lb([290,90],'B');info='A line segment is the shortest path from A to B. It has two end points: segment AB (or BA).';b+=cap('Line segment AB: 2 end points');}
+   if(V.f===2){b+=ln([40,110],[360,110],'#1d4ed8',4,'marker-start="url(#ah6)" marker-end="url(#ah6)"')+dt(A)+dt(B)+lb([110,90],'A')+lb([290,90],'B');info='A line goes on forever in both directions. Only one line passes through two points A and B.';b+=cap('Line AB: no end points');}
+   if(V.f===3){b+=ln(A,[360,110],'#1d4ed8',4,'marker-end="url(#ah6)"')+dt(A)+dt(B)+lb([110,90],'A')+lb([290,90],'P');info='A ray starts at one point and goes on endlessly in one direction, like sun rays. Ray AP starts at A.';b+=cap('Ray AP: 1 starting point');}
+   return [sv(400,232,b),'<p>'+info+'</p>'];}
+  if(V.m===1){const a=V.a,O=[200,110],t=typ(a),c=TC[t];if(a>0)b+=arc(200,110,32,0,Math.min(a,359.9),c);b+=ln(O,P(200,110,85,0),'#14313a')+ln(O,P(200,110,85,a),c)+dt(O)+lb(P(200,116,22,a/2+180),'O')+lb(P(200,116,98,-5),'A')+lb(P(200,116,98,a+5),'B');
+   const fr=a===90?' = quarter turn':a===180?' = half turn':a===270?' = three-quarter turn':a===360?' = full turn':'';
+   return [sv(400,232,b+cap('∠AOB = '+a+'° · '+t+fr)),'<p>Acute: less than 90° · Right: 90° · Obtuse: between 90° and 180° · Straight: 180° · Reflex: between 180° and 360° · Full turn: 360°.</p>'];}
+  if(V.m===2){const C=[200,110],h=V.h,ang=h*30,sm=Math.min(ang,360-ang);b+='<circle cx="200" cy="110" r="92" fill="#fff" stroke="#14313a" stroke-width="4"/>';
+   for(let i=1;i<=12;i++){const p=P(200,110,76,90-i*30);b+=T(p[0],p[1]+5,i,'text-anchor="middle" font-size="14" font-weight="800" fill="#475569"');}
+   b+=ang<=180?arc(200,110,40,90-ang,90,TC[typ(sm)]):arc(200,110,40,90,450-ang,TC[typ(sm)]);
+   const mn=P(200,110,70,90),hr=P(200,110,50,90-ang);b+=ln(C,mn,'#14313a',4)+ln(C,hr,'#ef4444',6)+dt(C,'#14313a',5);
+   return [sv(400,232,b+cap(h+' o’clock: '+sm+'° ('+typ(sm)+')')),'<p>The 12 numbers split 360° into 12 equal parts, so each hour mark is 360° ÷ 12 = 30°. At '+h+' o’clock the hands are '+Math.min(h,12-h)+' × 30° = '+sm+'° apart.</p>'];}
+  if(V.m===3){const x=V.x,E=[200,160];b+=arc(200,160,40,0,x,'#10b981')+arc(200,160,55,x,180,'#3a86ff');
+   b+=ln([40,160],[360,160],'#14313a',4)+ln(E,P(200,160,130,x),'#ef4444')+dt(E)+lb([200,190],'E')+lb([360,185],'R')+lb([40,185],'B')+lb(P(200,160,145,x),'T');
+   return [sv(400,232,b+cap('∠TER = '+x+'°, so ∠BET = 180° − '+x+'° = '+(180-x)+'°')),'<p>∠REB is a straight angle = 180°. The two angles on a straight line add up to 180°.</p>'];}
+  const n=V.n,pts=[];for(let i=0;i<n;i++){const a=90+i*360/n;pts.push(P(200,105,80,a));}let L=0;
+  for(let i=0;i<n;i++)for(let j=i+1;j<n;j++){L++;const dx=pts[j][0]-pts[i][0],dy=pts[j][1]-pts[i][1],k=.1;b+=ln([pts[i][0]-dx*k,pts[i][1]-dy*k],[pts[j][0]+dx*k,pts[j][1]+dy*k],'#8b5cf6',2.5);}
+  const N='ABCDEF';pts.forEach((p,i)=>{b+=dt(p,'#14313a',7)+lb([p[0]+(p[0]>=200?14:-14),p[1]-8],N[i]);});
+  return [sv(400,232,b+cap(n+' points → '+L+' lines')),'<p>Exactly one line passes through two points. With '+n+' points (no three on one line) every pair gives a line: '+L+' lines. Through one point, countless lines can be drawn.</p>'];}};
+})();
+(()=>{const{GEN,CONCEPT,mkQ,rand,pick}=window.MM_SIM;if(!GEN)return;const G0=GEN.c6a;if(!G0)return;
+CONCEPT.c6a={t:'Lines and Angles (Ch 2)',te:'రేఖలు మరియు కోణాలు',p:['A point shows an exact place. A line segment AB has 2 end points. A line goes on forever both ways. A ray starts at one point and goes on in one direction.','Through 2 points exactly one line can be drawn; through 1 point countless lines.','An angle is made by two rays with a common starting point (the vertex). In ∠DBE the vertex B is the middle letter; BD and BE are the arms.','The size of an angle is the amount of turn. Full turn = 360°, half turn (straight angle) = 180°, quarter turn (right angle) = 90°.','Acute: less than 90° · Right: 90° · Obtuse: between 90° and 180° · Straight: 180° · Reflex: between 180° and 360°.','Angles on a straight line add up to 180°. The three angles of a triangle also add up to 180°.'],
+ e:['1 o’clock: hands 30° apart; 3 o’clock: 90°; 6 o’clock: 180°','∠TER = 80° → ∠BET = 180° − 80° = 100°','Ashoka Chakra: 24 spokes → 360° ÷ 24 = 15° between two spokes','Bisect 90° → two angles of 45°'],
+ steps:['Find the vertex (where the two arms meet).','Compare the angle with a right angle (the corner of a book).','Less than 90° → acute; exactly 90° → right; between 90° and 180° → obtuse.','180° → straight; more than 180° → reflex.','For a missing angle on a straight line, subtract from 180°; in a full turn, subtract from 360°.'],
+ mis:'Thinking longer arms make a bigger angle — the angle depends only on the turn, not on the length of the arms. Also reading the wrong scale of the protractor.',sim:'lines2'};
+const TY=['Acute','Right','Obtuse','Straight','Reflex'],ty=d=>d<90?0:d===90?1:d<180?2:d===180?3:4;
+GEN.c6a=function(){const t=(window.__TS?pick(window.__TS):pick([0,0,1,2,3,4,5,6,10,11,12,13]));
+ if(t===0)return G0();
+ if(t===1){const d=pick([rand(1,17)*5,90,rand(19,35)*5,180,rand(37,71)*5]);const k=ty(d);return mkQ('<b>'+d+'°</b> is which type of angle?',TY[k],TY.filter((x,i)=>i!==k),d+'°: '+['less than 90°','exactly 90°','between 90° and 180°','exactly 180°','between 180° and 360°'][k]+' → '+TY[k].toLowerCase()+' angle.',d+'° → '+TY[k]);}
+ if(t===2){const F=[['a quarter turn',90],['a half turn',180],['three-quarters of a turn',270],['a full turn',360],['half of a quarter turn',45],['one-third of a turn',120],['one-sixth of a turn',60]],f=pick(F);return mkQ('How many degrees in <b>'+f[0]+'</b>?',f[1]+'°',[90,180,270,360,45,60,120].filter(v=>v!==f[1]).map(v=>v+'°'),'A full turn is 360°, so '+f[0]+' is '+f[1]+'°.',f[0]+' = '+f[1]+'°');}
+ if(t===3){const x=rand(2,34)*5;return mkQ('Two angles on a straight line. One is <b>'+x+'°</b>. The other = ?',(180-x)+'°',[(90-x>0?90-x:x+20),360-x,180-x+10,180-x-10].filter(v=>v>0&&v!==180-x).map(v=>v+'°'),'A straight angle is 180°: 180° − '+x+'° = '+(180-x)+'°.','180° − '+x+'° = '+(180-x)+'°');}
+ if(t===4){const x=rand(1,17)*5;return mkQ('A right angle is split into two. One part is <b>'+x+'°</b>. The other = ?',(90-x)+'°',[180-x,90-x+10,x,90+x].filter(v=>v>0&&v!==90-x).map(v=>v+'°'),'A right angle is 90°: 90° − '+x+'° = '+(90-x)+'°.','90° − '+x+'° = '+(90-x)+'°');}
+ if(t===5){const h=rand(1,11),s=Math.min(h,12-h)*30;return mkQ('Angle between the clock hands at <b>'+h+' o’clock</b>?',s+'°',[s+30,Math.abs(s-30)||60,h*10,360-s].filter(v=>v!==s&&v>0).map(v=>v+'°'),'Each hour mark is 360° ÷ 12 = 30°. At '+h+' o’clock: '+Math.min(h,12-h)+' × 30° = '+s+'°.',h+' o’clock → '+s+'°');}
+ if(t===6){const n=pick([4,6,8,10,12,24,36]),v=360/n;return mkQ('A wheel has <b>'+n+'</b> equal spokes. Angle between two spokes next to each other?',v+'°',[v*2,v+5,180/n,n].filter(x=>x!==v&&x>0).map(x=>(Number.isInteger(x)?x:x.toFixed(1))+'°'),'The spokes share a full turn of 360° equally: 360° ÷ '+n+' = '+v+'°.'+(n===24?' (Ashoka Chakra)':''),'360° ÷ '+n+' = '+v+'°');}
+ if(t===7){const L=pick(['PQR','ABC','DBE','XOY','TIN','LMN','RST']);return mkQ('In <b>∠'+L+'</b>, the vertex is?',L[1],[L[0],L[2],pick(['O','Z','K'].filter(c=>!L.includes(c)))],'The vertex is always the middle letter: ∠'+L+' has vertex '+L[1]+'. The arms are '+L[1]+L[0]+' and '+L[1]+L[2]+'.','∠'+L+' → vertex '+L[1]);}
+ if(t===8){const F=[['lines through <b>one point</b>','Countless',['1','2','0']],['lines through <b>two points</b>','1',['2','Countless','0']],['lines through <b>3 points</b> not on one line','3',['1','6','2']],['lines through <b>4 points</b>, no three on one line','6',['4','8','3']],['lines through <b>5 points</b>, no three on one line','10',['5','8','15']]],f=pick(F);return mkQ('How many '+f[0]+'?',f[1],f[2],'Exactly one line passes through two points. Through one point countless lines pass. With more points, count every pair: 3, 6, 10 …',f[0].replace(/<\/?b>/g,'')+' → '+f[1]);}
+ if(t===9){const F=[['A line segment has how many end points?','2',['1','0','Countless']],['A ray has how many starting points?','1',['2','0','Countless']],['A line has how many end points?','0',['1','2','3']],['A point has length?','No',['Yes, 1 cm','Yes, 1 mm','Yes, very long']],['Which goes on forever in both directions?','Line',['Ray','Line segment','Point']],['Which starts at a point and goes on in one direction?','Ray',['Line','Line segment','Point']],['Which has two end points?','Line segment',['Line','Ray','Point']]],f=pick(F);return mkQ(f[0],f[1],f[2],'Point: an exact place · Line segment: 2 end points · Ray: 1 starting point, goes on one way · Line: goes on both ways, no end points.',f[0]+' → '+f[1]);}
+ if(t===10){const a=rand(6,14)*5,b=rand(6,14)*5,c=180-a-b;return mkQ('A triangle has angles <b>'+a+'°</b> and <b>'+b+'°</b>. The third angle = ?',c+'°',[c+10,360-a-b,90-Math.min(a,b)>0?c-10:c+20].filter(v=>v>0&&v!==c).map(v=>v+'°'),'The three angles of a triangle add up to 180°: 180° − '+a+'° − '+b+'° = '+c+'°.','180° − '+(a+b)+'° = '+c+'°');}
+ if(t===11){const x=rand(4,34)*5;return mkQ('An angle is <b>'+x+'°</b>. The rest of the full turn (reflex angle) = ?',(360-x)+'°',[180-x,360-x+10,360-x-10,x+180].filter(v=>v>0&&v!==360-x).map(v=>v+'°'),'A full turn is 360°: 360° − '+x+'° = '+(360-x)+'°.','360° − '+x+'° = '+(360-x)+'°');}
+ if(t===12){const x=pick([20,30,40,50,60,70,80,90,100,120,140,160,180]);return mkQ('The bisector cuts <b>'+x+'°</b> into two equal angles. Each = ?',(x/2)+'°',[x*2,x/2+10,x,x/2-5].filter(v=>v>0&&v!==x/2).map(v=>v+'°'),'Bisect = cut into two equal parts: '+x+'° ÷ 2 = '+x/2+'°.',x+'° ÷ 2 = '+x/2+'°');}
+ const x=rand(3,20)*5,k=rand(2,Math.min(5,Math.floor(355/x))),v=x*k,j=ty(v);return mkQ('<b>'+x+'° × '+k+' = '+v+'°</b>. What type of angle is it?',TY[j],TY.filter((y,i)=>i!==j),x+'° × '+k+' = '+v+'°, which is '+TY[j].toLowerCase()+'.',v+'° → '+TY[j]);};
+})();
+
 // ===== Class 7: three concept games per chapter + chapter-wise arrangement with quick navigation =====
 (()=>{const M=window.MM_SIM;if(!M||!M.GAMES||!M.CLASSG)return;const{GEN,CONCEPT,GAMES,CLASSG,CLASSG2,MECH}=M;
  const CH7={'Large Numbers Around Us':1,'Arithmetic Expressions':2,'A Peek Beyond the Point':3,'Expressions using Letter-Numbers':4,'Parallel and Intersecting Lines':5,'Number Play':6,'A Tale of Three Intersecting Lines':7,'Working with Fractions':8,'Geometric Twins':9,'Operations with Integers':10,'Finding Common Ground':11,'Another Peek Beyond the Point':12,'Connecting the Dots':13,'Constructions and Tilings':14,'Finding the Unknown':15};
@@ -875,6 +940,7 @@ GEN.c6c=function(){const t=(window.__TS?pick(window.__TS):pick([0,2,3,4,5,6,7,8,
   ['s7g',2,[['Mean Butterflies','whack',[0,4]],['Median Fruit Slice','slice',[1,2,6]],['Range & Questions Hands Up','hands',[3,5]]]],
   ['s7h',2,[['Construction Clap','clap',[3,4,5,7]],['Angles at a Point Slice','slice',[2,6]],['Which Shapes Tile? Basket','basket',[0,1]]]],
   ['s7f',2,[['Two-Step Fruit Slice','slice',[0,1]],['Both Sides Clap','clap',[2]],['Divide & Brackets Butterflies','whack',[4,8]]]]];
+ NEW.push(['c6a',1,[['Angle Measures Catch','catch',[1,2,6,12,13]],['Missing Angle Race','run',[3,4,5,10,11]],['Points, Lines & Rays Arrows','arrow',[7,8,9]]]]);
  NEW.push(['c6c',1,[['Next Number Balloons','balloon',[0,12]],['Adding Up Patterns Catch','catch',[2,3,4,5,6,7,8]],['Sequences & Shapes Arrows','arrow',[1,9,10,11]]]]);
  NEW.forEach(([b,sem,L])=>{const B=GAMES[b];if(!B||!GEN[b])return;const C=String(B.cls);const list=sem===2?CLASSG2[C]:CLASSG[C];if(!list)return;
   L.forEach(([t,m,ts],i)=>{const k='q'+C+b.slice(0,1)+b.slice(2)+(i+1);if(GAMES[k])return;
