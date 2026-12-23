@@ -249,4 +249,46 @@ SIMS.letters=(()=>{const mn=v=>String(v).replace('-','−');
   const p=V.p,r=p%3,d=r===1?0:r===2?1:2,nth=Math.ceil(p/3);let b='';for(let i=Math.max(1,p-5);i<=Math.max(1,p-5)+11;i++){const dd=(i-1)%3,x=10+(i-Math.max(1,p-5))*32;b+='<rect x="'+x+'" y="20" width="30" height="44" rx="6" fill="'+DC[dd]+'" opacity="'+(i===p?1:.35)+'"/>'+T(x+15,48,D[dd],'text-anchor="middle" font-size="16" font-weight="900" fill="#fff"')+T(x+15,82,i,'text-anchor="middle" font-size="10"');}
   return[sv(400,92,b),'Position <b>'+p+'</b> ÷ 3 leaves remainder '+r+' → <b>Design '+D[d]+'</b> (its '+nth+'th time). Design A is at 3n − 2, B at 3n − 1, C at 3n.'];}};})();
 
+// --- Class 7 Ch 5 · Parallel and Intersecting Lines (follows the textbook) ---
+SIMS.plines=(()=>{const R=Math.PI/180,f=v=>Math.round(v*10)/10;
+ const arc=(cx,cy,t1,t2,r,col,txt)=>{const m=(t1+t2)/2;return '<path d="M'+f(cx)+' '+f(cy)+' L'+f(cx+r*Math.cos(t1*R))+' '+f(cy-r*Math.sin(t1*R))+' A'+r+' '+r+' 0 0 0 '+f(cx+r*Math.cos(t2*R))+' '+f(cy-r*Math.sin(t2*R))+' Z" fill="'+col+'" fill-opacity=".3" stroke="'+col+'" stroke-width="1.5"/>'+(txt?T(f(cx+(r+14)*Math.cos(m*R)),f(cy-(r+14)*Math.sin(m*R)+4),txt,'text-anchor="middle" font-size="11.5" font-weight="900" stroke="#fff" stroke-width="3" paint-order="stroke"'):'');};
+ const ln=(x,y,ang,L,c,w)=>'<line x1="'+f(x-L*Math.cos(ang*R))+'" y1="'+f(y+L*Math.sin(ang*R))+'" x2="'+f(x+L*Math.cos(ang*R))+'" y2="'+f(y-L*Math.sin(ang*R))+'" stroke="'+(c||'#14313a')+'" stroke-width="'+(w||3)+'"/>';
+ // four angles at a crossing of a line at angle base with transversal at angle tr: returns [UR,UL,LL,LR] spans
+ const four=(base,tr)=>[[base,tr],[tr,base+180],[base+180,tr+180],[tr+180,base+360]];
+ const REL=[['Corresponding (∠1, ∠5)',[0,4],'equal'],['Alternate (∠3, ∠5)',[2,4],'equal'],['Interior, same side (∠4, ∠5)',[3,4],'add to 180°'],['Vertically opposite (∠1, ∠3)',[0,2],'equal'],['Linear pair (∠5, ∠6)',[4,5],'add to 180°']];
+ const scene=(al,dm,hi,showAll)=>{const P=[200+100/Math.tan(al*R)*.5,62],Q=[200-100/Math.tan(al*R)*.5,162];let b=ln(P[0],P[1],0,190)+ln(Q[0],Q[1],dm,190)+ln(200,112,al,120,'#dc2626',3);
+   b+=T(388,56,'l','font-size="15" font-style="italic" font-weight="800"')+T(388,156-190*Math.sin(dm*R)*.9,'m','font-size="15" font-style="italic" font-weight="800"')+T(200+118*Math.cos(al*R)+6,112-118*Math.sin(al*R),'t','font-size="15" font-style="italic" font-weight="800" fill="#dc2626"');
+   const sp=four(0,al).concat(four(dm,al)),val=sp.map(([a,c])=>f(c-a));const C=['#2563eb','#f59e0b','#2563eb','#f59e0b','#22c55e','#ec4899','#22c55e','#ec4899'];
+   sp.forEach(([a,c],i)=>{const on=showAll||hi.includes(i);if(on)b+=arc(i<4?P[0]:Q[0],i<4?P[1]:Q[1],a,c,i<4?20:20,hi.includes(i)?'#dc2626':C[i],'∠'+(i+1)+'='+val[i]+'°');});return[b,val];};
+ return{c:[{id:'m',l:'Explore (as in the textbook)',opts:['5.1 Intersecting lines','5.5 Transversal: 8 angles','5.6 Parallel or not?','5.8 Angle pairs on parallel lines','5.7 Drawing parallel lines','Example 4: parallelogram'],v:0},
+  {id:'a',l:'∠a (°)',min:10,max:170,s:5,v:120,show:V=>V.m===0},
+  {id:'al',l:'Transversal angle (°)',min:35,max:145,s:5,v:60,show:V=>V.m>=1&&V.m<=3},
+  {id:'dm',l:'Tilt of line m (°)',min:-20,max:20,v:10,show:V=>V.m===2},
+  {id:'rel',l:'Angle pair',opts:REL.map(x=>x[0]),v:0,show:V=>V.m===3},
+  {id:'x',l:'Slide the set square',min:0,max:100,v:60,show:V=>V.m===4},
+  {id:'p',l:'∠DAC (°)',min:30,max:80,s:5,v:65,show:V=>V.m===5},{id:'q',l:'∠ADC (°)',min:40,max:90,s:5,v:60,show:V=>V.m===5}],
+ d:V=>{const m=V.m;
+  if(m===0){const a=V.a,cx=200,cy=110;let b=ln(cx,cy,0,170)+ln(cx,cy,180-a,130,'#2563eb');const sp=[[0,180-a],[180-a,180],[180,360-a],[360-a,360]],nm=['a','b','c','d'],v=[180-a,a,180-a,a];
+   const vv=[a,180-a,a,180-a];
+   const S=[[0,180-a],[180-a,180],[180,360-a],[360-a,360]];const lab=['∠a','∠b','∠c','∠d'];const val=[180-a,a,180-a,a];
+   b='';b+=ln(cx,cy,0,170)+ln(cx,cy,180-a,130,'#2563eb');[[180-a,180,'a',a],[0,180-a,'b',180-a],[360-a,360,'c',a],[180,360-a,'d',180-a]].forEach(([s1,s2,n,vl],i)=>b+=arc(cx,cy,s1,s2,26,i%2?'#f59e0b':'#2563eb','∠'+n+' = '+vl+'°'));
+   if(a===90)b+='<rect x="'+cx+'" y="'+(cy-14)+'" width="14" height="14" fill="none" stroke="#dc2626" stroke-width="2"/>';
+   return[sv(400,220,b),'∠a + ∠b = 180° (a <b>linear pair</b>), so ∠b = '+(180-a)+'°. Then ∠c = '+a+'° and ∠d = '+(180-a)+'°. <b>Vertically opposite angles are equal</b>: ∠a = ∠c, ∠b = ∠d.'+(a===90?' All four are 90° — the lines are <b>perpendicular</b>.':'')];}
+  if(m===1||m===2||m===3){const dm=m===2?V.dm:0,hi=m===3?REL[V.rel][1]:m===2?[0,4]:[];const[b,val]=scene(V.al,dm,hi,m!==3);
+   if(m===1){const dist=[...new Set(val)];return[sv(400,224,b),'A transversal t crossing two lines makes <b>8 angles</b>. Vertically opposite angles are equal (∠1 = ∠3, ∠5 = ∠7 …), so there are at most <b>4 different measures</b>. Here l ∥ m, so only <b>'+dist.length+'</b>: '+dist.join('° and ')+'°.'];}
+   if(m===2)return[sv(400,224,b),dm===0?'Corresponding angles ∠1 = ∠5 = '+val[0]+'° → the lines are <b>parallel</b>.':'∠1 = '+val[0]+'° but ∠5 = '+val[4]+'° — corresponding angles are <b>not equal</b>, so l and m are <b>not parallel</b> (like Example 2). Tilt m to 0° to make them parallel.'];
+   const r=REL[V.rel],i=r[1];return[sv(400,224,b),'<b>'+r[0]+'</b>: ∠'+(i[0]+1)+' = '+val[i[0]]+'°, ∠'+(i[1]+1)+' = '+val[i[1]]+'° → they <b>'+r[2]+'</b>.'+(V.rel===1?' Why? ∠5 = ∠1 (corresponding) and ∠1 = ∠3 (vertically opposite).':'')];}
+  if(m===4){const x2=150+V.x*1.8;let b='<line x1="20" y1="170" x2="390" y2="170" stroke="#14313a" stroke-width="3"/>'+T(392,166,'l','font-size="15" font-style="italic" font-weight="800"')+
+    '<line x1="80" y1="170" x2="80" y2="20" stroke="#2563eb" stroke-width="3"/><rect x="80" y="156" width="14" height="14" fill="none" stroke="#dc2626" stroke-width="2"/>'+
+    '<polygon points="'+x2+',170 '+x2+',40 '+(x2+70)+',170" fill="#a5f3fc" fill-opacity=".6" stroke="#0891b2" stroke-width="2"/><line x1="'+x2+'" y1="170" x2="'+x2+'" y2="20" stroke="#2563eb" stroke-width="3" stroke-dasharray="'+(V.x>0?'0':'6 4')+'"/><rect x="'+x2+'" y="156" width="14" height="14" fill="none" stroke="#dc2626" stroke-width="2"/>'+
+    '<rect x="20" y="172" width="370" height="16" fill="#fde68a" stroke="#b45309"/>';
+   return[sv(400,196,b),'Slide the set square along the ruler and draw another line. Both lines make <b>90°</b> with l — equal <b>corresponding angles</b> — so the two blue lines are <b>parallel</b>.'];}
+  const p=V.p,q=V.q;let AD=120,DC=AD*Math.sin(p*R)/Math.sin((p+q)*R);const sc=Math.min(1,200/(DC+AD*Math.cos(q*R)));AD*=sc;DC*=sc;
+  const D=[20,170],A=[D[0]+AD*Math.cos(q*R),D[1]-AD*Math.sin(q*R)],Cc=[D[0]+DC,D[1]],B=[A[0]+DC,A[1]];
+  let b='<polygon points="'+[A,B,Cc,D].map(z=>z.map(f).join(',')).join(' ')+'" fill="#e0f2fe" stroke="#14313a" stroke-width="3"/><line x1="'+f(A[0])+'" y1="'+f(A[1])+'" x2="'+f(Cc[0])+'" y2="'+f(Cc[1])+'" stroke="#2563eb" stroke-width="2.5"/>';
+  [['A',A,-6,-8],['B',B,4,-8],['C',Cc,4,16],['D',D,-6,16]].forEach(([n,z,ox,oy])=>b+=T(f(z[0]+ox),f(z[1]+oy),n,'font-size="15" font-weight="900"'));
+  const cab=180-p-q,bcd=180-q;
+  b+=T(258,40,'Given: ∠DAC = '+p+'°','font-size="12" font-weight="800" fill="#2563eb"')+T(258,58,'∠ADC = '+q+'°','font-size="12" font-weight="800" fill="#2563eb"')+T(258,96,'∠CAB = '+cab+'°','font-size="15" font-weight="900" fill="#16a34a"')+T(258,120,'∠BCD = '+bcd+'°','font-size="15" font-weight="900" fill="#16a34a"')+T(258,144,'∠ABC = '+q+'°','font-size="15" font-weight="900" fill="#16a34a"');
+  return[sv(400,190,b),'AB ∥ CD with transversal AD: interior angles ∠DAB + ∠ADC = 180°, so ∠CAB = 180° − '+p+'° − '+q+'° = <b>'+cab+'°</b>. AD ∥ BC with transversal CD: ∠BCD = 180° − '+q+'° = <b>'+bcd+'°</b>. Similarly ∠ABC = <b>'+q+'°</b>. (Book: 55°, 60°, 120°.)'];}};})();
+
 })();
