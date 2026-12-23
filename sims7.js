@@ -29,14 +29,15 @@ const TW=(()=>{const R=d=>d*Math.PI/180,D=r=>r*180/Math.PI,r1=v=>Math.round(v*10
   const BLUE={fill:'rgba(59,130,246,.18)',stroke:'#2563eb'},ORG={fill:'rgba(249,115,22,.18)',stroke:'#ea580c'},GRN={fill:'rgba(34,197,94,.16)',stroke:'#16a34a'};
   const sc=['#2563eb','#ea580c','#16a34a'];
   return{R,D,r1,tf,sss,len,angAt,draw,ok,no,BLUE,ORG,GRN,sc};})();
-SIMS.twins={c:[{id:'m',l:'Explore (as in the textbook)',opts:['9.1 Superimpose','SSS','SAS','SSA ✗','ASA / AAS','RHS','AAA ✗','9.3 Isosceles'],v:0},
+SIMS.twins={c:[{id:'m',l:'Explore (as in the textbook)',opts:['9.1 Superimpose','SSS','SAS','SSA ✗','ASA / AAS','RHS','AAA ✗','9.3 Isosceles','9.1 Signboard symbol','Fig 9.1 Rectangle','Midpoint O'],v:0},
+  {id:'th',l:'Angle ∠ABC of the replica (°)',min:20,max:170,s:5,v:50,show:V=>V.m===8},{id:'cr',l:'Match the vertices of △ABD with △CDB',opts:['A↔C, B↔B, D↔D','A↔C, B↔D, D↔B'],v:0,show:V=>V.m===9},
   {id:'rot',l:'Rotate the twin (°)',min:0,max:360,s:15,v:90,show:V=>V.m===0},{id:'fl',l:'Flip the twin',opts:['Not flipped','Flipped'],v:1,show:V=>V.m===0},
   {id:'c',l:V=>V.m===5?'Side QR (cm)':'Side AB (cm)',min:3,max:8,s:.5,v:6,show:V=>V.m>=1&&V.m<=5},
-  {id:'a',l:'Side BC (cm)',min:2,max:9,s:.5,v:5,show:V=>V.m===1||V.m===3},
+  {id:'a',l:'Side BC (cm)',min:2,max:9,s:.5,v:4,show:V=>V.m===1||V.m===3},
   {id:'h',l:'Hypotenuse PR (cm)',min:3,max:10,s:.5,v:8,show:V=>V.m===5},
-  {id:'b',l:'Side CA (cm)',min:2,max:9,s:.5,v:4,show:V=>V.m===1||V.m===2},
-  {id:'A',l:'Angle A (°)',min:20,max:140,s:5,v:50,show:V=>V.m>=2&&V.m<=4||V.m===6||V.m===7},
-  {id:'B',l:'Angle B (°)',min:20,max:120,s:5,v:60,show:V=>V.m===4||V.m===6},
+  {id:'b',l:'Side CA (cm)',min:2,max:9,s:.5,v:8,show:V=>V.m===1||V.m===2},
+  {id:'A',l:'Angle A (°)',min:20,max:140,s:5,v:30,show:V=>V.m>=2&&V.m<=4||V.m===6||V.m===7},
+  {id:'B',l:'Angle B (°)',min:20,max:120,s:5,v:70,show:V=>V.m===4||V.m===6},
   {id:'sd',l:'Where is the equal side?',opts:['Between the angles (ASA)','Not between (AAS)'],v:0,show:V=>V.m===4},
   {id:'k',l:'Size of the second triangle (×)',min:.5,max:2,s:.25,v:1.5,show:V=>V.m===6},
   {id:'L',l:'Equal sides AB = AC (cm)',min:3,max:8,s:.5,v:5,show:V=>V.m===7}],
@@ -70,6 +71,13 @@ SIMS.twins={c:[{id:'m',l:'Explore (as in the textbook)',opts:['9.1 Superimpose',
     const mk=c=>{const b=c*Math.sin(R(B))/Math.sin(R(C));return[[0,0],[c,0],[b*Math.cos(R(A)),b*Math.sin(R(A))]];},P=mk(3),Q=mk(3*V.k).map(q=>[q[0]+5,q[1]]);
     return[draw([{p:P,...BLUE,n:['A','B','C'],al:[A+'°',B+'°',C+'°']},{p:Q,...ORG,n:['X','Y','Z'],al:[A+'°',B+'°',C+'°']}]),
       'All three angles are equal ('+A+'°, '+B+'°, '+C+'°), but '+(V.k===1?'here the sizes happen to match. Change the size slider:':'the triangles have different sizes.')+' Same shape is not enough. '+no('AAA is NOT a congruence rule')];}
+  if(m===8){const th=V.th,sym=t=>{const a=R(t);return[[4*Math.cos(a)+0,4*Math.sin(a)],[0,0],[8,0]];},o=sym(80).map(q=>[q[0],q[1]]),r=sym(th).map(q=>[q[0]+10,q[1]]),same=th===80;
+    const L=(P,c,w,d)=>[{t:'line',pts:[P[0],P[1]],c,w,dash:d},{t:'line',pts:[P[1],P[2]],c,w,dash:d}];
+    return[draw([],[...L(o,'#2563eb',5),...L(r,same?'#16a34a':'#ea580c',5)]),'Signboard symbol: AB = 4 cm, BC = 8 cm, ∠ABC = 80° (blue). Your replica (right) has the same arms but ∠ABC = '+th+'°. '+(same?ok('Same arms and same angle → an exact replica: congruent'):'Same arm lengths alone are not enough — many different symbols are possible. '+no('Fix the angle too (80°)'))];}
+  if(m===9){const A=[0,3],B=[5,3],C=[5,0],Dd=[0,0],good=V.cr===1,sh=q=>[q[0]+7,q[1]];
+    return[draw([{p:[A,B,Dd],...BLUE,n:['A','B','D'],ticks:[1,3,2]},{p:[C,Dd,B].map(sh),...(good?GRN:ORG),n:['C','D','B'],ticks:[1,3,2]}]),'Rectangle ABCD, diagonal BD. AB = CD, AD = CB and BD is common → SSS. '+(good?ok('A↔C, B↔D, D↔B puts equal sides together: △ABD ≅ △CDB'):no('A↔C, B↔B, D↔D lays AB over CB — these need not be equal, so this is the wrong correspondence'))];}
+  if(m===10){const A=[0,3],O=[3,1],Dd=[6,-1],B=[0,-0.5],C=[6,2.5];
+    return[draw([{p:[A,O,B],...BLUE,n:['A','O','B'],ticks:[1,2,0]},{p:[Dd,O,C],...ORG,n:['D','','C'],ticks:[1,2,0]}]),'O is the midpoint of AD and of BC: AO = OD, BO = OC, and ∠AOB = ∠DOC (vertically opposite angles). '+ok('SAS → △AOB ≅ △DOC')+' So AB = DC (corresponding sides).'];}
   const A=V.A,L=V.L,Bc=r1((180-A)/2),hx=L*Math.sin(R(A/2)),hy=L*Math.cos(R(A/2)),P=[[0,hy],[-hx,0],[hx,0]],Dp=[0,0];
   return[draw([{p:[P[0],P[1],Dp],...BLUE,n:['A','B','D'],al:['',Bc+'°',''],rt:2,ticks:[1,0,0]},{p:[P[0],Dp,P[2]],...ORG,n:['','','C'],al:['','',Bc+'°'],rt:1,ticks:[0,0,1]}]),
     'AB = AC = '+L+' cm, ∠A = '+A+'°. Draw the altitude AD ⟂ BC. In △ADB and △ADC: AB = AC, ∠ADB = ∠ADC = 90°, AD is common → RHS, so △ADB ≅ △ADC and <b>∠B = ∠C</b> = (180 − '+A+') ÷ 2 = <b>'+Bc+'°</b>. Angles opposite equal sides are equal.'+(A===60?' '+ok('∠A = 60° → equilateral: all angles 60°'):'')];}};
