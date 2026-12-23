@@ -783,9 +783,80 @@ GEN.s7f=function(){const t=(window.__TS?pick(window.__TS):pick([0, 1, 2, 4, 8]))
  if(t===7){const s=rand(10,40),d=2*rand(3,15),y=s,x=s+d;return mkQ('Two numbers add to <b>'+(x+y)+'</b>; one is <b>'+d+'</b> more than the other. The smaller?',y,[x,(x+y)/2|0,d].filter(v=>v!==y),'y + (y + '+d+') = '+(x+y)+' → 2y = '+(x+y-d)+' → y = '+y+'.','Smaller '+y+', larger '+x);}
  const x=rand(-6,9)||3,a=rand(2,6),b=rand(-9,9)||4,c=a*(x+b);return mkQ('Solve: <b>'+a+'(x + '+S(b)+') = '+c+'</b>',x,[x+b,c/a|0,x-1].filter(v=>v!==x),'Divide by '+a+': x + '+S(b)+' = '+c/a+'. Subtract '+S(b)+': x = '+x+'.','x = '+x);};
 })();
+
+// --- Class 6 Sem 1 · Ch 1 · Patterns in Mathematics: picture sequences (Tables 1–3), relations (1.5), shapes (1.6–1.7) ---
+(()=>{const{SIMS,sv,T}=window.MM_SIM;if(!SIMS)return;
+ const SEQ=[['Counting numbers',n=>n],['Odd numbers',n=>2*n-1],['Even numbers',n=>2*n],['Triangular numbers',n=>n*(n+1)/2],['Squares',n=>n*n],['Cubes',n=>n*n*n],['Powers of 2',n=>Math.pow(2,n-1)],['Virahanka numbers',n=>{let a=1,b=2;for(let i=1;i<n;i++){[a,b]=[b,a+b];}return a;}]];
+ const COL=['#3a86ff','#ff5a5f','#10b981','#f59e0b','#8b5cf6','#ec4899','#0ea5e9','#84cc16'];
+ const dot=(x,y,c,r)=>'<circle cx="'+x+'" cy="'+y+'" r="'+(r||6)+'" fill="'+c+'"/>';
+ const cap=(s)=>T(200,222,s,'text-anchor="middle" font-size="15" font-weight="900" fill="#14313a"');
+ const reg=(cx,cy,r,n,rot)=>{const p=[];for(let i=0;i<n;i++){const a=(rot||-Math.PI/2)+i*2*Math.PI/n;p.push([cx+r*Math.cos(a),cy+r*Math.sin(a)]);}return p;};
+ const koch=(p,q,d)=>{if(!d)return[p];const dx=(q[0]-p[0])/3,dy=(q[1]-p[1])/3,a=[p[0]+dx,p[1]+dy],c=[p[0]+2*dx,p[1]+2*dy],ux=c[0]-a[0],uy=c[1]-a[1],cs=.5,sn=-Math.sqrt(3)/2,m=[a[0]+ux*cs-uy*sn,a[1]+ux*sn+uy*cs];return[].concat(koch(p,a,d-1),koch(a,m,d-1),koch(m,c,d-1),koch(c,q,d-1));};
+ SIMS.seqpic={c:[{id:'m',l:'Explore (as in the textbook)',opts:['1.4 Pictures of sequences','1.5 Adding odd numbers','1.5 Adding up and down','1.6 Shape sequences'],v:0},
+  {id:'s',l:'Sequence',opts:SEQ.map(x=>x[0]),v:3,show:V=>V.m===0},
+  {id:'g',l:'Shape sequence',opts:['Regular polygons','Complete graphs','Stacked squares','Stacked triangles','Koch snowflake'],v:0,show:V=>V.m===3},
+  {id:'n',l:'Term number',min:1,max:7,v:4,show:V=>V.m!==3||V.g!==4},{id:'k',l:'Step',min:0,max:3,v:1,show:V=>V.m===3&&V.g===4}],
+ d:V=>{let b='';const n=V.n;
+  if(V.m===0){const S=SEQ[V.s],c=COL[V.s];let vals=[];for(let i=1;i<=Math.min(n+2,8);i++)vals.push(S[1](i));
+   const v=S[1](n);
+   if(V.s===3){for(let r=0;r<n;r++)for(let j=0;j<=r;j++)b+=dot(200-r*10+j*20,30+r*22,c,7);}
+   else if(V.s===4){const k=Math.min(26,170/n);for(let r=0;r<n;r++)for(let j=0;j<n;j++)b+=dot(200-(n-1)*k/2+j*k,30+r*k,c,Math.min(7,k/2.6));}
+   else if(V.s===5){const k=Math.min(14,360/(n*n+n));const W=n*k+8;for(let z=0;z<n;z++){const x0=200-n*W/2+z*W+4;for(let r=0;r<n;r++)for(let j=0;j<n;j++)b+='<rect x="'+(x0+j*k)+'" y="'+(60+r*k)+'" width="'+(k-1.5)+'" height="'+(k-1.5)+'" fill="'+c+'"/>';}b+=T(200,48,n+' layers of '+n+' × '+n,'text-anchor="middle" font-size="13" fill="#475569"');}
+   else if(V.s===1){for(let j=0;j<n;j++)b+=dot(150+j*20,170,c,7);for(let j=0;j<n-1;j++)b+=dot(150,170-(j+1)*20,c,7);}
+   else if(V.s===2){for(let j=0;j<n;j++){b+=dot(130+j*22,150,c,7)+dot(130+j*22,172,c,7);}}
+   else if(V.s===0){for(let j=0;j<n;j++)b+=dot(200-(n-1)*12+j*24,120,c,8);}
+   else{const v2=Math.min(v,64),per=Math.ceil(Math.sqrt(v2));const k=Math.min(22,180/per);for(let i=0;i<v2;i++)b+=dot(200-(per-1)*k/2+(i%per)*k,30+Math.floor(i/per)*k,c,Math.min(7,k/2.6));}
+   b+=T(200,200,S[0]+': '+vals.slice(0,Math.min(n,8)).join(', ')+' …','text-anchor="middle" font-size="13" fill="#475569"');
+   b+=cap('Term '+n+' = '+v.toLocaleString('en-IN'));return sv(400,232,b);}
+  if(V.m===1){const k=Math.min(26,170/n);for(let r=0;r<n;r++)for(let j=0;j<n;j++){const L=Math.max(r,j);b+=dot(200-(n-1)*k/2+j*k,24+r*k,COL[L%8],Math.min(8,k/2.4));}
+   const odd=[];for(let i=1;i<=n;i++)odd.push(2*i-1);b+=T(200,200,'Each L-shape is the next odd number','text-anchor="middle" font-size="13" fill="#475569"');
+   b+=cap(odd.join(' + ')+' = '+n*n+' = '+n+'²');return sv(400,232,b);}
+  if(V.m===2){const k=Math.min(24,180/(2*n-1));const up=[];for(let i=1;i<=n;i++)up.push(i);const seq=up.concat(up.slice(0,-1).reverse());
+   seq.forEach((h,j)=>{for(let r=0;r<h;r++)b+=dot(200-(2*n-2)*k/2+j*k,180-r*k,COL[(j<n?0:1)],Math.min(8,k/2.4));});
+   b+=T(200,200,'Turn the staircase to make an '+n+' × '+n+' square','text-anchor="middle" font-size="13" fill="#475569"');
+   b+=cap(seq.join(' + ')+' = '+n*n);return sv(400,232,b);}
+  // shape sequences
+  if(V.g===0){const s=n+2,P=reg(200,100,80,s);b+='<polygon points="'+P.map(p=>p.join(',')).join(' ')+'" fill="#bfdbfe" stroke="#1d4ed8" stroke-width="3"/>';P.forEach(p=>b+=dot(p[0],p[1],'#ff5a5f',5));
+   const N=['triangle','quadrilateral (square)','pentagon','hexagon','heptagon','octagon','nonagon','decagon','11-gon'];b+=cap('Regular '+N[s-3]+': '+s+' sides, '+s+' corners');return sv(400,232,b);}
+  if(V.g===1){const s=n+1,P=reg(200,100,85,s);let L=0;for(let i=0;i<s;i++)for(let j=i+1;j<s;j++){L++;b+='<line x1="'+P[i][0]+'" y1="'+P[i][1]+'" x2="'+P[j][0]+'" y2="'+P[j][1]+'" stroke="#8b5cf6" stroke-width="2.5"/>';}P.forEach(p=>b+=dot(p[0],p[1],'#14313a',6));
+   b+=cap('K'+s+': '+s+' dots, '+L+' lines (triangular number)');return sv(400,232,b);}
+  if(V.g===2){const k=Math.min(28,170/n);for(let r=0;r<n;r++)for(let j=0;j<n;j++)b+='<rect x="'+(200-n*k/2+j*k)+'" y="'+(20+r*k)+'" width="'+k+'" height="'+k+'" fill="#fde68a" stroke="#b45309" stroke-width="2"/>';
+   b+=cap(n+' × '+n+' = '+n*n+' little squares');return sv(400,232,b);}
+  if(V.g===3){const h=Math.min(34,180/n),w=h*1.15;for(let r=0;r<n;r++){for(let j=0;j<=r;j++){const x=200-r*w/2+j*w,y=15+r*h;b+='<polygon points="'+x+','+y+' '+(x-w/2)+','+(y+h)+' '+(x+w/2)+','+(y+h)+'" fill="#a7f3d0" stroke="#047857" stroke-width="1.5"/>';if(j<r)b+='<polygon points="'+x+','+y+' '+(x+w)+','+y+' '+(x+w/2)+','+(y+h)+'" fill="#fecaca" stroke="#047857" stroke-width="1.5"/>';}}
+   const rows=[];for(let i=1;i<=n;i++)rows.push(2*i-1);b+=cap(rows.join(' + ')+' = '+n*n+' little triangles');return sv(400,232,b);}
+  const P=reg(200,112,88,3,-Math.PI/2);let pts=[];for(let i=0;i<3;i++)pts=pts.concat(koch(P[i],P[(i+1)%3],V.k));
+  b+='<polygon points="'+pts.map(p=>p[0].toFixed(1)+','+p[1].toFixed(1)).join(' ')+'" fill="#e0f2fe" stroke="#0369a1" stroke-width="1.6"/>';
+  b+=cap('Step '+(V.k+1)+': '+3*Math.pow(4,V.k)+' line segments (3 × 4'+'⁰¹²³'[V.k]+')');return sv(400,232,b);}};
+})();
+(()=>{const{GEN,CONCEPT,mkQ,rand,pick}=window.MM_SIM;if(!GEN)return;
+CONCEPT.c6c={t:'Patterns in Mathematics (Ch 1)',te:'గణితంలో అమరికలు',p:['A pattern repeats or grows in a regular way and helps us predict what comes next.','Table 1: counting 1, 2, 3 … · odd 1, 3, 5 … · even 2, 4, 6 … · triangular 1, 3, 6, 10 … · squares 1, 4, 9, 16 … · cubes 1, 8, 27, 64 …','Virahanka numbers 1, 2, 3, 5, 8, 13 … (each = sum of the two before) · powers of 2: 1, 2, 4, 8 … · powers of 3: 1, 3, 9, 27 …','Adding odd numbers gives squares: 1 + 3 + 5 + 7 = 16 = 4².','Adding up and down gives squares: 1 + 2 + 3 + 2 + 1 = 9 = 3².','Shapes: regular polygons have 3, 4, 5 … sides; complete graphs have 1, 3, 6, 10 … lines; stacked squares and stacked triangles give 1, 4, 9, 16 …; the Koch snowflake has 3, 12, 48 … segments.'],
+ e:['1, 4, 9, 16, ? → 5 × 5 = 25','1 + 3 + 5 + 7 + 9 = 25 = 5²','1 + 2 + 3 + 4 + 3 + 2 + 1 = 16','3 + 6 = 9, 6 + 10 = 16 (triangular + next triangular = square)','1 + 2 + 4 + 8 = 15, 15 + 1 = 16 (power of 2)'],
+ steps:['Find the difference between neighbouring numbers.','Is the difference the same (+2, +3), growing (+2, +3, +4), or do the numbers multiply (×2, ×3)?','Check for special sequences: squares, cubes, triangular, Virahanka.','Draw a picture: dots in a line, triangle, square or cube.','Continue the rule to find the next number.'],
+ mis:'Using only the last difference for squares and triangular numbers (the difference itself grows), or adding instead of multiplying for powers of 2.',sim:'seqpic'};
+const SQ=[['Counting numbers',n=>n],['Odd numbers',n=>2*n-1],['Even numbers',n=>2*n],['Triangular numbers',n=>n*(n+1)/2],['Squares',n=>n*n],['Cubes',n=>n*n*n],['Virahanka numbers',n=>{let a=1,b=2;for(let i=1;i<n;i++){[a,b]=[b,a+b];}return a;}],['Powers of 2',n=>Math.pow(2,n-1)],['Powers of 3',n=>Math.pow(3,n-1)]];
+const PN=['Triangle','Quadrilateral','Pentagon','Hexagon','Heptagon','Octagon','Nonagon','Decagon'];
+GEN.c6c=function(){const t=(window.__TS?pick(window.__TS):pick([0,2,3,4,5,6,7,8,10,11,12]));
+ if(t===0){const i=rand(0,8),S=SQ[i],k=rand(1,i===5||i===8?2:4),seq=[0,1,2,3].map(j=>S[1](k+j)),nx=S[1](k+4),d=seq[3]-seq[2];return mkQ('Next number: <b>'+seq.join(', ')+', ?</b>',nx,[seq[3]+d,nx+1,nx-1,seq[3]*2,nx+d].filter(v=>v!==nx&&v>0),'These are '+S[0].toLowerCase()+'. The next one is '+nx+'.',S[0]+': after '+seq[3]+' comes '+nx);}
+ if(t===1){const i=rand(1,8),S=SQ[i],seq=[1,2,3,4,5].map(j=>S[1](j));const others=SQ.filter((x,j)=>j!==i&&j!==0).map(x=>x[0]);return mkQ('Which sequence is this? <b>'+seq.join(', ')+' …</b>',S[0],others.sort(()=>Math.random()-.5).slice(0,3),seq.join(', ')+' … are '+S[0].toLowerCase()+'.',seq.join(', ')+' = '+S[0]);}
+ if(t===2){const n=rand(3,8),odd=[];for(let i=1;i<=n;i++)odd.push(2*i-1);return mkQ('Add: <b>'+odd.join(' + ')+'</b> = ?',n*n,[n*n+n,(n+1)*(n+1),n*n-1,2*n*n],'Adding the first '+n+' odd numbers gives '+n+' × '+n+' = '+n*n+'.','First '+n+' odd numbers add to '+n+'² = '+n*n);}
+ if(t===3){const n=pick([10,20,100]);return mkQ('Sum of the <b>first '+n+' odd numbers</b> = ?',n*n,[n*2,n*(n+1)/2,n*n*2,(n-1)*(n-1)],'The sum of the first n odd numbers is n × n. '+n+' × '+n+' = '+n*n+'.','First '+n+' odd numbers → '+n+' × '+n+' = '+(n*n).toLocaleString('en-IN'));}
+ if(t===4){const n=rand(3,7),up=[];for(let i=1;i<=n;i++)up.push(i);const s=up.concat(up.slice(0,-1).reverse());return mkQ('Add up and down: <b>'+s.join(' + ')+'</b> = ?',n*n,[n*(n+1)/2,(n+1)*(n+1),n*n+n,n*n-n],'Up to '+n+' and back down gives '+n+' × '+n+' = '+n*n+'.','Up and down to '+n+' → '+n+'² = '+n*n);}
+ if(t===5){const n=rand(4,10),up=[];for(let i=1;i<=n;i++)up.push(i);const v=n*(n+1)/2;return mkQ('Add: <b>'+up.join(' + ')+'</b> = ?',v,[n*n,v+n,v-1,v+1],'Adding counting numbers gives triangular numbers: '+v+'.','1 + 2 + … + '+n+' = '+v+' (triangular)');}
+ if(t===6){const k=rand(1,7),a=k*(k+1)/2,b=(k+1)*(k+2)/2;return mkQ('Add two triangular numbers: <b>'+a+' + '+b+'</b> = ?',a+b,[a+b+1,a+b-1,b*2,(k+2)*(k+2)].filter(v=>v!==a+b),'Two consecutive triangular numbers make a square: '+a+' + '+b+' = '+(a+b)+' = '+(k+1)+'².',a+' + '+b+' = '+(k+1)+'² = '+(a+b));}
+ if(t===7){const n=rand(3,7),P=[];for(let i=0;i<n;i++)P.push(Math.pow(2,i));const v=Math.pow(2,n)-1;return (Math.random()<.5?mkQ('Add: <b>'+P.join(' + ')+'</b> = ?',v,[v+1,v-1,Math.pow(2,n-1)*3,v+2],'Adding powers of 2 gives one less than the next power of 2: '+v+' = '+(v+1)+' − 1.',P.join(' + ')+' = '+v):mkQ('<b>'+P.join(' + ')+' + 1</b> = ?',v+1,[v,v+2,(v+1)*2,v-1],'Powers of 2 added up, plus 1, give the next power of 2: '+(v+1)+'.',P.join(' + ')+' + 1 = '+(v+1)));}
+ if(t===8){const k=rand(1,6),tr=k*(k+1)/2,v=6*tr+1;return mkQ('6 × (triangular number <b>'+tr+'</b>) + 1 = ?',v,[6*tr,v+6,6*(tr+1),v-2].filter(x=>x!==v),'6 × '+tr+' = '+6*tr+', plus 1 = '+v+'. These are hexagonal numbers: 1, 7, 19, 37, 61 …','6 × '+tr+' + 1 = '+v+' (hexagonal)');}
+ if(t===9){if(Math.random()<.5){const s=rand(3,10);return mkQ('How many sides does a regular <b>'+PN[s-3].toLowerCase()+'</b> have?',s,[s+1,s-1,s+2].filter(v=>v>=3),'Regular polygons: triangle 3, quadrilateral 4, pentagon 5, hexagon 6, heptagon 7, octagon 8, nonagon 9, decagon 10.',PN[s-3]+' → '+s+' sides');}
+  const s=rand(3,10);return mkQ('Which regular polygon has <b>'+s+' sides</b>?',PN[s-3],PN.filter((x,i)=>i!==s-3),'The number of sides gives the name: '+s+' sides → '+PN[s-3].toLowerCase()+'.',s+' sides → '+PN[s-3]);}
+ if(t===10){const d=rand(3,7),v=d*(d-1)/2;return mkQ('Complete graph <b>K'+d+'</b>: '+d+' dots, every pair joined. How many lines?',v,[d,d*(d-1),v+1,v-1].filter(x=>x!==v&&x>0),'Lines in complete graphs: K2 = 1, K3 = 3, K4 = 6, K5 = 10, K6 = 15 — triangular numbers.','K'+d+' → '+v+' lines');}
+ if(t===11){if(Math.random()<.5){const n=rand(3,9);return mkQ('Stacked '+pick(['squares','triangles'])+': shape number <b>'+n+'</b> has how many little pieces?',n*n,[n*(n+1)/2,n*2,(n+1)*(n+1),n*n-1],'Stacked squares and stacked triangles both give square numbers: '+n+' × '+n+' = '+n*n+'.','Shape '+n+' → '+n*n);}
+  const k=rand(2,4),v=3*Math.pow(4,k),seq=[0,1,2,3,4].map(j=>3*Math.pow(4,j));return mkQ('Koch snowflake line segments: <b>'+seq.slice(0,k).join(', ')+', ?</b>',v,[v*2,seq[k-1]+3,v*3,seq[k-1]*2],'Each segment becomes 4 segments: 3, 12, 48, 192 … (3 × powers of 4).','Step '+(k+1)+' → '+v+' segments');}
+ const i=rand(4,8),a=SQ[6][1](i),b=SQ[6][1](i+1);return mkQ('Virahanka numbers: <b>…, '+a+', '+b+', ?</b>',a+b,[a*2,b+1,b*2,a+b+1],'Each Virahanka number is the sum of the two before it: '+a+' + '+b+' = '+(a+b)+'.',a+' + '+b+' = '+(a+b));};
+})();
+
 // ===== Class 7: three concept games per chapter + chapter-wise arrangement with quick navigation =====
 (()=>{const M=window.MM_SIM;if(!M||!M.GAMES||!M.CLASSG)return;const{GEN,CONCEPT,GAMES,CLASSG,CLASSG2,MECH}=M;
  const CH7={'Large Numbers Around Us':1,'Arithmetic Expressions':2,'A Peek Beyond the Point':3,'Expressions using Letter-Numbers':4,'Parallel and Intersecting Lines':5,'Number Play':6,'A Tale of Three Intersecting Lines':7,'Working with Fractions':8,'Geometric Twins':9,'Operations with Integers':10,'Finding Common Ground':11,'Another Peek Beyond the Point':12,'Connecting the Dots':13,'Constructions and Tilings':14,'Finding the Unknown':15};
+ const CH6={'Patterns in Mathematics':1,'Lines and Angles':2,'Number Play':3,'Data Handling':4,'Data Handling and Presentation':4,'Prime Time':5,'Perimeter and Area':6,'Fractions':7,'Playing with Constructions':8,'Symmetry':9,'The Other Side of Zero':10};
  const NEW=[ // [base key, sem, [ [title, move, types], ×3 ]]
   ['c7f',1,[['Indian & American Numbers','touch',[0,1,4,6]],['Rounding Race','run',[2,8]],['Compare Numbers Arrows','arrow',[3]]]],
   ['c7b',1,[['Brackets First Balloons','balloon',[0,1,2,3]],['Compare Expressions Catch','catch',[4,5,7]],['Smart Multiplying Grab','jump',[6,8]]]],
@@ -802,11 +873,12 @@ GEN.s7f=function(){const t=(window.__TS?pick(window.__TS):pick([0, 1, 2, 4, 8]))
   ['s7g',2,[['Mean Butterflies','whack',[0,4]],['Median Fruit Slice','slice',[1,2,6]],['Range & Questions Hands Up','hands',[3,5]]]],
   ['s7h',2,[['Construction Clap','clap',[3,4,5,7]],['Angles at a Point Slice','slice',[2,6]],['Which Shapes Tile? Basket','basket',[0,1]]]],
   ['s7f',2,[['Two-Step Fruit Slice','slice',[0,1]],['Both Sides Clap','clap',[2]],['Divide & Brackets Butterflies','whack',[4,8]]]]];
- NEW.forEach(([b,sem,L])=>{const B=GAMES[b];if(!B||!GEN[b])return;const list=sem===2?CLASSG2[7]:CLASSG[7];if(!list)return;
-  L.forEach(([t,m,ts],i)=>{const k='q7'+b.slice(0,1)+b.slice(2)+(i+1);if(GAMES[k])return;
+ NEW.push(['c6c',1,[['Next Number Balloons','balloon',[0,12]],['Adding Up Patterns Catch','catch',[2,3,4,5,6,7,8]],['Sequences & Shapes Arrows','arrow',[1,9,10,11]]]]);
+ NEW.forEach(([b,sem,L])=>{const B=GAMES[b];if(!B||!GEN[b])return;const C=String(B.cls);const list=sem===2?CLASSG2[C]:CLASSG[C];if(!list)return;
+  L.forEach(([t,m,ts],i)=>{const k='q'+C+b.slice(0,1)+b.slice(2)+(i+1);if(GAMES[k])return;
    GEN[k]=()=>{window.__TS=ts;try{return GEN[b]();}finally{window.__TS=null;}};
    if(CONCEPT[b])CONCEPT[k]=CONCEPT[b];
-   GAMES[k]={title:t,cls:'7',sem,chapter:B.chapter,move:m,total:m==='run'?8:10,concept:1,round(g){MECH[m](g,GEN[k]());}};
+   GAMES[k]={title:t,cls:C,sem,chapter:B.chapter,move:m,total:m==='run'?8:10,concept:1,round(g){MECH[m](g,GEN[k]());}};
    const at=list.findIndex(x=>x[0]===b);list.splice(at+1+i,0,[k,t,m,B.chapter]);});});
  // ---- chapter tabs: one chapter open at a time (first chapter by default) ----
  const css=document.createElement('style');css.textContent='.chnav{position:sticky;top:72px;z-index:5;display:flex;gap:8px;overflow-x:auto;padding:10px;margin:0 0 4px;background:linear-gradient(135deg,#0b4f58,#0f6e78);border-radius:16px;grid-column:1/-1;box-shadow:0 6px 16px rgba(0,0,0,.18);scrollbar-width:thin}.chnav button{flex:0 0 auto;display:flex;align-items:center;gap:8px;border:0;border-radius:14px;padding:7px 12px 7px 7px;font-family:inherit;background:rgba(255,255,255,.12);color:#fff;cursor:pointer;text-align:left;max-width:200px;min-height:52px;transition:transform .15s,background .15s}.chnav button:hover{background:rgba(255,255,255,.22);transform:translateY(-2px)}.chnav button i{flex:0 0 auto;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-weight:900;font-size:15px;background:#fff;color:#0f6e78}.chnav button span{display:flex;flex-direction:column;line-height:1.15}.chnav button b{font-size:12.5px;font-weight:800;white-space:normal;max-width:132px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}.chnav button small{font-size:11px;opacity:.85}.chnav button.on{background:#ffd23f;color:#14313a;box-shadow:0 4px 0 #b8860b}.chnav button.on i{background:#14313a;color:#ffd23f}.chsec{display:contents}.chsec[hidden]{display:none}.chgrp{grid-column:1/-1;margin:8px 0 2px;padding:12px 16px;border-radius:16px;background:linear-gradient(90deg,#fff7d6,#ffe9a8);color:#14313a;font-size:19px;font-weight:900;display:flex;align-items:center;gap:12px}.chgrp i{font-style:normal;background:#0f6e78;color:#fff;border-radius:12px;padding:4px 12px;font-size:14px}.chgrp small{margin-left:auto;font-size:13px;font-weight:700;color:#0f6e78}.chpn{grid-column:1/-1;display:flex;justify-content:space-between;gap:10px;margin:4px 0 10px}.chpn button{border:0;border-radius:999px;padding:9px 16px;font-family:inherit;font-weight:800;font-size:14px;background:#fff;color:#0f6e78;cursor:pointer}.chpn button:hover{background:#ffd23f;color:#14313a}.gtile .alltag{background:#ffd23f;color:#14313a}';document.head.appendChild(css);css.textContent+='.chpills{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:8px;margin:0 0 6px}.chpills button{border:0;border-radius:999px;padding:7px 16px;font-family:inherit;font-size:14px;font-weight:800;background:#fff;color:#0f6e78;cursor:pointer;box-shadow:0 3px 0 rgba(0,0,0,.15);transition:transform .12s}.chpills button:hover{transform:translateY(-2px)}.chpills button.on{background:#ffd23f;color:#14313a;box-shadow:0 3px 0 #b8860b}.chgrid{position:static;display:grid;grid-template-columns:repeat(auto-fill,minmax(165px,1fr));overflow:visible}.chgrid button{max-width:none;width:100%}.chgrid button b{max-width:none}@media(max-width:600px){.chgrid{grid-template-columns:1fr 1fr}}.chdd{align-items:center;flex-wrap:nowrap;overflow:visible}.chdd label{flex:1;display:flex;align-items:center;gap:10px;color:#fff;font-weight:800;font-size:14px;min-width:0}.chdd label span{white-space:nowrap}.chdd select{flex:1;min-width:0;font-family:inherit;font-size:16px;font-weight:800;color:#14313a;background:#ffd23f;border:0;border-radius:12px;padding:11px 12px;cursor:pointer;box-shadow:0 4px 0 #b8860b}.chdd .chpv,.chdd .chnx{flex:0 0 auto;width:44px;height:44px;border-radius:50%;padding:0;justify-content:center;font-size:26px;font-weight:900;background:#fff;color:#0f6e78;min-height:0}.chdd .chpv:disabled,.chdd .chnx:disabled{opacity:.35;cursor:default;transform:none}@media(max-width:600px){.chdd label span{display:none}}';
@@ -814,7 +886,7 @@ GEN.s7f=function(){const t=(window.__TS?pick(window.__TS):pick([0, 1, 2, 4, 8]))
   const stop=gl.querySelector('h3.cls-head');const tiles=[...gl.querySelectorAll(':scope>.gtile')].filter(t=>!stop||(t.compareDocumentPosition(stop)&4));
   const G=t=>GAMES[t.dataset.g]||{};const cls=String(G(tiles[0]||{dataset:{}}).cls||'');
   const chs=[];tiles.forEach(t=>{const c=G(t).chapter;if(c&&!/^Review/.test(c)&&!chs.includes(c))chs.push(c);});if(chs.length<2)return;
-  const num=c=>cls==='7'&&CH7[c]?CH7[c]:0;chs.sort((a,b)=>(num(a)||99)-(num(b)||99));
+  const CHM={'6':CH6,'7':CH7}[cls]||{};const num=c=>CHM[c]||0;chs.sort((a,b)=>(num(a)||99)-(num(b)||99));
   const rev=tiles.filter(t=>/^Review/.test(G(t).chapter||''));const tabs=chs.map((c,i)=>({c,n:num(c)||i+1,ts:tiles.filter(t=>G(t).chapter===c)}));if(rev.length)tabs.push({c:'Review',n:'★',ts:rev});
   const ref=document.createComment('g');gl.insertBefore(ref,tiles[0]);
   const nav=document.createElement('div');nav.className='chpills';nav.innerHTML=tabs.map((T,i)=>'<button data-j="'+i+'" title="'+T.c.replace(/"/g,'')+'">'+(T.c==='Review'?'★ Review':'Ch '+T.n)+'</button>').join('');gl.insertBefore(nav,ref);
@@ -825,6 +897,6 @@ GEN.s7f=function(){const t=(window.__TS?pick(window.__TS):pick([0, 1, 2, 4, 8]))
   const show=(j,scroll)=>{secs.forEach((s,i)=>s.hidden=i!==j);nav.querySelectorAll('button').forEach((b,i)=>b.classList.toggle('on',i===j));try{sessionStorage.setItem(key,j);}catch(e){}if(scroll)nav.scrollIntoView({behavior:'smooth',block:'start'});};
   nav.querySelectorAll('button').forEach(b=>b.onclick=()=>show(+b.dataset.j));gl.querySelectorAll('.chpn button').forEach(b=>b.onclick=()=>show(+b.dataset.go,1));
   let st=0;try{st=+(sessionStorage.getItem(key)||0);}catch(e){}show(st<secs.length?st:0);};
- new MutationObserver(()=>{const gl=document.getElementById('glist');if(gl&&!gl.querySelector('.chnav'))delete gl.dataset.grp;group();}).observe(document.body,{childList:true,subtree:true});
+ new MutationObserver(()=>{const gl=document.getElementById('glist');if(gl&&!gl.querySelector('.chpills'))delete gl.dataset.grp;group();}).observe(document.body,{childList:true,subtree:true});
  const on=document.querySelector('#seg button.on');if(on)on.click();else group();
 })();
