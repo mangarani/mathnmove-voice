@@ -920,6 +920,65 @@ GEN.c6a=function(){const t=(window.__TS?pick(window.__TS):pick([0,0,1,2,3,4,5,6,
  const x=rand(3,20)*5,k=rand(2,Math.min(5,Math.floor(355/x))),v=x*k,j=ty(v);return mkQ('<b>'+x+'° × '+k+' = '+v+'°</b>. What type of angle is it?',TY[j],TY.filter((y,i)=>i!==j),x+'° × '+k+' = '+v+'°, which is '+TY[j].toLowerCase()+'.',v+'° → '+TY[j]);};
 })();
 
+
+// --- Class 6 Sem 1 · Ch 3 · Number Play: taller neighbours, supercells, digit sums, palindromes, Kaprekar, Collatz ---
+(()=>{const{SIMS,sv,T}=window.MM_SIM;if(!SIMS)return;
+ const f=n=>Number(n).toLocaleString('en-IN'),rev=n=>+String(n).split('').reverse().join(''),pal=n=>String(n)===String(n).split('').reverse().join('');
+ const cap=s=>T(200,222,s,'text-anchor="middle" font-size="15" font-weight="900" fill="#14313a"');
+ const box=(x,y,w,h,fill,txt,tc,fs)=>'<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="8" fill="'+fill+'" stroke="#14313a" stroke-width="1.5"/>'+T(x+w/2,y+h/2+5,txt,'text-anchor="middle" font-size="'+(fs||14)+'" font-weight="800" fill="'+(tc||'#14313a')+'"');
+ const ARR=[[3,5,1,4,2],[1,2,3,4,5],[5,4,3,2,1],[2,5,1,4,3],[4,1,5,2,3],[1,5,2,4,3],[3,1,5,2,4]];
+ SIMS.nplay3={c:[{id:'m',l:'Explore (as in the textbook)',opts:['3.1 Taller neighbours','3.3 Supercells','3.5 Reverse and add','3.7 Kaprekar 6174','3.11 Collatz'],v:2},
+  {id:'r',l:'Arrangement',min:1,max:7,v:1,show:V=>V.m===0},
+  {id:'t',l:'Table',min:1,max:4,v:1,show:V=>V.m===1},
+  {id:'a',l:'Start number',min:10,max:99,v:39,show:V=>V.m===2},
+  {id:'k',l:'Start number (4 digits)',min:1000,max:9998,s:7,v:6382,show:V=>V.m===3},
+  {id:'c',l:'Start number',min:2,max:40,v:12,show:V=>V.m===4}],
+ d:V=>{let b='';
+  if(V.m===0){const h=ARR[V.r-1],say=h.map((x,i)=>(i>0&&h[i-1]>x?1:0)+(i<4&&h[i+1]>x?1:0));
+   h.forEach((x,i)=>{const X=60+i*70,H=30+x*20;b+='<circle cx="'+(X+20)+'" cy="'+(190-H-12)+'" r="12" fill="#fcd34d"/>'+'<rect x="'+(X+6)+'" y="'+(190-H)+'" width="28" height="'+H+'" rx="8" fill="#3a86ff"/>'+T(X+20,190-H-32,say[i],'text-anchor="middle" font-size="22" font-weight="900" fill="#ef4444"');});
+   b+='<line x1="40" y1="190" x2="380" y2="190" stroke="#14313a" stroke-width="3"/>';
+   return [sv(400,232,b+cap('Each child says: '+say.join(', '))),'<p>Each child says how many of their neighbours are taller: 0, 1 or 2. Children at the ends have only one neighbour, so they can never say 2.</p>'];}
+  if(V.m===1){const TB=[[43,79,75,63,10,29,28,34],[200,577,626,345,790,694,109,198],[6828,670,9435,3780,3708,7308,8000,5583],[1234,4321,2143,3412,1432,4123,2341,3214]][V.t-1];const sup=TB.map((x,i)=>(i===0||TB[i-1]<x)&&(i===TB.length-1||TB[i+1]<x));
+   TB.forEach((x,i)=>{b+=box(8+i*48,80,46,44,sup[i]?'#fde68a':'#fff',f(x),'#14313a',x>999?10.5:14);});
+   return [sv(400,232,b+cap('Supercells: '+TB.filter((x,i)=>sup[i]).map(f).join(', '))),'<p>A cell is a supercell if its number is larger than the numbers in the cells next to it. The largest number is always a supercell.</p>'];}
+  if(V.m===2){let n=V.a,st=[];for(let i=0;i<8&&!pal(n);i++){st.push(n+' + '+rev(n)+' = '+(n+rev(n)));n=n+rev(n);}
+   if(pal(V.a))st=[V.a+' is already a palindrome'];
+   st.forEach((s,i)=>b+=T(200,30+i*22,s,'text-anchor="middle" font-size="15" font-weight="700" fill="#334155"'));
+   const done=pal(n);return [sv(400,232,b+cap(done?'Palindrome reached: '+f(n)+' ('+(pal(V.a)?0:st.length)+' step'+(st.length===1?'':'s')+')':'Not yet a palindrome after 8 steps… keep going!')),'<p>Reverse the digits and add. Stop when you get a palindrome (a number that reads the same both ways, like 121).</p>'];}
+  if(V.m===3){let n=V.k;const ds=String(n).split('');if(new Set(ds).size<2)return [sv(400,232,cap('Use at least two different digits')),''];
+   const st=[];for(let i=0;i<7&&n!==6174;i++){const s=String(n).padStart(4,'0').split('').sort(),B=+s.join(''),A=+s.slice().reverse().join('');st.push(A+' − '+String(B).padStart(4,'0')+' = '+(A-B));n=A-B;}
+   st.forEach((s,i)=>b+=T(200,30+i*24,s,'text-anchor="middle" font-size="15" font-weight="700" fill="'+(s.endsWith('6174')?'#dc2626':'#334155')+'"'));
+   return [sv(400,232,b+cap(V.k+' reaches 6174 in '+st.length+' round'+(st.length===1?'':'s'))),'<p>Largest number from the digits (A) − smallest number (B) = C. Repeat with C. You always reach 6174, the Kaprekar constant (D. R. Kaprekar, 1949).</p>'];}
+  let n=V.c;const sq=[n];while(n!==1&&sq.length<500){n=n%2?3*n+1:n/2;sq.push(n);}
+  const mx=Math.max(...sq),w=Math.min(24,380/sq.length);const sc=x=>Math.sqrt(x/mx);sq.forEach((x,i)=>{const H=Math.max(3,sc(x)*150);b+='<rect x="'+(10+i*w)+'" y="'+(175-H)+'" width="'+Math.max(1,w-(w>4?2:0.5))+'" height="'+H+'" fill="'+(x%2?'#f59e0b':'#3a86ff')+'"/>';});
+  b+=T(200,196,sq.slice(0,14).join(', ')+(sq.length>14?', …':''),'text-anchor="middle" font-size="12" fill="#475569"');
+  return [sv(400,232,b+cap(V.c+' reaches 1 after '+(sq.length-1)+' steps (highest '+f(mx)+')')),'<p>Even → take half (blue). Odd → × 3 + 1 (orange). Collatz (1937) guessed every start reaches 1. Nobody has proved it yet!</p>'];}};
+})();
+(()=>{const{GEN,CONCEPT,GAMES,mkQ,rand,pick}=window.MM_SIM;if(!GEN)return;
+ if(GAMES&&GAMES.c6e)GAMES.c6e.title='Number Play Arrows';
+CONCEPT.c6e={t:'Number Play (Ch 3)',te:'సంఖ్యలతో ఆట',p:['Taller neighbours: each child says how many neighbours are taller (0, 1 or 2).','Supercell: a number larger than all the numbers next to it. The largest number is always a supercell.','Digit sum: add all the digits (4534 → 4 + 5 + 3 + 4 = 16). There are 9 one-digit, 90 two-digit and 900 three-digit numbers.','Palindrome: reads the same both ways (66, 848, 12321). Reverse and add (39 + 93 = 132, 132 + 231 = 363) usually reaches a palindrome.','Kaprekar: largest − smallest number from the 4 digits, repeated, always reaches 6174.','Collatz: even → half, odd → × 3 + 1. Every start tried so far reaches 1 (still unsolved!).'],
+ e:['4534 → digit sum 16 → 1 + 6 = 7','Smallest number with digit sum 14 → 59','6382 → 8632 − 2368 = 6264 → 6642 − 2466 = 4176 → 7641 − 1467 = 6174','12 → 6 → 3 → 10 → 5 → 16 → 8 → 4 → 2 → 1','Smallest 5-digit palindrome 10,001; largest 99,999'],
+ steps:['Read the rule carefully (neighbours, digits, reverse, largest − smallest, half or × 3 + 1).','Work one step at a time and write each answer.','Check: is it a palindrome? Is it 6174? Is it 1?','Look for the pattern and explain why it happens.'],
+ mis:'Forgetting that the end cells/children have only one neighbour, or writing the smallest number with a 0 in front wrongly in Kaprekar (use 0 as a digit: 2466, 0999).',sim:'nplay3'};
+ const f=n=>Number(n).toLocaleString('en-IN'),rev=n=>+String(n).split('').reverse().join(''),pal=n=>String(n)===String(n).split('').reverse().join(''),ds=n=>String(n).split('').reduce((a,c)=>a+ +c,0);
+ const mk4=()=>{let s;do{s=[rand(1,9),rand(0,9),rand(0,9),rand(0,9)];}while(new Set(s).size<3);return s;};
+GEN.c6e=function(){const t=(window.__TS?pick(window.__TS):rand(0,13));
+ if(t===0){const n=pick([rand(100,999),rand(1000,9999)]),s=ds(n);return mkQ('Digit sum of <b>'+f(n)+'</b> = ?',s,[s+1,s-1,s+2,s+9].filter(v=>v>0),'Add the digits: '+String(n).split('').join(' + ')+' = '+s+'.',String(n).split('').join(' + ')+' = '+s);}
+ if(t===1){const a=rand(1,9),b=rand(0,9),c=rand(0,9);const p=pick([a*11,a*101+b*10,a*1001+b*110,a*10001+b*1010+c*100]);const non=[];while(non.length<4){const x=rand(10,99999);if(!pal(x)&&!non.includes(x))non.push(x);}return mkQ('Which number is a <b>palindrome</b>?',f(p),non.map(f),f(p)+' reads the same from left to right and from right to left.',f(p)+' is a palindrome');}
+ if(t===2){let n;do{n=rand(12,98);}while(pal(n));const r=rev(n);return mkQ('Reverse and add: <b>'+n+' + '+String(n).split('').reverse().join('')+'</b> = ?',n+r,[n+r+1,n+r-10,n+r+10,n*2].filter(v=>v!==n+r),'The reverse of '+n+' is '+String(n).split('').reverse().join('')+'. '+n+' + '+r+' = '+(n+r)+'.'+(pal(n+r)?' It is a palindrome!':''),n+' + '+r+' = '+(n+r));}
+ if(t===3){const s=mk4(),B=+s.slice().sort().join(''),A=+s.slice().sort().reverse().join('');const Bs=s.slice().sort().join('');return mkQ('Kaprekar step for <b>'+s.join('')+'</b>: largest − smallest = ?',A-B,[A-B+10,A-B-90,A+B,A-B+100].filter(v=>v>0&&v!==A-B),'Largest: '+A+', smallest: '+Bs+'. '+A+' − '+Bs+' = '+(A-B)+'.',A+' − '+Bs+' = '+(A-B));}
+ if(t===4){const s=mk4().filter((x,i)=>i<4),big=Math.random()<.5,A=s.slice().sort().reverse().join(''),nz=s.slice().sort(),k=nz.findIndex(x=>x>0),Bm=[nz[k]].concat(nz.filter((x,i)=>i!==k)).join('');const ans=big?A:Bm;return mkQ((big?'Largest':'Smallest')+' 4-digit number using <b>'+s.join(', ')+'</b>?',+ans,[+A,+Bm,+s.join(''),+s.slice().reverse().join(''),+(A.slice(0,2)+A[3]+A[2])].filter(v=>v!==+ans&&v>=1000).map(v=>v),big?'Put the biggest digit first: '+A+'.':'Put the smallest non-zero digit first, then the rest in increasing order: '+Bm+'.',(big?'Largest = ':'Smallest = ')+ans);}
+ if(t===5){const n=rand(3,80),nx=n%2?3*n+1:n/2;return mkQ('Collatz rule: next number after <b>'+n+'</b>?',nx,[n%2?n/2+.5|0:3*n+1,n*2,n+1,n%2?3*n:n/2+1].filter(v=>v!==nx&&v>0),n+' is '+(n%2?'odd, so 3 × '+n+' + 1 = '+nx:'even, so half of '+n+' = '+nx)+'.',n%2?'odd → 3 × '+n+' + 1 = '+nx:'even → '+n+' ÷ 2 = '+nx);}
+ if(t===6){let a,b,c;do{a=rand(100,999);b=rand(100,999);c=rand(100,999);}while(!(b>a&&b>c)||new Set([a,b,c]).size<3);return mkQ('Cells <b>'+a+' | '+b+' | '+c+'</b>. Which is a supercell?',b,[a,c,a+c].filter(v=>v!==b),b+' is larger than both its neighbours '+a+' and '+c+', so it is a supercell.',b+' > '+a+' and '+b+' > '+c);}
+ if(t===7){const h=[1,2,3,4,5].sort(()=>Math.random()-.5),i=rand(0,4),say=(i>0&&h[i-1]>h[i]?1:0)+(i<4&&h[i+1]>h[i]?1:0);return mkQ('Heights in a line: <b>'+h.join(', ')+'</b>. The child of height <b>'+h[i]+'</b> says?',say,[0,1,2,3].filter(v=>v!==say),'Count the neighbours taller than '+h[i]+': '+say+'.',h[i]+' has '+say+' taller neighbour'+(say===1?'':'s'));}
+ if(t===8){const F=[['1-digit',9],['2-digit',90],['3-digit',900],['4-digit',9000],['5-digit',90000]],x=pick(F);return mkQ('How many <b>'+x[0]+'</b> numbers are there?',f(x[1]),[x[1]/9*10,x[1]+1,x[1]/9*8,x[1]*10].map(f),'1-digit: 9 · 2-digit: 90 (10 to 99) · 3-digit: 900 · 4-digit: 9,000 · 5-digit: 90,000.',x[0]+' numbers: '+f(x[1]));}
+ if(t===9){const k=rand(10,27),r=k%9,sm=+((r?String(r):'')+'9'.repeat(Math.floor(k/9)));return mkQ('Smallest number whose digit sum is <b>'+k+'</b>?',sm,[rev(sm)!==sm?rev(sm):sm+90,sm+1,+(String(sm)+'0')],'Use as many 9s as possible, with the smallest digit in front: '+sm+' ('+String(sm).split('').join(' + ')+' = '+k+').','Smallest with digit sum '+k+' = '+sm);}
+ if(t===10){const T=[['4:44','4:45'],['10:01','10:10'],['12:21','12:12'],['1:01','1:10'],['11:11','11:12'],['5:05','5:50'],['2:22','2:23']],x=pick(T),o=T.filter(y=>y!==x).map(y=>y[1]);return mkQ('Which clock time is a <b>palindrome</b>?',x[0],[x[1]].concat(o.slice(0,4)).filter((v,i,a)=>a.indexOf(v)===i),x[0]+' reads the same backwards: '+x[0].replace(':','')+'.',x[0]+' is a palindromic time');}
+ if(t===11){const d=mk4();let ns=[];let g=0;while(ns.length<4&&g++<200){const n=+d.slice().sort(()=>Math.random()-.5).join('');if(n>=1000&&!ns.includes(n))ns.push(n);}if(ns.length<4)ns=[9950,9590,9905,9059];const big=Math.random()<.5,ans=big?Math.max(...ns):Math.min(...ns);return mkQ('Which is the <b>'+(big?'largest':'smallest')+'</b>?',f(ans),ns.filter(v=>v!==ans).map(f),'Compare the thousands first, then hundreds, tens and units: '+f(ans)+' is the '+(big?'largest':'smallest')+'.',f(ans)+' is the '+(big?'largest':'smallest'));}
+ if(t===12){const A=pick([[25000,13000,400],[40000,1500,300],[12000,7000,800],[63000,1500,400]]),k=rand(1,3),v=A[0]+A[1]+A[2]*k;return mkQ('<b>'+f(A[0])+' + '+f(A[1])+' + '+f(A[2])+' × '+k+'</b> = ?',f(v),[v+1000,v-A[2],v+A[2],v+10000].map(f),f(A[0])+' + '+f(A[1])+' = '+f(A[0]+A[1])+'; '+f(A[2])+' × '+k+' = '+f(A[2]*k)+'; total '+f(v)+'.','= '+f(v));}
+ const q=pick([['smallest 5-digit palindrome',10001,[10000,11111,10101]],['largest 5-digit palindrome',99999,[99899,98889,100001]],['sum of the smallest and largest 5-digit palindromes',110000,[109999,100000,111110]],['difference between the largest and smallest 5-digit palindromes',89998,[89999,90000,88888]],['smallest 3-digit palindrome',101,[100,111,110]],['largest 4-digit palindrome',9999,[9889,9998,1001]]]);return mkQ('What is the <b>'+q[0]+'</b>?',f(q[1]),q[2].map(f),'Smallest 5-digit palindrome 10,001; largest 99,999. Sum 1,10,000; difference 89,998.',q[0]+' = '+f(q[1]));};
+})();
+
 // ===== Class 7: three concept games per chapter + chapter-wise arrangement with quick navigation =====
 (()=>{const M=window.MM_SIM;if(!M||!M.GAMES||!M.CLASSG)return;const{GEN,CONCEPT,GAMES,CLASSG,CLASSG2,MECH}=M;
  const CH7={'Large Numbers Around Us':1,'Arithmetic Expressions':2,'A Peek Beyond the Point':3,'Expressions using Letter-Numbers':4,'Parallel and Intersecting Lines':5,'Number Play':6,'A Tale of Three Intersecting Lines':7,'Working with Fractions':8,'Geometric Twins':9,'Operations with Integers':10,'Finding Common Ground':11,'Another Peek Beyond the Point':12,'Connecting the Dots':13,'Constructions and Tilings':14,'Finding the Unknown':15};
@@ -940,6 +999,7 @@ GEN.c6a=function(){const t=(window.__TS?pick(window.__TS):pick([0,0,1,2,3,4,5,6,
   ['s7g',2,[['Mean Butterflies','whack',[0,4]],['Median Fruit Slice','slice',[1,2,6]],['Range & Questions Hands Up','hands',[3,5]]]],
   ['s7h',2,[['Construction Clap','clap',[3,4,5,7]],['Angles at a Point Slice','slice',[2,6]],['Which Shapes Tile? Basket','basket',[0,1]]]],
   ['s7f',2,[['Two-Step Fruit Slice','slice',[0,1]],['Both Sides Clap','clap',[2]],['Divide & Brackets Butterflies','whack',[4,8]]]]];
+ NEW.push(['c6e',1,[['Digit Play Balloons','balloon',[0,4,8,9,11]],['Palindrome & Kaprekar Catch','catch',[1,2,3,10,13]],['Number Patterns Race','run',[5,6,7,12]]]]);
  NEW.push(['c6a',1,[['Angle Measures Catch','catch',[1,2,6,12,13]],['Missing Angle Race','run',[3,4,5,10,11]],['Points, Lines & Rays Arrows','arrow',[7,8,9]]]]);
  NEW.push(['c6c',1,[['Next Number Balloons','balloon',[0,12]],['Adding Up Patterns Catch','catch',[2,3,4,5,6,7,8]],['Sequences & Shapes Arrows','arrow',[1,9,10,11]]]]);
  NEW.forEach(([b,sem,L])=>{const B=GAMES[b];if(!B||!GEN[b])return;const C=String(B.cls);const list=sem===2?CLASSG2[C]:CLASSG[C];if(!list)return;
