@@ -209,4 +209,44 @@ SIMS.peek=(()=>{const fx=(v,d)=>v.toFixed(d);
    ['188 million instead of 1.8 million','Cents were processed as euros (1 cent = 1⁄100 euro): every amount became 100 times too big.']][i];
   return[sv(400,80,T(200,48,tx[0],'text-anchor="middle" font-size="16" font-weight="900" fill="#0f6e78"')),'<b>'+MI[i]+':</b> '+tx[1]];}};})();
 
+// --- Class 7 Ch 4 · Expressions using Letter-Numbers (follows the textbook) ---
+SIMS.letters=(()=>{const mn=v=>String(v).replace('-','−');
+ const MM=[['a = −4','10 − a',6,14,'10 − (−4) = 10 + 4'],['d = 6','3d',36,18,'3d means 3 × d = 3 × 6, not 36'],['s = 7','3s − 2',15,19,'3 × 7 − 2 = 21 − 2'],['r = 8','2r + 1',29,17,'2 × 8 + 1 = 16 + 1, not 28 + 1'],['j = 5','2j',10,10,'2 × 5 = 10 — this one is correct!'],['m = −6','3(m + 1)',19,-15,'3 × (−6 + 1) = 3 × (−5)'],['f = 3, g = 1','2f − 2g',2,4,'2 × 3 − 2 × 1 = 6 − 2'],['t = 4, b = 3','2t + b',24,11,'2 × 4 + 3 = 8 + 3, not 24'],['h = 5, n = 6','h − (3 − n)',4,8,'5 − (3 − 6) = 5 − (−3) = 5 + 3']];
+ const D=['A','B','C'],DC=['#3b82f6','#ec4899','#22c55e'];
+ return{c:[{id:'m',l:'Explore (as in the textbook)',opts:['4.1 Sita & Geeta','4.1 Matchstick Ls','4.1 Laddu cost','4.3 Mind the mistake','4.4 Like terms','4.5 Calendar','4.5 Matchstick triangles','4.5 Saree designs'],v:0},
+  {id:'g',l:'Geeta’s age g (years)',min:1,max:60,v:10,show:V=>V.m===0},
+  {id:'n',l:'Number of Ls, n',min:1,max:10,v:4,show:V=>V.m===1},
+  {id:'c',l:'Coconuts c',min:0,max:15,v:10,show:V=>V.m===2},{id:'j',l:'Jaggery j (kg)',min:0,max:10,v:5,show:V=>V.m===2},
+  {id:'mm',l:'Check the work',opts:MM.map(x=>x[0]+': '+x[1]),v:0,show:V=>V.m===3},
+  {id:'v',l:'Breadth v',min:1,max:5,v:3,show:V=>V.m===4},{id:'x',l:'First length',min:1,max:7,v:4,show:V=>V.m===4},{id:'y',l:'Second length',min:1,max:6,v:3,show:V=>V.m===4},
+  {id:'a',l:'Top-left date a',min:1,max:22,v:12,show:V=>V.m===5},{id:'sh',l:'Shape',opts:['2 × 2 square','Plus shape'],v:0,show:V=>V.m===5},
+  {id:'st',l:'Step y',min:1,max:9,v:4,show:V=>V.m===6},
+  {id:'p',l:'Position',min:1,max:150,v:122,show:V=>V.m===7}],
+ d:V=>{const m=V.m;
+  if(m===0){const g=V.g,s=g+3,H=x=>16+x*1.2;return[sv(400,120,'<rect x="40" y="'+(98-H(g))+'" width="40" height="'+H(g)+'" rx="5" fill="#ec4899"/>'+T(60,114,'Geeta '+g,'text-anchor="middle" font-size="12" font-weight="800"')+'<rect x="110" y="'+(98-H(s))+'" width="40" height="'+H(s)+'" rx="5" fill="#3b82f6"/>'+T(130,114,'Sita '+s,'text-anchor="middle" font-size="12" font-weight="800"')+
+    T(200,40,'g = '+g,'font-size="22" font-weight="900" fill="#db2777"')+T(200,76,'s = g + 3 = '+s,'font-size="22" font-weight="900" fill="#2563eb"')+T(200,108,'g = s − 3','font-size="15" fill="#64748b"')),
+   'Sita is 3 years older than Geeta. With the letter-number g for Geeta’s age, Sita’s age is the algebraic expression <b>g + 3</b>. When g = '+g+', s = '+g+' + 3 = <b>'+s+'</b>.'];}
+  if(m===1){const n=V.n;let b='';for(let i=0;i<n;i++){const x=20+i*36;b+='<line x1="'+x+'" y1="20" x2="'+x+'" y2="70" stroke="#b45309" stroke-width="5" stroke-linecap="round"/><line x1="'+x+'" y1="70" x2="'+(x+28)+'" y2="70" stroke="#b45309" stroke-width="5" stroke-linecap="round"/><circle cx="'+x+'" cy="20" r="4" fill="#dc2626"/><circle cx="'+(x+28)+'" cy="70" r="4" fill="#dc2626"/>';}
+   return[sv(400,110,b+T(200,100,n+' Ls → 2 × '+n+' = '+2*n+' matchsticks','text-anchor="middle" font-size="16" font-weight="900" fill="#0f6e78"')),'Each L needs 2 matchsticks, so n Ls need <b>2n</b> matchsticks (we write 2n for 2 × n). For n = '+n+': <b>'+2*n+'</b>.'];}
+  if(m===2){const c=V.c,j=V.j,t=35*c+60*j;return[sv(400,110,T(200,36,'35c + 60j','text-anchor="middle" font-size="26" font-weight="900" fill="#0f6e78"')+T(200,72,'= 35 × '+c+' + 60 × '+j,'text-anchor="middle" font-size="18" font-weight="800"')+T(200,102,'= '+(35*c)+' + '+(60*j)+' = ₹'+t,'text-anchor="middle" font-size="20" font-weight="900" fill="#16a34a"')),
+   'Rumana pays ₹35 per coconut and ₹60 per kg of jaggery. For c coconuts and j kg jaggery: <b>35c + 60j</b>. Its terms are 35c and 60j. Here: <b>₹'+t+'</b>.'];}
+  if(m===3){const[g,e,w,r,why]=MM[V.mm],ok=w===r;return[sv(400,110,T(200,30,'If '+g+', then '+e+' = ?','text-anchor="middle" font-size="18" font-weight="800"')+T(200,64,'Written: '+mn(w)+(ok?'  ✓':'  ✗'),'text-anchor="middle" font-size="20" font-weight="900" fill="'+(ok?'#16a34a':'#dc2626')+'"')+(ok?'':T(200,98,'Correct: '+mn(r),'text-anchor="middle" font-size="22" font-weight="900" fill="#16a34a"'))),
+   (ok?'<b>No mistake.</b> ':'<b>Mind the mistake, mend the mistake:</b> ')+why+' = <b>'+mn(r)+'</b>.'];}
+  if(m===4){const v=V.v,x=V.x,y=V.y,u=26;let b='';for(let i=0;i<x+y;i++)for(let k=0;k<v;k++)b+='<rect x="'+(20+i*u)+'" y="'+(16+k*u)+'" width="'+(u-2)+'" height="'+(u-2)+'" rx="3" fill="'+(i<x?'#93c5fd':'#f9a8d4')+'"/>';
+   b+=T(20+x*u/2,16+v*u+18,x+'v','text-anchor="middle" font-size="15" font-weight="900" fill="#2563eb"')+T(20+(x+y/2)*u,16+v*u+18,y+'v','text-anchor="middle" font-size="15" font-weight="900" fill="#db2777"');
+   return[sv(400,40+v*u,b),'Area of the two parts: <b>'+x+'v + '+y+'v</b>. The whole rectangle is v by ('+x+' + '+y+'), so its area is <b>'+(x+y)+'v</b>. Like terms add: '+x+'v + '+y+'v = '+(x+y)+'v. Here v = '+v+': '+(x+y)*v+' squares.'];}
+  if(m===5){let a=V.a;const cw=46,ch=30;if((a-1)%7===6)a-=1;if(V.sh===1&&(a-1)%7===0)a+=1;let b='';const col=k=>(k-1)%7,row=k=>Math.floor((k-1)/7);const plus=V.sh===1;
+   const sel=plus?[a,a+6,a+7,a+8,a+14].map(z=>z):[a,a+1,a+7,a+8];const cen=a+7;
+   for(let k=1;k<=42;k++){const x=10+col(k)*cw+(plus?0:0),y=8+row(k)*ch,on=sel.includes(k);b+='<rect x="'+x+'" y="'+y+'" width="'+(cw-3)+'" height="'+(ch-3)+'" rx="5" fill="'+(on?(plus&&k===cen?'#f59e0b':'#fde68a'):'#f1f5f9')+'"/>'+T(x+(cw-3)/2,y+20,k,'text-anchor="middle" font-size="13" font-weight="'+(on?900:500)+'"');}
+   if(!plus){const s1=a+a+8,s2=a+1+a+7;return[sv(400,190,b),'Diagonals: '+a+' + '+(a+8)+' = <b>'+s1+'</b> and '+(a+1)+' + '+(a+7)+' = <b>'+s2+'</b>. With top-left a: a + (a + 8) = 2a + 8 and (a + 1) + (a + 7) = 2a + 8. Always equal!'];}
+   const S=sel.reduce((p,q)=>p+q,0);return[sv(400,190,b),'Plus shape with centre a = '+cen+': (a − 7) + (a − 1) + a + (a + 1) + (a + 7) = <b>5a</b>. Sum = '+S+' = 5 × '+cen+'.'];}
+  if(m===6){const y=V.st;let b='';const L=Math.min(70,700/(y+1));for(let i=0;i<y;i++){const x0=20+i*L/2,up=i%2===0;const p=up?[[x0,90],[x0+L/2,90-L*.87],[x0+L,90]]:[[x0,90-L*.87],[x0+L/2,90],[x0+L,90-L*.87]];
+    b+='<polygon points="'+p.map(q=>q.join(',')).join(' ')+'" fill="'+(up?'#fde68a':'#fef3c7')+'"/>';}
+   const segs=[];for(let i=0;i<=y;i++){const x=20+i*L/2;segs.push([x,i%2===0?90:90-L*.87,x+L/2,i%2===0?90-L*.87:90,'#ea580c']);}
+   for(let i=0;i<y;i++){const x=20+i*L/2;if(i%2===0)segs.push([x,90,x+L,90,'#2563eb']);else segs.push([x,90-L*.87,x+L,90-L*.87,'#2563eb']);}
+   segs.forEach(s=>b+='<line x1="'+s[0]+'" y1="'+s[1]+'" x2="'+s[2]+'" y2="'+s[3]+'" stroke="'+s[4]+'" stroke-width="5" stroke-linecap="round"/>');
+   return[sv(400,104,b),'Step '+y+': '+y+' triangles. Horizontal sticks (blue) = '+y+', slanting sticks (orange) = '+(y+1)+'. Total = '+y+' + ('+y+' + 1) = <b>2y + 1 = '+(2*y+1)+'</b>. Also 3 + 2(y − 1) = 2y + 1. Step 33 needs 67.'];}
+  const p=V.p,r=p%3,d=r===1?0:r===2?1:2,nth=Math.ceil(p/3);let b='';for(let i=Math.max(1,p-5);i<=Math.max(1,p-5)+11;i++){const dd=(i-1)%3,x=10+(i-Math.max(1,p-5))*32;b+='<rect x="'+x+'" y="20" width="30" height="44" rx="6" fill="'+DC[dd]+'" opacity="'+(i===p?1:.35)+'"/>'+T(x+15,48,D[dd],'text-anchor="middle" font-size="16" font-weight="900" fill="#fff"')+T(x+15,82,i,'text-anchor="middle" font-size="10"');}
+  return[sv(400,92,b),'Position <b>'+p+'</b> ÷ 3 leaves remainder '+r+' → <b>Design '+D[d]+'</b> (its '+nth+'th time). Design A is at 3n − 2, B at 3n − 1, C at 3n.'];}};})();
+
 })();
