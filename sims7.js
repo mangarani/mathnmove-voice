@@ -467,6 +467,40 @@ SIMS.intop=(()=>{const G='#16a34a',RD='#dc2626',tk=(x,y,c,o)=>'<circle cx="'+x+'
   if(!n)s+=T(200,40,'a = 0 → 0','text-anchor="middle" font-size="18" font-weight="900"');
   return[sv(400,Math.max(60,n*26+16),s),sg(a)+' × ('+sg(b)+' + '+sg(c)+') = '+sg(a)+' × '+sg(b+c)+' = <b>'+a*(b+c)+'</b>, and '+sg(a)+' × '+sg(b)+' + '+sg(a)+' × '+sg(c)+' = '+a*b+' + '+sg(a*c)+' = <b>'+(a*b+a*c)+'</b>. '+(a<0?'(A negative multiplier adds the inverse tokens.) ':'')+'Distributive property: a × (b + c) = a × b + a × c.'];}};})();
 
+// --- Class 7 Sem 2 · Ch 11 · Finding Common Ground (HCF & LCM, follows the textbook) ---
+SIMS.hcfl=(()=>{const gcd=(a,b)=>b?gcd(b,a%b):a,PF=n=>{const f=[];for(let p=2;p*p<=n;p++)while(n%p===0){f.push(p);n/=p;}if(n>1)f.push(n);return f;},
+ cnt=n=>{const o={};PF(n).forEach(p=>o[p]=(o[p]||0)+1);return o;},sup=k=>k===1?'':String(k).split('').map(c=>'⁰¹²³⁴⁵⁶⁷⁸⁹'[c]).join(''),
+ pw=o=>Object.keys(o).map(Number).sort((a,b)=>a-b).filter(p=>o[p]).map(p=>p+sup(o[p])).join(' × ')||'1',fac=n=>{const f=[];for(let i=1;i<=n;i++)if(n%i===0)f.push(i);return f;},
+ chip=(x,y,t,on,w)=>'<rect x="'+x+'" y="'+(y-14)+'" width="'+(w||30)+'" height="20" rx="6" fill="'+(on?'#facc15':'#f1f5f9')+'" stroke="'+(on?'#b45309':'#cbd5e1')+'"/>'+T(x+(w||30)/2,y,t,'text-anchor="middle" font-size="11" font-weight="800"');
+ const PR=[[45,75],[112,84],[96,275],[30,72],[225,750],[14,35],[96,360],[105,95],[45,105],[222,370]];
+ return{c:[{id:'m',l:'Explore (as in the textbook)',opts:['11.1 Sudeepthi’s tiles','Lekhana’s rice bags','Prime factorisation','Factors from primes','HCF by primes (minimum)','11.2 Toran & puthareku','LCM by primes (maximum)','HCF × LCM = product'],v:0},
+  {id:'t',l:'Side of the square tile (ft)',opts:['1','2','4'],v:2,show:V=>V.m===0},
+  {id:'w',l:'Bag weight (kg)',opts:['1','2','3','4','6','12'],v:5,show:V=>V.m===1},
+  {id:'n',l:'Number',opts:['90','105','30','1200','225','840','360','96','121'],v:0,show:V=>V.m===2||V.m===3},
+  {id:'p',l:'Numbers',opts:PR.map(x=>x[0]+', '+x[1]),v:0,show:V=>V.m===4||V.m===6||V.m===7},
+  {id:'a',l:'Strip / days A',min:2,max:12,v:6,show:V=>V.m===5},{id:'b',l:'Strip / days B',min:2,max:12,v:8,show:V=>V.m===5}],
+ d:V=>{const m=V.m;
+  if(m===0){const t=[1,2,4][V.t],k=18;let s='<rect x="40" y="10" width="'+16*k+'" height="'+12*k+'" fill="#fef3c7" stroke="#14313a" stroke-width="2"/>';
+   for(let x=0;x<16;x+=t)for(let y=0;y<12;y+=t)s+='<rect x="'+(40+x*k)+'" y="'+(10+y*k)+'" width="'+t*k+'" height="'+t*k+'" fill="'+((x/t+y/t)%2?'#93c5fd':'#bfdbfe')+'" stroke="#1e3a8a" stroke-width=".8"/>';
+   s+=T(40+8*k,12*k+28,'16 ft','text-anchor="middle" font-size="12" font-weight="800"')+T(28,10+6*k,'12 ft','text-anchor="middle" font-size="12" font-weight="800" transform="rotate(-90 28 '+(10+6*k)+')"');
+   return[sv(400,12*k+36,s),'The tile side must divide 12 and 16. Factors of 12: 1, 2, 3, 4, 6, 12 · of 16: 1, 2, 4, 8, 16. Common: 1, 2, 4. '+t+' ft tiles → <b>'+(12/t)*(16/t)+' tiles</b>.'+(t===4?' The <b>highest</b> common factor, HCF(12, 16) = 4, uses the fewest tiles.':'')];}
+  if(m===1){const w=[1,2,3,4,6,12][V.w],F1=fac(84),F2=fac(108);let s='';F1.forEach((f,i)=>s+=chip(70+i*27,26,f,F2.includes(f),25));F2.forEach((f,i)=>s+=chip(70+i*27,60,f,F1.includes(f),25));s+=T(8,26,'84 kg','font-size="11" font-weight="900"')+T(8,60,'108 kg','font-size="11" font-weight="900"');
+   return[sv(400,76,s),'Common factors (yellow): 1, 2, 3, 4, 6, 12. Bags of '+w+' kg → '+84/w+' + '+108/w+' = <b>'+(84/w+108/w)+' bags</b>.'+(w===12?' The HCF, 12 kg, gives the fewest bags.':' Try a bigger common factor.')];}
+  if(m===2||m===3){const n=[90,105,30,1200,225,840,360,96,121][V.n],f=PF(n);
+   if(m===2){let s='',r=n;f.forEach((p,i)=>{s+=T(40,22+i*22,p,'text-anchor="end" font-size="14" font-weight="900" fill="#b45309"')+'<line x1="46" y1="'+(8+i*22)+'" x2="46" y2="'+(28+i*22)+'" stroke="#14313a"/><line x1="46" y1="'+(28+i*22)+'" x2="110" y2="'+(28+i*22)+'" stroke="#14313a"/>'+T(54,22+i*22,r,'font-size="14" font-weight="800"');r/=p;});s+=T(54,22+f.length*22,'1','font-size="14" font-weight="800"');
+    return[sv(400,Math.max(60,30+f.length*22),s+T(150,40,n+' = '+f.join(' × '),'font-size="16" font-weight="900" fill="#0f6e78"')),'Division method: keep dividing by a prime until you reach 1. The primes on the left give the prime factorisation <b>'+n+' = '+f.join(' × ')+'</b> = '+pw(cnt(n))+'. The prime factors are always the same, only the order may change.'+(n===96||n===121?' (96 has 6 prime factors, 121 only 2: bigger numbers need not have longer factorisations — a counterexample to Asrita’s conjecture.)':'')];}
+   const F=fac(n);let s='';F.forEach((x,i)=>s+=chip(10+(i%11)*35,24+Math.floor(i/11)*26,x,0,32));
+   return[sv(400,30+Math.ceil(F.length/11)*26,s),n+' = '+f.join(' × ')+'. Every factor is a <b>subpart</b> of this product (plus 1): <b>'+F.length+' factors</b>. E.g. '+(n===840?'2 × 2 × 7 = 28 is a factor, since 840 = 28 × 30.':n===225?'3 × 5 = 15, 3 × 3 × 5 = 45, 3 × 5 × 5 = 75.':'pick some primes from the list and multiply.')];}
+  const[a,b]=PR[V.p],A=cnt(a),B=cnt(b),P=[...new Set([...Object.keys(A),...Object.keys(B)])].map(Number).sort((x,y)=>x-y),H={},L={};P.forEach(p=>{H[p]=Math.min(A[p]||0,B[p]||0);L[p]=Math.max(A[p]||0,B[p]||0);});const h=gcd(a,b),l=a*b/h;
+  if(m===5){const A2=V.a,B2=V.b,L2=A2*B2/gcd(A2,B2);let s='';for(let i=1;i<=12;i++){s+=chip(40+(i-1)*30,26,A2*i,(A2*i)%B2===0,28)+chip(40+(i-1)*30,58,B2*i,(B2*i)%A2===0,28);}s+=T(4,26,'×'+A2,'font-size="11" font-weight="900"')+T(4,58,'×'+B2,'font-size="11" font-weight="900"');
+   return[sv(400,72,s),'Multiples of '+A2+' and '+B2+'. Common multiples are yellow. The <b>lowest</b> is <b>LCM = '+L2+'</b>. (Toran: strips 6 cm and 8 cm → 24 cm. Puthareku: every 7 days and every 10 days → 70 days.) There is no largest common multiple.'];}
+  let s='';const row=(y,n,o,mk)=>{let x=70;s+=T(8,y,n+' =','font-size="13" font-weight="900"');P.forEach(p=>{for(let i=0;i<(o[p]||0);i++){s+=chip(x,y,p,i<mk[p],26);x+=29;}});};
+  const MK=m===4?H:Object.fromEntries(P.map(p=>[p,(A[p]||0)>=(B[p]||0)?A[p]:0]));const MK2=m===4?H:Object.fromEntries(P.map(p=>[p,(A[p]||0)>=(B[p]||0)?0:B[p]]));
+  row(26,a,A,m===7?{}:MK);row(58,b,B,m===7?{}:MK2);
+  if(m===4)return[sv(400,70,s),'Common primes, each taken the <b>minimum</b> number of times (yellow): HCF = '+pw(H)+' = <b>'+h+'</b>.'+(h===1?' No common subpart: only 1 is common.':'')];
+  if(m===6)return[sv(400,70,s),'Every prime, taken the <b>maximum</b> number of times it appears in either (yellow): LCM = '+pw(L)+' = <b>'+l+'</b>.'];
+  return[sv(400,70,s),'HCF = '+pw(H)+' = '+h+', LCM = '+pw(L)+' = '+l+'. HCF × LCM = '+h+' × '+l+' = <b>'+h*l+'</b> = '+a+' × '+b+'. The common primes go into both, the others into the LCM only — so together they use every prime factor of the product exactly once.'];}};})();
+
 })();
 (()=>{const{GEN,CONCEPT,mkQ,fixed2,rand,pick,fr,frT,frR,fmtN,par,gcd}=window.MM_SIM;if(!GEN)return;
 const MG=(lx,cc)=>Object.keys(cc).forEach(k=>{const L=lx[k],C=cc[k];if(L.a)C.p=C.p.concat(L.a);C.steps=L.s||[];if(L.x)C.e=C.e.concat(L.x);C.mis=L.m||'';C.sim=L.sim||'';CONCEPT[k]=C;});
@@ -503,4 +537,19 @@ Object.assign(GEN,{ s7b(){const t=rand(0,7);
   if(t===7){const a=rand(-8,8)||-4,P=rand(-8,8),b=P-a;return mkQ('Carrom coin: first movement <b>'+S(a)+'</b>, final position <b>'+S(P)+'</b>. Second movement?',b,[-b,P+a,a-P].filter(x=>x!==b),'P = a + b, so b = P − a = '+S(P)+' − '+S(a)+' = '+b+'.','b = '+b);}
   const a=rand(-5,5)||-2,b=rand(-6,6),c=rand(-6,6),v=a*(b+c);return mkQ('<b>'+S(a)+' × ('+S(b)+' + '+S(c)+') = ?</b>',v,[a*b+c,-v,a*b-a*c].filter(x=>x!==v),'Distributive: '+S(a)+' × '+S(b)+' + '+S(a)+' × '+S(c)+' = '+a*b+' + '+S(a*c)+' = '+v+'.',S(a)+' × ('+S(b)+' + '+S(c)+') = '+v);},
 });
+})();
+(()=>{const{GEN,CONCEPT,mkQ,rand,pick,gcd}=window.MM_SIM;if(!GEN)return;const lcm=(a,b)=>a*b/gcd(a,b);
+CONCEPT.s7d={t:'Finding Common Ground: HCF & LCM (Sem 2 · Ch 11)',te:'ఉమ్మడి స్థలం: గ.సా.భా, క.సా.గు',p:['HCF (GCD): the highest common factor of the numbers.','LCM: the lowest common multiple of the numbers.','HCF: take each common prime the minimum number of times. LCM: take each prime the maximum number of times.','HCF × LCM = product of the two numbers.'],e:['HCF(12, 16) = 4 → 4 ft tiles','LCM(6, 8) = 24 cm toran'],
+ steps:['Prime factorise each number (division method: keep dividing by primes until 1).','Every factor is a subpart of the prime factorisation.','HCF: common primes, minimum number of times each.','LCM: all primes, maximum number of times each.','“Biggest equal pieces / fewest tiles or bags” → HCF. “Together again / same length / smallest common” → LCM.'],mis:'Taking the maximum powers for the HCF (or the minimum for the LCM), or thinking a bigger number always has more prime factors.',sim:'hcfl'};
+CONCEPT.s7d.e=CONCEPT.s7d.e.concat(['Lekhana: HCF(84, 108) = 12 kg bags','30 = 2 × 3 × 5, 72 = 2³ × 3² → HCF = 2 × 3 = 6','96 = 2⁵ × 3, 360 = 2³ × 3² × 5 → LCM = 2⁵ × 3² × 5 = 1440','105 × 95 = HCF 5 × LCM 1995']);
+GEN.s7d=function(){const t=rand(0,7);
+ if(t<=1){let h=rand(2,9),m,k;do{m=rand(2,7);k=rand(2,7);}while(m===k||gcd(m,k)!==1);const a=h*m,b=h*k;
+  if(t===0)return mkQ('<b>HCF</b> of '+a+' and '+b+'? <span class="te">గ.సా.భా</span>',h,[h*m*k,m,k,1,2*h].filter(x=>x!==h),'Common primes, minimum times each: '+a+' = '+h+' × '+m+', '+b+' = '+h+' × '+k+' → HCF '+h+'.','HCF('+a+', '+b+') = '+h);
+  const L=lcm(a,b);return mkQ('<b>LCM</b> of '+a+' and '+b+'? <span class="te">క.సా.గు</span>',L,[a*b,h,L+a,L/2|0].filter(x=>x!==L&&x>0),'All primes, maximum times each: LCM = '+h+' × '+m+' × '+k+' = '+L+'.','LCM('+a+', '+b+') = '+L);}
+ if(t===2){const R=pick([[12,16],[84,108],[18,24],[30,45],[20,28]]),h=gcd(R[0],R[1]);return mkQ('A room '+R[0]+' ft × '+R[1]+' ft. Largest square tile (whole feet) to cover it exactly?',h+' ft',[(h/2|0||1)+' ft',R[1]-R[0]+' ft',(2*h)+' ft'].filter(x=>x!==h+' ft'),'The side must divide both: HCF('+R[0]+', '+R[1]+') = '+h+' ft → '+(R[0]/h)*(R[1]/h)+' tiles.','HCF = '+h+' ft');}
+ if(t===3){const R=pick([[6,8,'Toran strips of','cm','Shortest toran both can make?'],[7,10,'Free sweets every','days','Dhatri gets free puthareku again after?'],[4,6,'Bells ring every','minutes','Together again after?'],[9,12,'Buses leave every','minutes','Together again after?']]),L=lcm(R[0],R[1]);return mkQ(R[2]+' <b>'+R[0]+'</b> and <b>'+R[1]+'</b> '+R[3]+'. '+R[4],L+' '+R[3],[(R[0]*R[1]===L?2*L:R[0]*R[1])+' '+R[3],gcd(R[0],R[1])+' '+R[3],(R[0]+R[1])+' '+R[3]],'Lowest common multiple: LCM('+R[0]+', '+R[1]+') = '+L+'.',L+' '+R[3]);}
+ if(t===4){const R=pick([[105,95],[45,105],[12,18],[20,30],[15,25]]),h=gcd(R[0],R[1]),L=lcm(R[0],R[1]);return mkQ('HCF of '+R[0]+' and '+R[1]+' is '+h+'. Their LCM?',L,[R[0]*R[1],L+h,R[0]*R[1]/2].filter(x=>x!==L),'HCF × LCM = product: LCM = '+R[0]+' × '+R[1]+' ÷ '+h+' = '+L+'.','LCM = '+L);}
+ if(t===5){const n=pick([90,105,30,225,84,72,96,121,360]),f=[];let r=n;for(let p=2;p*p<=r;p++)while(r%p===0){f.push(p);r/=p;}if(r>1)f.push(r);const ans=f.join(' × '),w=f.slice();w[0]=w[0]===2?4:w[0]*w[0];return mkQ('Prime factorisation of <b>'+n+'</b>?',ans,[w.join(' × '),f.slice(1).join(' × ')+' × '+(f[0]+1),(n/f[0])+' × '+f[0]].filter(x=>x!==ans),'Divide by primes until you reach 1: '+n+' = '+ans+'.',n+' = '+ans);}
+ if(t===6)return mkQ('Cows pass equally through 3 gates, then 5 gates, then 7 gates. Fewer than 200 cows. How many?',105,[35,210,15,150],'The number must be a common multiple of 3, 5, 7: LCM = 105 (the next, 210, is too many).','105 cows');
+ const R=pick([[12,18,36,6],[12,18,36,3],[12,18,36,2]]);return mkQ('Box 12 cm × 18 cm × 36 cm. Which cube packs it without gaps?',R[3]+' cm',['9 cm','4 cm','5 cm'],'The cube side must divide 12, 18 and 36: common factors 1, 2, 3, 6 (HCF 6).',R[3]+' cm divides all three');};
 })();
