@@ -162,4 +162,51 @@ SIMS.exprs=(()=>{const CMP=[['1023 + 125','1022 + 128',1023,125,1022,128,1],['11
   b+=T(310,16+(r1-1)*10+4,r1+' × '+n+' = '+r1*n,'font-size="13" font-weight="800" fill="#2563eb"')+T(310,16+(r1+(r2-1)/2)*20+4,r2+' × '+n+' = '+r2*n,'font-size="13" font-weight="800" fill="#db2777"');
   return[sv(400,24+(r1+r2)*20,b),'Scouts '+r1+' × '+n+' + guides '+r2+' × '+n+' = '+(r1*n)+' + '+(r2*n)+' = <b>'+(r1+r2)*n+'</b>. Or count rows first: ('+r1+' + '+r2+') × '+n+' = <b>'+(r1+r2)*n+'</b>. The multiple of a sum = the sum of the multiples (distributive property). Quick trick: 97 × 25 = 100 × 25 − 3 × 25 = 2425.'];}};})();
 
+// --- Class 7 Ch 3 · A Peek Beyond the Point (follows the textbook) ---
+SIMS.peek=(()=>{const fx=(v,d)=>v.toFixed(d);
+ const PV=[['2 ones, 3 tenths, 5 hundredths',2.35],['1 ten and 5 tenths',10.5],['4 ones and 6 hundredths',4.06],['1 hundred, 1 one, 1 hundredth',101.01],['705',705],['70.5',70.5],['7.05',7.05],['234 tenths',23.4],['234 hundredths',2.34],['105 tenths',10.5],['0.274',0.274]];
+ const PL=[['Hundreds',100],['Tens',10],['Units',1],['Tenths',.1],['Hundredths',.01],['Thousandths',.001]];
+ const UN=[['mm → cm',10,'mm','cm',1,200],['cm → m',100,'cm','m',1,500],['g → kg',1000,'g','kg',1,5000],['paise → ₹',100,'paise','rupee',1,500]];
+ const CP=[['6.456','6.465'],['1.04','1.4'],['0.2','0.20'],['2.35','2.5'],['4.05','4.5'],['0.9','1.01']];
+ const MI=['Karthik’s claim: 25.936 + 8.202','4.5 hours after noon','2.5 ft door','0.05 mg or 0.5 mg?','Amsterdam: cents or euros?'];
+ const digits=(n)=>{const s=fx(n,3).split('.');const w=s[0].padStart(3,' ');return [w[0],w[1],w[2],s[1][0],s[1][1],s[1][2]];};
+ const ruler=(lo,hi,mk,val,lab)=>{let b='<line x1="20" y1="60" x2="380" y2="60" stroke="#14313a" stroke-width="2"/>';const X=x=>20+360*(x-lo)/(hi-lo);
+   for(let i=0;i<=mk;i++){const v=lo+(hi-lo)*i/mk,big=i%10===0;b+='<line x1="'+X(v)+'" y1="'+(big?46:52)+'" x2="'+X(v)+'" y2="60" stroke="#14313a" stroke-width="'+(big?2:1)+'"/>';if(big)b+=T(X(v),78,+v.toFixed(3),'text-anchor="middle" font-size="12" font-weight="800"');}
+   if(val!=null)b+='<rect x="20" y="24" width="'+Math.max(2,X(val)-20)+'" height="16" rx="8" fill="#f59e0b"/>'+T(Math.min(370,X(val)),18,lab,'text-anchor="middle" font-size="13" font-weight="900" fill="#b45309"');return b;};
+ return{c:[{id:'m',l:'Explore (as in the textbook)',opts:['3.1 Tenths','3.2 Hundredths','3.3 Place value','3.4 Units','3.5 Compare','3.6 Add & subtract','3.7 Estimate & mishaps'],v:0},
+  {id:'u',l:'Units',min:0,max:4,v:3,show:V=>V.m===0},{id:'t',l:'One-tenths',min:0,max:9,v:4,show:V=>V.m===0},
+  {id:'h',l:'Length (hundredths of a unit)',min:400,max:500,v:445,show:V=>V.m===1},
+  {id:'pv',l:'Quantity',opts:PV.map(x=>x[0]),v:0,show:V=>V.m===2},
+  {id:'un',l:'Conversion',opts:UN.map(x=>x[0]),v:0,show:V=>V.m===3},{id:'q',l:'Amount',min:1,max:5000,v:56,show:V=>V.m===3},
+  {id:'cp',l:'Which is greater?',opts:CP.map(x=>x[0]+' or '+x[1]),v:0,show:V=>V.m===4},
+  {id:'a',l:'First (tenths)',min:1,max:99,v:27,show:V=>V.m===5},{id:'b',l:'Second (tenths)',min:1,max:99,v:35,show:V=>V.m===5},{id:'op',l:'Operation',opts:['Add','Subtract'],v:0,show:V=>V.m===5},
+  {id:'mi',l:'Situation',opts:MI,v:0,show:V=>V.m===6}],
+ d:V=>{const m=V.m;
+  if(m===0){const v=V.u+V.t/10;return[sv(400,90,ruler(0,5,50,v,fx(v,1)+' units')),
+   'The pencil is <b>'+V.u+' units and '+V.t+' one-tenths</b> = '+V.u+' '+V.t+'⁄10 = <b>'+(V.u*10+V.t)+' one-tenths</b> = <b>'+fx(v,1)+'</b>. 10 one-tenths make 1 unit.'];}
+  if(m===1){const v=V.h/100,t0=Math.floor(v*10)/10;let b=ruler(4,5,10,v,fx(v,2));
+   b+='<g transform="translate(0,82)">'+ruler(t0,t0+.1,10,v,fx(v,2)).replace(/y1="24"|y="24"/g,'y="24"')+'</g>';
+   const X=x=>20+360*(x-4);b+='<path d="M'+X(t0)+' 62 L20 128 M'+X(t0+.1)+' 62 L380 128" stroke="#a855f7" stroke-dasharray="4 4" fill="none"/>';
+   return[sv(400,170,b),'Zoom into one-tenth: it splits into 10 one-hundredths. <b>'+fx(v,2)+'</b> = '+Math.floor(V.h/100)+' units + '+(Math.floor(V.h/10)%10)+' tenths + '+(V.h%10)+' hundredths, or '+Math.floor(V.h/100)+' units and '+(V.h%100)+' hundredths. (The folded sheet of 8.9 units is 4.45 units long.)'];}
+  if(m===2){const[q,n]=PV[V.pv],d=digits(n),nd=n===0.274?3:String(n).includes('.')?String(n).split('.')[1].length:0;let b='';
+   PL.forEach((p,i)=>{const show=d[i]!==' '&&(i<3||i-2<=nd),x=8+i*65;b+='<rect x="'+x+'" y="10" width="60" height="58" rx="8" fill="'+(i<3?'#bfdbfe':'#fde68a')+'"/>'+T(x+30,52,show?d[i]:'','text-anchor="middle" font-size="28" font-weight="900"')+T(x+30,84,p[0],'text-anchor="middle" font-size="10"');if(i===2)b+='<circle cx="'+(x+62)+'" cy="62" r="4" fill="#dc2626"/>';});
+   const s=String(n);return[sv(400,96,b),q+' = <b>'+s+'</b>. The decimal point separates whole units from parts. '+(n===0.274?'Read “zero point two seven four”, not “two hundred seventy-four”.':n===70.5?'Read “seventy point five”.':n===7.05?'Read “seven point zero five”.':'')];}
+  if(m===3){const[nm,f,a,bU,,mx]=UN[V.un],q=Math.min(V.q,mx),r=q/f,dp=Math.log10(f);
+   return[sv(400,110,T(200,40,q+' '+a,'text-anchor="middle" font-size="26" font-weight="900" fill="#2563eb"')+T(200,64,'÷ '+f+'  (point moves '+dp+' place'+(dp>1?'s':'')+' left)','text-anchor="middle" font-size="13" fill="#64748b"')+T(200,98,+r.toFixed(3)+' '+bU,'text-anchor="middle" font-size="28" font-weight="900" fill="#16a34a"')),
+    '1 '+bU+' = '+f+' '+a+', so 1 '+a+' = 1⁄'+f+' '+bU+' = '+(1/f)+' '+bU+'. '+q+' '+a+' = <b>'+(+r.toFixed(3))+' '+bU+'</b>.'+(V.un===3?' In the 1970s a masala dosa cost just 50 paise = ₹0.50!':'')];}
+  if(m===4){const[a,c]=CP[V.cp],A=digits(+a),C=digits(+c);let k=A.findIndex((x,i)=>x!==C[i]&&!(x===' '&&C[i]===' '));let b='';
+   [[a,A,10],[c,C,54]].forEach(([s,D,y])=>{D.forEach((x,i)=>{const X0=8+i*65;b+='<rect x="'+X0+'" y="'+y+'" width="60" height="38" rx="7" fill="'+(i===k?'#fecaca':i<k||k<0?'#dcfce7':'#f1f5f9')+'"/>'+T(X0+30,y+27,x===' '?'':x,'text-anchor="middle" font-size="22" font-weight="900"');});});
+   PL.forEach((p,i)=>b+=T(38+i*65,108,p[0],'text-anchor="middle" font-size="10"'));
+   const r=+a>+c?'>':+a<+c?'<':'=';return[sv(400,116,b),'<b>'+a+' '+r+' '+c+'</b>. '+(k<0?'Every digit is the same — extra zeros on the right do not change the value (no zero dilemma!).':'Compare from the left. The first different place is '+PL[k][0].toLowerCase()+' (red): '+(A[k]===' '?0:A[k])+' vs '+(C[k]===' '?0:C[k])+'.')];}
+  if(m===5){const a=V.a/10,b2=V.b/10,sub=V.op===1,r=sub?a-b2:a+b2;let b='';
+   const row=(y,v,c)=>{const u=Math.floor(v+1e-9),t=Math.round((v-u)*10);let h='';for(let i=0;i<u;i++)h+='<rect x="'+(10+i*30)+'" y="'+y+'" width="26" height="26" rx="4" fill="'+c+'"/>';for(let i=0;i<t;i++)h+='<rect x="'+(12+u*30+i*9)+'" y="'+y+'" width="6" height="26" rx="2" fill="'+c+'" opacity=".7"/>';return h+T(395,y+19,fx(v,1),'text-anchor="end" font-size="15" font-weight="900"');};
+   b+=row(8,a,'#3b82f6')+row(42,b2,'#ec4899')+'<line x1="10" y1="76" x2="395" y2="76" stroke="#14313a"/>'+(r>=0?row(84,r,'#22c55e'):T(10,104,'Negative — swap the numbers','font-size="14" fill="#dc2626"'));
+   return[sv(400,120,b),'Big squares are units, thin strips are tenths. '+fx(a,1)+(sub?' − ':' + ')+fx(b2,1)+' = <b>'+fx(r,1)+'</b>. '+(sub?'If there are not enough tenths, split 1 unit into 10 tenths.':'10 tenths make 1 unit — carry it, just like whole numbers. Lakshmi 2.7 m + Devi 3.5 m = 6.2 m.')];}
+  const i=V.mi;const tx=[['25 + 8 = 33 < sum < 35 = 25 + 1 + 8 + 1','Exact: 25.936 + 8.202 = 34.138 ✓ The sum is more than the sum of the whole parts and less than 2 more.'],
+   ['4.5 h = 4 h + 5 × 6 min = 4 h 30 min','0.5 hour = 5 tenths of 60 minutes = 30 minutes. The bus arrives at 4:30 p.m., not 4:05 or 4:50.'],
+   ['2 ft 5 in ≠ 2.5 ft (= 2 ft 6 in)','1 ft = 12 inches, so 0.5 ft = 6 inches. The door was too wide and would not close.'],
+   ['0.5 mg = 10 × 0.05 mg','Reading the decimal point wrongly gives a dose 10 times too big — always check the point and units.'],
+   ['188 million instead of 1.8 million','Cents were processed as euros (1 cent = 1⁄100 euro): every amount became 100 times too big.']][i];
+  return[sv(400,80,T(200,48,tx[0],'text-anchor="middle" font-size="16" font-weight="900" fill="#0f6e78"')),'<b>'+MI[i]+':</b> '+tx[1]];}};})();
+
 })();
