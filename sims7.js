@@ -330,4 +330,56 @@ SIMS.nplay=(()=>{const ARR=[[4,6,2,5,7,3,1],[7,6,5,4,3,2,1],[1,2,3,4,5,6,7],[3,7
   show.forEach((r,i)=>{let x=10+(i%2)*200,y=8+Math.floor(i/2)*24;r.forEach(v=>{b+='<rect x="'+x+'" y="'+y+'" width="'+(v*20-3)+'" height="18" rx="4" fill="'+(v===1?'#60a5fa':'#f472b6')+'"/>'+T(x+(v*20-3)/2,y+13,v===1?'S':'L','text-anchor="middle" font-size="10" font-weight="900" fill="#fff"');x+=v*20;});});
   return[sv(400,Math.max(40,14+Math.ceil(show.length/2)*24),b),'Rhythms of <b>'+n+' beats</b> using short (1 beat, S) and long (2 beats, L) syllables: <b>'+R.length+' ways</b>'+(R.length>12?' (first 12 shown)':'')+'. Count for n = rhythms for (n − 1) + rhythms for (n − 2): 1, 2, 3, 5, 8, 13, 21, 34 — the <b>Virahanka numbers</b> (Virahanka, about 700 CE). Parities repeat odd, even, odd.'];}};})();
 
+// --- Class 7 Ch 7 · A Tale of Three Intersecting Lines (follows the textbook) ---
+SIMS.tri3=(()=>{const R=Math.PI/180,f=v=>Math.round(v*10)/10,D=r=>r/R;
+ const pt=(p,n,dx,dy)=>'<circle cx="'+f(p[0])+'" cy="'+f(p[1])+'" r="3.5" fill="#14313a"/>'+T(f(p[0]+(dx||0)),f(p[1]+(dy||0)),n,'font-size="15" font-weight="900" text-anchor="middle"');
+ const seg=(a,b,c,w,da)=>'<line x1="'+f(a[0])+'" y1="'+f(a[1])+'" x2="'+f(b[0])+'" y2="'+f(b[1])+'" stroke="'+(c||'#14313a')+'" stroke-width="'+(w||3)+'"'+(da?' stroke-dasharray="6 5"':'')+'/>';
+ const ang=(v,a,b,r,col,txt)=>{const t1=Math.atan2(-(a[1]-v[1]),a[0]-v[0]),t2=Math.atan2(-(b[1]-v[1]),b[0]-v[0]);let s=t1,e=t2;let d=e-s;while(d<0)d+=2*Math.PI;if(d>Math.PI){[s,e]=[e,s];d=2*Math.PI-d;}const m=s+d/2;
+   return '<path d="M'+f(v[0])+' '+f(v[1])+' L'+f(v[0]+r*Math.cos(s))+' '+f(v[1]-r*Math.sin(s))+' A'+r+' '+r+' 0 0 0 '+f(v[0]+r*Math.cos(e))+' '+f(v[1]-r*Math.sin(e))+' Z" fill="'+col+'" fill-opacity=".3" stroke="'+col+'" stroke-width="1.5"/>'+(txt?T(f(v[0]+(r+13)*Math.cos(m)),f(v[1]-(r+13)*Math.sin(m)+4),txt,'text-anchor="middle" font-size="12" font-weight="900" fill="'+col+'" stroke="#fff" stroke-width="3" paint-order="stroke"'):'');};
+ const arc=(c,r,col)=>'<circle cx="'+f(c[0])+'" cy="'+f(c[1])+'" r="'+f(r)+'" fill="none" stroke="'+col+'" stroke-width="1.6" stroke-dasharray="5 4"/>';
+ const angAt=(v,a,b)=>{const x1=a[0]-v[0],y1=a[1]-v[1],x2=b[0]-v[0],y2=b[1]-v[1];return D(Math.acos((x1*x2+y1*y2)/Math.hypot(x1,y1)/Math.hypot(x2,y2)));};
+ const fitM=(P,W,H)=>{const xs=P.map(p=>p[0]),ys=P.map(p=>p[1]),x0=Math.min(...xs),x1=Math.max(...xs),y0=Math.min(...ys),y1=Math.max(...ys),k=Math.min(1.4,(W-60)/Math.max(1,x1-x0),(H-70)/Math.max(1,y1-y0)),ox=W/2-k*(x0+x1)/2,oy=H/2-k*(y0+y1)/2+8;return{k,M:p=>[ox+k*p[0],oy+k*p[1]]};};
+ const fit=(P,W,H)=>{const xs=P.map(p=>p[0]),ys=P.map(p=>p[1]),x0=Math.min(...xs),x1=Math.max(...xs),y0=Math.min(...ys),y1=Math.max(...ys),k=Math.min(1,(W-50)/Math.max(1,x1-x0),(H-46)/Math.max(1,y1-y0));return 'translate('+f(W/2-k*(x0+x1)/2)+','+f(H/2-k*(y0+y1)/2+4)+') scale('+f(k*1000)/1000+')';};
+ const typ=(a,b,c,A)=>{const s=a===b&&b===c?'equilateral':(a===b||b===c||a===c)?'isosceles':'scalene',mx=Math.max(...A),t=Math.abs(mx-90)<.5?'right-angled':mx>90?'obtuse-angled':'acute-angled';return s+' and '+t;};
+ return{c:[{id:'m',l:'Explore (as in the textbook)',opts:['7.1–7.2 Construct from 3 sides','7.2.1 Triangle inequality','7.3.1 Two sides + included angle','7.3.2 Two angles + included side','7.3.3 Angle sum (parallel line)','7.3.4 Exterior angle','7.4 Altitudes'],v:0},
+  {id:'ab',l:'Base AB (cm)',min:2,max:10,s:.5,v:4,show:V=>V.m===0},{id:'ac',l:'AC: arc from A (cm)',min:1,max:10,s:.5,v:5,show:V=>V.m===0},{id:'bc',l:'BC: arc from B (cm)',min:1,max:10,s:.5,v:6,show:V=>V.m===0},
+  {id:'p',l:'First length',min:1,max:40,v:10,show:V=>V.m===1},{id:'q',l:'Second length',min:1,max:40,v:15,show:V=>V.m===1},{id:'r',l:'Third length',min:1,max:40,v:30,show:V=>V.m===1},
+  {id:'sb',l:'AB (cm)',min:2,max:8,s:.5,v:5,show:V=>V.m===2||V.m===3},{id:'sc',l:'AC (cm)',min:2,max:8,s:.5,v:4,show:V=>V.m===2},
+  {id:'A',l:'∠A (°)',min:10,max:170,s:5,v:45,show:V=>V.m===2||V.m===3||V.m===5},{id:'B',l:'∠B (°)',min:10,max:170,s:5,v:80,show:V=>V.m===3||V.m===5},
+  {id:'B2',l:'∠B (°)',min:10,max:150,s:5,v:50,show:V=>V.m===4},
+  {id:'C',l:'∠C (°)',min:10,max:150,s:5,v:70,show:V=>V.m===4},
+  {id:'ax',l:'Move vertex A',min:-40,max:140,v:30,show:V=>V.m===6}],
+ d:V=>{const m=V.m,K=30;
+  if(m===0){const c=V.ab,b=V.ac,a=V.bc,L=[a,b,c].sort((x,y)=>x-y),ok=L[0]+L[1]>L[2]+1e-9,touch=Math.abs(L[0]+L[1]-L[2])<1e-9;let C0=null;
+   if(ok){const x=(b*b+c*c-a*a)/(2*c),y=Math.sqrt(b*b-x*x);C0=[x*K,-y*K];}
+   const F=fitM(ok?[[0,0],[c*K,0],C0]:[[-b*K,0],[c*K+a*K,0],[0,-40],[0,40]],400,230),A=F.M([0,0]),B=F.M([c*K,0]);
+   let s=arc(A,b*K*F.k,'#2563eb')+arc(B,a*K*F.k,'#ea580c')+seg(A,B)+pt(A,'A',-10,16)+pt(B,'B',10,16);
+   if(ok){const C=F.M(C0);s+=seg(A,C,'#2563eb')+seg(B,C,'#ea580c')+pt(C,'C',0,-9);
+    const An=[angAt(A,B,C),angAt(B,A,C),angAt(C,A,B)];return[sv(400,230,s),'Arc of '+b+' cm from A and arc of '+a+' cm from B meet at <b>C</b>. Angles ≈ '+An.map(v=>Math.round(v)+'°').join(', ')+'. This is a <b>'+typ(a,b,c,An)+'</b> triangle.'];}
+   return[sv(400,230,s),(touch?'The arcs only <b>touch</b>: the two smaller lengths add up exactly to the longest ('+L[0]+' + '+L[1]+' = '+L[2]+'). The points lie on a line — no triangle.':'The arcs <b>do not meet</b>: '+L[0]+' + '+L[1]+' < '+L[2]+'. No triangle is possible.')];}
+  if(m===1){const p=V.p,q=V.q,r=V.r,rows=[['BC',p,'BA + AC',q+r],['AB',q,'BC + CA',p+r],['CA',r,'AB + BC',p+q]];let b='',ok=true;
+   rows.forEach(([n,d,rn,rd],i)=>{const g=d<rd;ok=ok&&g;const y=24+i*40;b+=T(10,y+8,'Direct '+n+' = '+d,'font-size="15" font-weight="800"')+T(170,y+8,(g?'<':'≥'),'font-size="18" font-weight="900" fill="'+(g?'#16a34a':'#dc2626')+'"')+T(195,y+8,rn+' = '+rd,'font-size="15" font-weight="800"')+T(380,y+8,g?'✓':'✗','text-anchor="end" font-size="20" font-weight="900" fill="'+(g?'#16a34a':'#dc2626')+'"');});
+   return[sv(400,140,b),'Like the tent, the tree and the pole: the direct path must be shorter than the roundabout path. '+(ok?'All three are true — the lengths satisfy the <b>triangle inequality</b>, so a triangle <b>exists</b>.':'One direct path is not shorter — <b>no triangle</b> with sides '+p+', '+q+', '+r+'.')+' Shortcut: check only the longest side against the sum of the other two.'];}
+  if(m===2){const c=V.sb,b=V.sc,A0=V.A,A=[70,190],B=[70+c*K,190],C=[A[0]+b*K*Math.cos(A0*R),A[1]-b*K*Math.sin(A0*R)];const sh=Math.max(0,190-Math.min(C[1],190)-160);
+   const s=seg(A,[A[0]+9*K*Math.cos(A0*R),A[1]-9*K*Math.sin(A0*R)],'#94a3b8',1.5,1)+seg(A,B)+seg(A,C,'#2563eb')+seg(B,C,'#16a34a')+ang(A,B,C,24,'#dc2626',A0+'°')+pt(A,'A',-10,16)+pt(B,'B',10,16)+pt(C,'C',0,-9);
+   return[sv(400,210,'<g transform="translate('+(C[0]<20?40:0)+','+sh+')">'+s+'</g>'),'Step 1: AB = '+c+' cm. Step 2: ∠A = '+A0+'°. Step 3: mark C on the arm so AC = '+b+' cm. Step 4: join BC. Two sides and the angle <b>between</b> them always give exactly one triangle (BC ≈ '+f(Math.hypot(B[0]-C[0],B[1]-C[1])/K)+' cm).'];}
+  if(m===3){const c=V.sb,a1=V.A,b1=V.B,ok=a1+b1<180,t=ok?c*Math.sin(b1*R)/Math.sin((a1+b1)*R):0,C0=ok?[t*K*Math.cos(a1*R),-t*K*Math.sin(a1*R)]:null;
+   const F=fitM(ok?[[0,0],[c*K,0],C0]:[[0,0],[c*K,0],[0,-120],[c*K,-120]],400,210),A=F.M([0,0]),B=F.M([c*K,0]),Ln=600;
+   let s='<svg viewBox="0 0 400 210" overflow="hidden">'+seg(A,B)+seg(A,[A[0]+Ln*Math.cos(a1*R),A[1]-Ln*Math.sin(a1*R)],'#2563eb',2.5)+seg(B,[B[0]-Ln*Math.cos(b1*R),B[1]-Ln*Math.sin(b1*R)],'#ea580c',2.5)+pt(A,'A',-10,16)+pt(B,'B',10,16);
+   if(ok){const C=F.M(C0);s+=ang(A,B,C,22,'#2563eb',a1+'°')+ang(B,A,C,22,'#ea580c',b1+'°')+pt(C,'C',0,-9)+ang(C,A,B,18,'#16a34a',(180-a1-b1)+'°')+'</svg>';
+    return[sv(400,210,s),'The arms at A ('+a1+'°) and B ('+b1+'°) meet at C. The third angle is 180° − '+a1+'° − '+b1+'° = <b>'+(180-a1-b1)+'°</b>, whatever the length of AB.'];}
+   return[sv(400,210,s+'</svg>'),'∠A + ∠B = '+(a1+b1)+'°'+(a1+b1===180?': the arms are <b>parallel</b> (interior angles add to 180°)':' > 180°: the arms bend away')+' and <b>never meet</b>. A triangle exists only when the two angles add to <b>less than 180°</b>. (With ∠A = 40°, ∠B must be less than 140°.)'];}
+  if(m===4){let b1=V.B2,c1=V.C;if(b1+c1>=175)c1=175-b1;const a0=180-b1-c1,ab=260*Math.sin(c1*R)/Math.sin(a0*R),A0=[ab*Math.cos(b1*R),-ab*Math.sin(b1*R)];
+   const F=fitM([[0,0],[260,0],A0,[A0[0]-90,A0[1]],[A0[0]+90,A0[1]]],400,210),Bp=F.M([0,0]),Cp=F.M([260,0]),A=F.M(A0),X=[A[0]-110,A[1]],Y=[A[0]+110,A[1]];
+   const s=seg(X,Y,'#a855f7',2.5,1)+T(f(X[0]+8),f(X[1]-6),'X','font-size="13" font-weight="800" fill="#7c3aed"')+T(f(Y[0]-12),f(Y[1]-6),'Y','font-size="13" font-weight="800" fill="#7c3aed"')+seg(Bp,Cp)+seg(Bp,A)+seg(Cp,A)+ang(Bp,Cp,A,26,'#2563eb',b1+'°')+ang(Cp,Bp,A,26,'#ea580c',c1+'°')+ang(A,X,Bp,22,'#2563eb',b1+'°')+ang(A,Y,Cp,22,'#ea580c',c1+'°')+ang(A,Bp,Cp,16,'#16a34a',a0+'°')+pt(Bp,'B',-10,16)+pt(Cp,'C',10,16)+pt(A,'A',0,-10);
+   return[sv(400,210,s),'Draw XY through A parallel to BC. ∠XAB = ∠B and ∠YAC = ∠C (alternate angles). ∠XAB + ∠BAC + ∠YAC = 180° (straight angle), so ∠A = 180° − '+b1+'° − '+c1+'° = <b>'+a0+'°</b>. <b>Angle sum property:</b> ∠A + ∠B + ∠C = 180° (Euclid, about 300 BCE).'];}
+  if(m===5){let a1=V.A,b1=V.B;if(a1+b1>=175)b1=175-a1;const ab=200*Math.sin((180-a1-b1)*R)/Math.sin(a1*R),A0=[ab*Math.cos(b1*R),-ab*Math.sin(b1*R)],D0=[Math.max(300,A0[0]+60),0];
+   const F=fitM([[0,0],[200,0],D0,A0],400,210),Bp=F.M([0,0]),Cp=F.M([200,0]),Dp=F.M(D0),Ap=F.M(A0);
+   const s=seg(Cp,Dp,'#94a3b8',2,1)+seg(Bp,Cp)+seg(Bp,Ap)+seg(Cp,Ap)+ang(Ap,Bp,Cp,18,'#2563eb',a1+'°')+ang(Bp,Cp,Ap,24,'#ea580c',b1+'°')+ang(Cp,Dp,Ap,28,'#dc2626',(a1+b1)+'°')+pt(Bp,'B',-10,16)+pt(Cp,'C',0,18)+pt(Dp,'D',-6,16)+pt(Ap,'A',0,-10);
+   return[sv(400,210,s),'Extend BC to D. ∠ACD is an <b>exterior angle</b>. ∠ACB = 180° − '+a1+'° − '+b1+'° = '+(180-a1-b1)+'°, and ∠ACD + ∠ACB = 180°, so <b>∠ACD = ∠A + ∠B = '+(a1+b1)+'°</b>.'];}
+  const B=[100,170],C=[300,170],A=[100+V.ax*2.5,40],Dp=[A[0],170],out=A[0]<B[0]||A[0]>C[0];
+  let s=(out?seg(A[0]<B[0]?[A[0]-10,170]:B,A[0]>C[0]?[A[0]+10,170]:C,'#94a3b8',2,1):'')+seg(B,C)+seg(A,B)+seg(A,C)+seg(A,Dp,'#dc2626',3,0)+'<rect x="'+(A[0]<=B[0]?A[0]:A[0]-12)+'" y="158" width="12" height="12" fill="none" stroke="#dc2626" stroke-width="2"/>'+pt(B,'B',-6,18)+pt(C,'C',6,18)+pt(A,'A',0,-10)+pt(Dp,'D',0,18);
+  const An=[angAt(A,B,C),angAt(B,A,C),angAt(C,A,B)];
+  return[sv(400,200,s),'<b>AD</b> is the altitude from A: the perpendicular from A to BC, its length is the <b>height</b> of A. '+(Math.abs(A[0]-B[0])<1||Math.abs(A[0]-C[0])<1?'Here a side is itself the altitude — a <b>right-angled</b> triangle.':out?'∠'+(A[0]<B[0]?'B':'C')+' is obtuse, so the foot D falls <b>outside</b>: we extend BC (dashed) first.':'The foot D lies on BC.')+' Use a ruler and set square to draw it. Triangle: '+(Math.max(...An)>90.5?'obtuse-angled':Math.max(...An)>89.5?'right-angled':'acute-angled')+'.'];}};})();
+
 })();
