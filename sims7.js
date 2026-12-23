@@ -291,4 +291,43 @@ SIMS.plines=(()=>{const R=Math.PI/180,f=v=>Math.round(v*10)/10;
   b+=T(258,40,'Given: ∠DAC = '+p+'°','font-size="12" font-weight="800" fill="#2563eb"')+T(258,58,'∠ADC = '+q+'°','font-size="12" font-weight="800" fill="#2563eb"')+T(258,96,'∠CAB = '+cab+'°','font-size="15" font-weight="900" fill="#16a34a"')+T(258,120,'∠BCD = '+bcd+'°','font-size="15" font-weight="900" fill="#16a34a"')+T(258,144,'∠ABC = '+q+'°','font-size="15" font-weight="900" fill="#16a34a"');
   return[sv(400,190,b),'AB ∥ CD with transversal AD: interior angles ∠DAB + ∠ADC = 180°, so ∠CAB = 180° − '+p+'° − '+q+'° = <b>'+cab+'°</b>. AD ∥ BC with transversal CD: ∠BCD = 180° − '+q+'° = <b>'+bcd+'°</b>. Similarly ∠ABC = <b>'+q+'°</b>. (Book: 55°, 60°, 120°.)'];}};})();
 
+// --- Class 7 Ch 6 · Number Play (follows the textbook) ---
+SIMS.nplay=(()=>{const ARR=[[4,6,2,5,7,3,1],[7,6,5,4,3,2,1],[1,2,3,4,5,6,7],[3,7,1,6,2,5,4]];
+ const rhythms=n=>{if(n===0)return[[]];if(n<0)return[];return rhythms(n-1).map(r=>[1].concat(r)).concat(rhythms(n-2).map(r=>[2].concat(r)));};
+ const VIR=[1,2,3,5,8,13,21,34,55,89];
+ const sq=(G,lab)=>{let b='';G.forEach((v,i)=>{const x=40+(i%3)*58,y=14+Math.floor(i/3)*58;b+='<rect x="'+x+'" y="'+y+'" width="54" height="54" rx="8" fill="'+(i===4?'#fde68a':'#e0f2fe')+'" stroke="#0f6e78" stroke-width="2"/>'+T(x+27,y+35,lab?lab[i]:v,'text-anchor="middle" font-size="'+(lab?13:20)+'" font-weight="900"');});
+   const S=k=>k.reduce((p,i)=>p+G[i],0);[[0,1,2],[3,4,5],[6,7,8]].forEach((r,i)=>b+=T(222,14+i*58+35,'= '+S(r),'font-size="14" font-weight="800" fill="#16a34a"'));[[0,3,6],[1,4,7],[2,5,8]].forEach((c,i)=>b+=T(40+i*58+27,200,S(c),'text-anchor="middle" font-size="14" font-weight="800" fill="#16a34a"'));
+   b+=T(275,40,'Diagonals:','font-size="12"')+T(275,62,S([0,4,8])+' and '+S([2,4,6]),'font-size="15" font-weight="900" fill="#dc2626"');return b;};
+ return{c:[{id:'m',l:'Explore (as in the textbook)',opts:['6.1 Numbers tell us things','6.2 Picking parity','6.2 Parity of grids','6.2 nth even and odd','6.3 Magic squares','6.4 Virahanka rhythms'],v:0},
+  {id:'ar',l:'Arrangement',opts:['1','2','3','4'],v:0,show:V=>V.m===0},
+  {id:'ne',l:'Even numbers added',min:0,max:5,v:2,show:V=>V.m===1},{id:'no',l:'Odd numbers added',min:0,max:6,v:3,show:V=>V.m===1},
+  {id:'r',l:'Rows',min:1,max:9,v:3,show:V=>V.m===2},{id:'cc',l:'Columns',min:1,max:9,v:4,show:V=>V.m===2},
+  {id:'n',l:'Position n',min:1,max:100,v:100,show:V=>V.m===3},
+  {id:'ms',l:'Magic square',opts:['Lo Shu (1–9)','Add 1 to each','Double each','General: centre m'],v:0,show:V=>V.m===4},{id:'c',l:'Centre m',min:5,max:30,v:20,show:V=>V.m===4&&V.ms===3},
+  {id:'bt',l:'Beats',min:1,max:8,v:5,show:V=>V.m===5}],
+ d:V=>{const m=V.m;
+  if(m===0){const H=ARR[V.ar];let b='';const say=H.map((h,i)=>H.slice(0,i).filter(x=>x>h).length);
+   H.forEach((h,i)=>{const x=30+i*52,ht=20+h*14;b+='<circle cx="'+(x+14)+'" cy="'+(150-ht-8)+'" r="9" fill="#f59e0b"/><rect x="'+(x+6)+'" y="'+(150-ht)+'" width="16" height="'+ht+'" rx="6" fill="#3b82f6"/>'+T(x+14,176,say[i],'text-anchor="middle" font-size="20" font-weight="900" fill="#dc2626"');});
+   b+='<line x1="20" y1="150" x2="390" y2="150" stroke="#14313a"/>'+T(10,14,'← front','font-size="11" fill="#64748b"');
+   return[sv(400,186,b),'Each child says how many children <b>in front</b> are taller: <b>'+say.join(', ')+'</b>. The first child always says 0; the tallest child always says 0; the largest number possible for 7 children is 6.'];}
+  if(m===1){const ne=V.ne,no=V.no;let b='',x=10,s=0;const ev=[2,4,6,8,10],od=[1,3,5,7,9,11];
+   const draw=(n,c)=>{for(let k=0;k<n;k++){const col=Math.floor(k/2),row=k%2;b+='<circle cx="'+(x+col*13+6)+'" cy="'+(40+row*14)+'" r="5.5" fill="'+c+'"/>';}x+=Math.ceil(n/2)*13+12;};
+   for(let i=0;i<ne;i++){draw(ev[i],'#3b82f6');s+=ev[i];}for(let i=0;i<no;i++){draw(od[i],'#f97316');s+=od[i];}
+   const odd=no%2===1;b+=T(200,100,'Sum = '+s+' → '+(odd?'ODD':'EVEN'),'text-anchor="middle" font-size="22" font-weight="900" fill="'+(odd?'#ea580c':'#2563eb')+'"');
+   return[sv(400,112,b),'Even numbers (blue) make full pairs. Each odd number (orange) has <b>one left over</b>; two leftovers make a pair. With '+no+' odd number'+(no===1?'':'s')+' the sum is <b>'+(odd?'odd':'even')+'</b> — only the count of odd numbers matters. Kishore cannot make 30 with 5 odd cards, and Ravi and Krishna’s consecutive ages can never add to 112.'];}
+  if(m===2){const r=V.r,c=V.cc;let b='';for(let i=0;i<r;i++)for(let j=0;j<c;j++)b+='<rect x="'+(14+j*20)+'" y="'+(10+i*20)+'" width="18" height="18" rx="3" fill="'+((r*c)%2?'#fdba74':'#93c5fd')+'"/>';
+   const ev=(r*c)%2===0;return[sv(400,Math.max(60,20+r*20),b+T(320,50,r+' × '+c+' = '+r*c,'text-anchor="middle" font-size="18" font-weight="900"')+T(320,76,ev?'even':'odd','text-anchor="middle" font-size="18" font-weight="900" fill="'+(ev?'#2563eb':'#ea580c')+'"')),
+    ev?'At least one side is even, so the rows (or columns) pair up: the number of squares is <b>even</b>.':'Both sides are odd, so the number of squares is <b>odd</b>. odd × odd = odd; anything × even = even.'];}
+  if(m===3){const n=V.n;return[sv(400,120,T(200,36,'n-th even number = 2n = '+2*n,'text-anchor="middle" font-size="20" font-weight="900" fill="#2563eb"')+T(200,70,'n-th odd number = 2n − 1 = '+(2*n-1),'text-anchor="middle" font-size="20" font-weight="900" fill="#ea580c"')+T(200,104,'3n + 4 = '+(3*n+4)+' ('+((3*n+4)%2?'odd':'even')+')','text-anchor="middle" font-size="16" font-weight="800" fill="#64748b"')),
+   'Evens 2, 4, 6 … and odds 1, 3, 5 …: at every position the odd number is 1 less. So the '+n+'th even is <b>'+2*n+'</b> and the '+n+'th odd is <b>'+(2*n-1)+'</b>. 3n + 4 is even when n is even and odd when n is odd.'];}
+  if(m===4){const L=[2,7,6,9,5,1,4,3,8];let G=L,lab=null,txt;
+   if(V.ms===0)txt='Numbers 1–9 add to 45, so each of the 3 rows adds to <b>15</b>. The centre must be <b>5</b>, and 1 and 9 cannot be in a corner. This is the 2000-year-old Lo Shu square.';
+   if(V.ms===1){G=L.map(v=>v+1);txt='Add 1 to every number: still magic! The magic sum goes up by 3 (15 → 18). This is a magic square with 2–10.';}
+   if(V.ms===2){G=L.map(v=>v*2);txt='Double every number: still magic! The magic sum doubles (15 → 30).';}
+   if(V.ms===3){const c=V.c,D=[-3,2,1,4,0,-4,-1,-2,3];G=D.map(d=>c+d);lab=D.map(d=>d?'m'+(d>0?'+':'−')+Math.abs(d)+'\n':'m');lab=lab.map((s,i)=>s.trim()+'='+G[i]);txt='General form with centre m: every row, column and diagonal adds to <b>3m = '+3*c+'</b>. For magic sum 60, take m = 20.';}
+   return[sv(400,210,sq(G,lab)),txt];}
+  const n=V.bt,R=rhythms(n);let b='';const show=R.slice(0,12);
+  show.forEach((r,i)=>{let x=10+(i%2)*200,y=8+Math.floor(i/2)*24;r.forEach(v=>{b+='<rect x="'+x+'" y="'+y+'" width="'+(v*20-3)+'" height="18" rx="4" fill="'+(v===1?'#60a5fa':'#f472b6')+'"/>'+T(x+(v*20-3)/2,y+13,v===1?'S':'L','text-anchor="middle" font-size="10" font-weight="900" fill="#fff"');x+=v*20;});});
+  return[sv(400,Math.max(40,14+Math.ceil(show.length/2)*24),b),'Rhythms of <b>'+n+' beats</b> using short (1 beat, S) and long (2 beats, L) syllables: <b>'+R.length+' ways</b>'+(R.length>12?' (first 12 shown)':'')+'. Count for n = rhythms for (n − 1) + rhythms for (n − 2): 1, 2, 3, 5, 8, 13, 21, 34 — the <b>Virahanka numbers</b> (Virahanka, about 700 CE). Parities repeat odd, even, odd.'];}};})();
+
 })();
