@@ -1334,6 +1334,57 @@ GEN.s6d=function(){const t=(window.__TS?pick(window.__TS):pick([0,0,1,2,3,4,5,6,
  let s;do{s=[0,1,2,3].map(()=>rand(-15,15));}while(new Set(s).size<4);const big=Math.random()<.5,v=big?Math.max(...s):Math.min(...s);return mkQ('Which is the <b>'+(big?'greatest':'smallest')+'</b>?',sg(v),s.filter(x=>x!==v).map(sg),'On the number line, the '+(big?'rightmost (highest floor)':'leftmost (lowest floor)')+' number is '+sg(v)+'.',sg(v)+' is the '+(big?'greatest':'smallest'));};
 })();
 
+
+// --- Class 1 Sem 1 · Ch 1 · Numbers (0 – 9): counting, number names, zero, number line, before/after/between, bigger/smaller, tamarind seeds, rhyme facts ---
+(()=>{const{SIMS,sv,T}=window.MM_SIM;if(!SIMS)return;
+ const NE=['ZERO','ONE','TWO','THREE','FOUR','FIVE','SIX','SEVEN','EIGHT','NINE'],NTE=['సున్న','ఒకటి','రెండు','మూడు','నాలుగు','ఐదు','ఆరు','ఏడు','ఎనిమిది','తొమ్మిది'];
+ const OB=[['🎈','balloons'],['⭐','stars'],['🦆','ducks'],['🌸','flowers'],['🐟','fish'],['⚽','balls'],['🪙','coins']];
+ const cap=s=>T(200,224,s,'text-anchor="middle" font-size="16" font-weight="900" fill="#14313a"');
+ const em=(x,y,e,s)=>'<text x="'+x+'" y="'+y+'" text-anchor="middle" font-size="'+(s||34)+'">'+e+'</text>';
+ SIMS.num1={c:[{id:'m',l:'Explore (as in the textbook)',opts:['Count and say','Zero: ducks go away','Number line: before, after, between','Tamarind seeds game'],v:0},
+  {id:'n',l:'How many?',min:0,max:9,v:5,show:V=>V.m===0},{id:'o',l:'Objects',opts:OB.map(x=>x[1]),v:0,show:V=>V.m===0},
+  {id:'d',l:'Ducks left',min:0,max:4,v:4,show:V=>V.m===1},
+  {id:'f',l:'Frog is at',min:1,max:8,v:4,show:V=>V.m===2},
+  {id:'t',l:'Seeds',min:2,max:9,v:4,show:V=>V.m===3},{id:'w',l:'White side up',min:0,max:9,v:1,show:V=>V.m===3}],
+ d:V=>{let b='';
+  if(V.m===0){const n=V.n,O=OB[V.o];for(let i=0;i<n;i++){const r=Math.floor(i/5),c=i%5;b+=em(80+c*60,58+r*62,O[0]);b+=T(80+c*60,82+r*62,i+1,'text-anchor="middle" font-size="12" font-weight="800" fill="#2563eb"');}
+   if(!n)b+=T(200,100,'Nothing here!','text-anchor="middle" font-size="22" font-weight="900" fill="#ef4444"');
+   b+=T(200,186,n,'text-anchor="middle" font-size="40" font-weight="900" fill="#ef4444"');
+   return [sv(400,232,b+cap(NE[n]+' · '+NTE[n])),'<p>Touch each one and say the numbers in order: '+(n?Array.from({length:n},(_,i)=>i+1).join(', '):'—')+'. The last number tells how many: <b>'+n+'</b> '+O[1]+'.</p>'];}
+  if(V.m===1){const d=V.d;b+='<ellipse cx="200" cy="110" rx="170" ry="70" fill="#bae6fd"/>';for(let i=0;i<4;i++)b+=em(110+i*60,124,'🦆',40).replace('<text','<text opacity="'+(i<d?1:.12)+'"');
+   b+=T(200,40,d,'text-anchor="middle" font-size="34" font-weight="900" fill="#1d4ed8"');
+   return [sv(400,232,b+cap(d?d+' duck'+(d>1?'s':'')+' in the pond':'No ducks: ZERO (0)')),'<p>Four little ducks were swimming. One by one they went away: 4, 3, 2, 1 … 0. When nothing is left, the number is <b>zero</b>.</p>'];}
+  if(V.m===2){const f=V.f,X=n=>30+n*37.5;b+='<line x1="20" y1="150" x2="380" y2="150" stroke="#14313a" stroke-width="3"/>';for(let n=0;n<=9;n++){const c=n===f-1?'#16a34a':n===f+1?'#f59e0b':n===f?'#ef4444':'#14313a';b+='<line x1="'+X(n)+'" y1="142" x2="'+X(n)+'" y2="158" stroke="#14313a" stroke-width="2"/>'+T(X(n),182,n,'text-anchor="middle" font-size="20" font-weight="900" fill="'+c+'"');}
+   b+=em(X(f),132,'🐸',40)+T(X(f-1),202,'before','text-anchor="middle" font-size="12" font-weight="800" fill="#16a34a"')+T(X(f+1),202,'after','text-anchor="middle" font-size="12" font-weight="800" fill="#f59e0b"');
+   return [sv(400,232,b+cap(f+' is between '+(f-1)+' and '+(f+1))),'<p>'+(f-1)+' comes before '+f+'. '+(f+1)+' comes after '+f+'. On the number line the numbers grow from left to right: the number on the right is bigger.</p>'];}
+  const t=V.t,w=Math.min(V.w,t),k=t-w;for(let i=0;i<t;i++){const x=200-(t-1)*21+i*42;b+='<ellipse cx="'+x+'" cy="100" rx="17" ry="12" fill="'+(i<w?'#fff':'#3f2a14')+'" stroke="#78350f" stroke-width="2"/>';}
+  b+=T(130,160,w+' white','text-anchor="middle" font-size="18" font-weight="900" fill="#78350f"')+T(270,160,k+' black','text-anchor="middle" font-size="18" font-weight="900" fill="#14313a"');
+  return [sv(400,232,b+cap(w+' and '+k+' make '+t)),'<p>Shake and spill '+t+' tamarind seeds. Count the white sides and the black sides: together they always make '+t+'.</p>'];}};
+})();
+(()=>{const MS=window.MM_SIM;const{GEN,CONCEPT,mkQ,rand,pick,CLASSG}=MS;if(!GEN||!GEN.c1a)return;const G0=GEN.c1a;
+ if(CLASSG&&CLASSG[1])CLASSG[1].forEach(g=>{if(['c1a','c1d','c1e'].includes(g[0])){g[3]='Numbers (0 – 9)';if(MS.GAMES&&MS.GAMES[g[0]])MS.GAMES[g[0]].chapter='Numbers (0 – 9)';}});
+ const NE=['ZERO','ONE','TWO','THREE','FOUR','FIVE','SIX','SEVEN','EIGHT','NINE'];
+ const OB=['🎈','⭐','🦆','🌸','🐟','⚽','🦋','🐝'];
+ const grp=(n,e)=>'<div class="anglecard" style="font-size:40px;line-height:1.25;letter-spacing:4px;text-align:center">'+(n?e.repeat(n):'<span style="font-size:22px;color:#ef4444;font-weight:800">Nothing!</span>')+'</div>';
+CONCEPT.c1a={t:'Numbers (0 – 9) (Unit 1)',te:'సంఖ్యలు (0 – 9)',p:['Touch each object once and say the numbers in order: 1, 2, 3 … The last number tells how many.','Number names: 1 ONE, 2 TWO, 3 THREE, 4 FOUR, 5 FIVE, 6 SIX, 7 SEVEN, 8 EIGHT, 9 NINE.','When nothing is left, the number is 0 (ZERO): four ducks go away one by one → 0.','On the number line: 3 comes before 4, 5 comes after 4, 4 is between 3 and 5.','The number that comes later is bigger: 7 is bigger than 5.'],
+ e:['Sun in the sky – one · Hands we have – two · Colours in the flag – three','Legs of a cow – four · Fingers of a hand – five · Faces of a die – six','Days in a week – seven · Legs of an octopus – eight · Gems – nine','Tamarind seeds: 1 white and 3 black make 4'],
+ steps:['Look at the objects.','Touch and count one by one.','Say the last number.','Write the number and its name.'],
+ mis:'Counting the same object twice, or skipping one. Touch each object once!',sim:'num1'};
+ const FACT=[['Sun in the sky ☀️',1],['Hands we have 🙌',2],['Colours in our flag 🇮🇳',3],['Legs of a cow 🐄',4],['Fingers of a hand 🖐️',5],['Faces of a die 🎲',6],['Days in a week 📅',7],['Legs of an octopus 🐙',8],['Gems 💎',9]];
+GEN.c1a=function(){const t=(window.__TS?pick(window.__TS):pick([0,0,1,8]));
+ if(t===0)return G0();
+ if(t===1){const n=rand(0,9),e=pick(OB);return mkQ('How many? <span class="te">ఎన్ని?</span>',n,[n-1,n+1,n+2,n-2].filter(v=>v>=0&&v<=9),n?'Count: '+Array.from({length:n},(_,i)=>i+1).join(', ')+'. There are '+n+'.':'There is nothing, so the answer is 0.',n+'',grp(n,e));}
+ if(t===2){const n=rand(0,9);return Math.random()<.5?mkQ('Which number is <b>'+NE[n]+'</b>?',n,[n+1,n-1,n+2,9-n].filter((v,i,a)=>v>=0&&v<=9&&v!==n&&a.indexOf(v)===i),NE[n]+' is '+n+'.',NE[n]+' = '+n):mkQ('<b>'+n+'</b> is?',NE[n],[NE[(n+1)%10],NE[(n+9)%10],NE[(n+3)%10]],n+' is '+NE[n]+'.',n+' = '+NE[n]);}
+ if(t===3){const n=rand(1,9);return mkQ('What comes <b>BEFORE '+n+'</b>? <span class="te">ముందు</span>',n-1,[n+1,n-2,n].filter(v=>v>=0&&v<=9&&v!==n-1),'Before '+n+' comes '+(n-1)+' (one less).','Before '+n+' → '+(n-1));}
+ if(t===4){const n=rand(0,8);return mkQ('What comes <b>AFTER '+n+'</b>? <span class="te">తర్వాత</span>',n+1,[n-1,n+2,n].filter(v=>v>=0&&v<=9&&v!==n+1),'After '+n+' comes '+(n+1)+' (one more).','After '+n+' → '+(n+1));}
+ if(t===5){const n=rand(1,8);return mkQ('Which number is <b>BETWEEN '+(n-1)+' and '+(n+1)+'</b>? <span class="te">మధ్య</span>',n,[n-1,n+1,n+2>9?n-2:n+2],n+' comes after '+(n-1)+' and before '+(n+1)+'.',(n-1)+', '+n+', '+(n+1));}
+ if(t===6||t===7){const a=[0,1,2,3,4,5,6,7,8,9].sort(()=>Math.random()-.5).slice(0,3),big=t===6,v=big?Math.max(...a):Math.min(...a);return mkQ('Which is the <b>'+(big?'BIGGEST':'SMALLEST')+'</b>? <span class="te">'+(big?'పెద్దది':'చిన్నది')+'</span>',v,a.filter(x=>x!==v),v+' '+(big?'comes last when we count, so it is the biggest.':'comes first when we count, so it is the smallest.'),(big?'Biggest':'Smallest')+': '+v);}
+ if(t===8){const n=rand(1,9),e=pick(OB),m=rand(1,9);return mkQ('Which number? Count and tap.',n,[n+1,n-1,m].filter((v,i,a)=>v>=0&&v<=9&&v!==n&&a.indexOf(v)===i),'Count one by one: '+n+'.',n+'',grp(n,e));}
+ if(t===9){const f=pick(FACT);return mkQ('<b>'+f[0]+'</b> – how many?',f[1],[f[1]+1,f[1]-1,f[1]+2].filter(v=>v>=0&&v<=9),'From our rhyme: '+f[0].replace(/\s\S+$/,'').toLowerCase()+' – '+NE[f[1]].toLowerCase()+'.',f[0].replace(/\s\S+$/,'')+' = '+f[1]);}
+ const tot=rand(2,9),w=rand(0,tot),k=tot-w,vis='<div class="anglecard" style="text-align:center">'+'<span style="display:inline-block;width:30px;height:20px;border-radius:50%;background:#fff;border:2px solid #78350f;margin:3px"></span>'.repeat(w)+'<span style="display:inline-block;width:30px;height:20px;border-radius:50%;background:#3f2a14;border:2px solid #78350f;margin:3px"></span>'.repeat(k)+'</div>';
+ return Math.random()<.5?mkQ('<b>'+tot+'</b> tamarind seeds. <b>'+w+'</b> white. How many black?',k,[k+1,k-1,tot].filter(v=>v>=0&&v<=9&&v!==k),w+' and '+k+' make '+tot+'.',w+' + '+k+' = '+tot,vis):mkQ('<b>'+w+'</b> white and <b>'+k+'</b> black seeds. How many in all?',tot,[tot+1,tot-1,Math.abs(w-k)].filter((v,i,a)=>v>=0&&v<=9&&v!==tot&&a.indexOf(v)===i),w+' and '+k+' make '+tot+'.',w+' and '+k+' make '+tot,vis);};
+})();
+
 // ===== Class 7: three concept games per chapter + chapter-wise arrangement with quick navigation =====
 (()=>{const M=window.MM_SIM;if(!M||!M.GAMES||!M.CLASSG)return;const{GEN,CONCEPT,GAMES,CLASSG,CLASSG2,MECH}=M;
  const CH7={'Large Numbers Around Us':1,'Arithmetic Expressions':2,'A Peek Beyond the Point':3,'Expressions using Letter-Numbers':4,'Parallel and Intersecting Lines':5,'Number Play':6,'A Tale of Three Intersecting Lines':7,'Working with Fractions':8,'Geometric Twins':9,'Operations with Integers':10,'Finding Common Ground':11,'Another Peek Beyond the Point':12,'Connecting the Dots':13,'Constructions and Tilings':14,'Finding the Unknown':15};
@@ -1354,6 +1405,7 @@ GEN.s6d=function(){const t=(window.__TS?pick(window.__TS):pick([0,0,1,2,3,4,5,6,
   ['s7g',2,[['Mean Butterflies','whack',[0,4]],['Median Fruit Slice','slice',[1,2,6]],['Range & Questions Hands Up','hands',[3,5]]]],
   ['s7h',2,[['Construction Clap','clap',[3,4,5,7]],['Angles at a Point Slice','slice',[2,6]],['Which Shapes Tile? Basket','basket',[0,1]]]],
   ['s7f',2,[['Two-Step Fruit Slice','slice',[0,1]],['Both Sides Clap','clap',[2]],['Divide & Brackets Butterflies','whack',[4,8]]]]];
+ NEW.push(['c1a',1,[['Count the Objects Balloons','balloon',[1,8,10]],['Number Names Catch','catch',[2,9]],['Between Numbers Arrows','arrow',[5,6,7,3,4]]]]);
  NEW.push(['s6d',2,[['Integer Balloons','balloon',[1,2,9,10]],['Lift Catch','catch',[0,3,4,8]],['Token Arrows','arrow',[5,6,7]]]]);
  NEW.push(['s6b',2,[['Lines of Symmetry Balloons','balloon',[1,6,7]],['Rotation Catch','catch',[2,3,4,8]],['Fold & Reflect Arrows','arrow',[5,9]]]]);
  NEW.push(['s6e',2,[['Square & Rectangle Balloons','balloon',[1,2,3,4,12]],['Diagonal Angle Catch','catch',[5,6,7]],['Compass Arrows','arrow',[8,9,10,11]]]]);
@@ -1376,7 +1428,7 @@ GEN.s6d=function(){const t=(window.__TS?pick(window.__TS):pick([0,0,1,2,3,4,5,6,
   const stop=gl.querySelector('h3.cls-head');const tiles=[...gl.querySelectorAll(':scope>.gtile')].filter(t=>!stop||(t.compareDocumentPosition(stop)&4));
   const G=t=>GAMES[t.dataset.g]||{};const cls=String(G(tiles[0]||{dataset:{}}).cls||'');
   const chs=[];tiles.forEach(t=>{const c=G(t).chapter;if(c&&!/^Review/.test(c)&&!chs.includes(c))chs.push(c);});if(chs.length<2)return;
-  const CHM={'6':CH6,'7':CH7}[cls]||{};const num=c=>CHM[c]||0;chs.sort((a,b)=>(num(a)||99)-(num(b)||99));
+  const CHM={'1':{'Numbers (0 – 9)':1,'Addition':2,'Subtraction':3},'6':CH6,'7':CH7}[cls]||{};const num=c=>CHM[c]||0;chs.sort((a,b)=>(num(a)||99)-(num(b)||99));
   const rev=tiles.filter(t=>/^Review/.test(G(t).chapter||''));const tabs=chs.map((c,i)=>({c,n:num(c)||i+1,ts:tiles.filter(t=>G(t).chapter===c)}));if(rev.length)tabs.push({c:'Review',n:'★',ts:rev});
   const ref=document.createComment('g');gl.insertBefore(ref,tiles[0]);
   const nav=document.createElement('div');nav.className='chpills';nav.innerHTML=tabs.map((T,i)=>'<button data-j="'+i+'" title="'+T.c.replace(/"/g,'')+'">'+(T.c==='Review'?'★ Review':'Ch '+T.n)+'</button>').join('');gl.insertBefore(nav,ref);
