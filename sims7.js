@@ -1508,9 +1508,79 @@ GEN.c1c=function(){const t=(window.__TS?pick(window.__TS):pick([0,1,1,2,3]));
  return mkQ('Read it: <b>'+a+' − '+k+' = '+d+'</b> is read as?',a+' minus '+k+' is equal to '+d,[a+' plus '+k+' is equal to '+d,k+' minus '+a+' is equal to '+d],'The sign − is read MINUS.',a+' − '+k+' → '+a+' minus '+k);};
 })();
 
+// --- Class 8 Sem 1 · Ch 1 · A Square and A Cube: lockers puzzle, square numbers, odd-number pattern, square roots (factorisation, estimation), cubes, taxicab 1729, cube roots ---
+(()=>{const{SIMS,sv,T}=window.MM_SIM;if(!SIMS)return;
+ const cap=s=>T(200,226,s,'text-anchor="middle" font-size="15" font-weight="900" fill="#14313a"');
+ const COL=['#3b82f6','#f59e0b','#16a34a','#ef4444','#a855f7','#06b6d4','#ec4899','#84cc16','#f97316','#6366f1','#14b8a6','#eab308'];
+ const pf=n=>{const f=[];let m=n;for(let p=2;p*p<=m;p++)while(m%p===0){f.push(p);m/=p;}if(m>1)f.push(m);return f;};
+ SIMS.sq8={c:[{id:'m',l:'Explore (as in the textbook)',opts:['Lockers puzzle (1–100)','Square = sum of odd numbers','Cube from unit cubes','Square root: estimate','Prime factors: pairs & triplets'],v:0},
+  {id:'n',l:'n',min:1,max:12,v:5,show:V=>V.m===1},{id:'c',l:'Edge of cube',min:1,max:6,v:3,show:V=>V.m===2},
+  {id:'x',l:'Number',min:2,max:400,v:250,show:V=>V.m===3},{id:'f',l:'Number',opts:['324','156','3375','500','1728','1323','9408','2025'],v:0,show:V=>V.m===4},
+  {id:'k',l:'Lockers toggled by persons 1 to',min:1,max:100,v:100,show:V=>V.m===0}],
+ d:V=>{let b='';
+  if(V.m===0){const K=V.k,open=[];for(let L=1;L<=100;L++){let t=0;for(let p=1;p<=K;p++)if(L%p===0)t++;const o=t%2===1;if(o)open.push(L);const r=Math.floor((L-1)/20),c=(L-1)%20,x=14+c*18.6,y=14+r*38;
+     b+='<rect x="'+x+'" y="'+y+'" width="16" height="32" rx="2" fill="'+(o?'#fde047':'#64748b')+'" stroke="#14313a" stroke-width="1"/>'+T(x+8,y+20,L,'text-anchor="middle" font-size="7" font-weight="800" fill="'+(o?'#14313a':'#fff')+'"');}
+   return [sv(400,232,b+cap('Open lockers: '+(open.length>12?open.slice(0,12).join(', ')+' …':open.join(', ')))),'<p>Person <i>p</i> toggles every <i>p</i>-th locker, so locker <i>L</i> is toggled once for each <b>factor</b> of <i>L</i>. '+(K===100?'After all 100 persons, only lockers with an <b>odd number of factors</b> stay open: the <b>square numbers</b> 1, 4, 9, 16, 25, 36, 49, 64, 81, 100. Lockers touched exactly twice are the primes: code 2-3-5-7-11.':'Move the slider to 100 to see the final answer.')+'</p>'];}
+  if(V.m===1){const n=V.n,s=Math.min(34,190/n);const x0=200-n*s/2,y0=10;
+   for(let i=0;i<n;i++)for(let j=0;j<n;j++){const L=Math.max(i,j);b+='<rect x="'+(x0+j*s)+'" y="'+(y0+i*s)+'" width="'+(s-1)+'" height="'+(s-1)+'" fill="'+COL[L%COL.length]+'"/>';}
+   const odd=Array.from({length:n},(_,i)=>2*i+1);
+   return [sv(400,232,b+cap(odd.join(' + ')+' = '+n*n+' = '+n+'²')),'<p>Each coloured inverted L adds the next odd number. The sum of the first <b>'+n+'</b> odd numbers is <b>'+n+'² = '+n*n+'</b>. The '+n+'th odd number is 2×'+n+' − 1 = '+(2*n-1)+'. Between '+n+'² and '+(n+1)+'² there are 2×'+n+' = '+2*n+' numbers.</p>'];}
+  if(V.m===2){const c=V.c,u=Math.min(28,95/c),ox=200,oy=10;const iso=(x,y,z)=>[ox+(x-y)*u*.87,oy+(x+y)*u*.5-z*u+c*u];
+   const face=(pts,f)=>'<polygon points="'+pts.map(p=>p.join(',')).join(' ')+'" fill="'+f+'" stroke="#14313a" stroke-width=".8"/>';
+   for(let z=0;z<c;z++)for(let x=c-1;x>=0;x--)for(let y=c-1;y>=0;y--){if(x!==c-1&&y!==c-1&&z!==c-1)continue;
+     const A=iso(x,y,z+1),B=iso(x+1,y,z+1),C=iso(x+1,y+1,z+1),D=iso(x,y+1,z+1),E=iso(x+1,y,z),F=iso(x+1,y+1,z),G=iso(x,y+1,z);
+     if(z===c-1)b+=face([A,B,C,D],'#93c5fd');if(x===c-1)b+=face([B,C,F,E],'#3b82f6');if(y===c-1)b+=face([D,C,F,G],'#1d4ed8');}
+   return [sv(400,232,b+cap(c+' × '+c+' × '+c+' = '+c+'³ = '+c*c*c+' unit cubes')),'<p>Each layer has '+c+' × '+c+' = '+c*c+' unit cubes and there are '+c+' layers, so the cube has <b>'+c*c*c+'</b> unit cubes. ∛'+c*c*c+' = '+c+'.</p>'];}
+  if(V.m===3){const x=V.x,r=Math.floor(Math.sqrt(x)),lo=r*r,hi=(r+1)*(r+1),X=v=>40+(v-lo)/(hi-lo)*320;
+   b+='<line x1="30" y1="120" x2="370" y2="120" stroke="#14313a" stroke-width="3"/>'+'<line x1="40" y1="110" x2="40" y2="130" stroke="#14313a" stroke-width="3"/><line x1="360" y1="110" x2="360" y2="130" stroke="#14313a" stroke-width="3"/>';
+   b+=T(40,150,lo+' = '+r+'²','text-anchor="middle" font-size="15" font-weight="900" fill="#2563eb"')+T(360,150,hi+' = '+(r+1)+'²','text-anchor="middle" font-size="15" font-weight="900" fill="#2563eb"');
+   b+='<circle cx="'+X(x)+'" cy="120" r="8" fill="#ef4444"/>'+T(X(x),96,x,'text-anchor="middle" font-size="18" font-weight="900" fill="#ef4444"');
+   const near=x-lo<=hi-x?r:r+1;const sq=lo===x;
+   b+=T(200,50,sq?'√'+x+' = '+r:r+' < √'+x+' < '+(r+1),'text-anchor="middle" font-size="26" font-weight="900" fill="#14313a"');
+   return [sv(400,232,b+cap(sq?x+' is a perfect square':'√'+x+' is about '+near)),'<p>'+(sq?x+' = '+r+' × '+r+', so √'+x+' = <b>'+r+'</b>.':x+' lies between the perfect squares '+lo+' and '+hi+', so √'+x+' is between '+r+' and '+(r+1)+'. It is closer to '+(near===r?lo:hi)+', so √'+x+' ≈ <b>'+near+'</b>.')+'</p>'];}
+  const N=+['324','156','3375','500','1728','1323','9408','2025'][V.f],F=pf(N),cnt={};F.forEach(p=>cnt[p]=(cnt[p]||0)+1);
+  let x=200-(F.length-1)*21;F.forEach((p,i)=>{b+='<circle cx="'+x+'" cy="70" r="18" fill="'+COL[Object.keys(cnt).indexOf(String(p))]+'"/>'+T(x,77,p,'text-anchor="middle" font-size="17" font-weight="900" fill="#fff"');x+=42;});
+  const sqOK=Object.values(cnt).every(c=>c%2===0),cuOK=Object.values(cnt).every(c=>c%3===0);
+  const needSq=Object.keys(cnt).filter(p=>cnt[p]%2).reduce((a,p)=>a*p,1),needCu=Object.keys(cnt).reduce((a,p)=>a*Math.pow(+p,(3-cnt[p]%3)%3),1);
+  b+=T(200,30,N+' = '+F.join(' × '),'text-anchor="middle" font-size="18" font-weight="900" fill="#14313a"');
+  b+=T(200,130,sqOK?'✔ pairs → perfect square: √'+N+' = '+Math.round(Math.sqrt(N)):'✘ not all in pairs (× '+needSq+' makes a square)','text-anchor="middle" font-size="15" font-weight="800" fill="'+(sqOK?'#16a34a':'#ef4444')+'"');
+  b+=T(200,165,cuOK?'✔ triplets → perfect cube: ∛'+N+' = '+Math.round(Math.cbrt(N)):'✘ not all in triplets (× '+needCu+' makes a cube)','text-anchor="middle" font-size="15" font-weight="800" fill="'+(cuOK?'#16a34a':'#ef4444')+'"');
+  return [sv(400,232,b+cap('Same colour = same prime factor')),'<p>A number is a perfect square if its prime factors can be split into <b>two identical groups</b> (pairs), and a perfect cube if they split into <b>three identical groups</b> (triplets).</p>'];}};
+})();
+(()=>{const MS=window.MM_SIM;const{GEN,CONCEPT,mkQ,rand,pick}=MS;if(!GEN||!GEN.c8a)return;const G0=GEN.c8a;
+ const isSq=v=>Number.isInteger(Math.sqrt(v)),isCu=v=>Number.isInteger(Math.round(Math.cbrt(v)))&&Math.round(Math.cbrt(v))**3===v;
+ const pf=n=>{const f=[];let m=n;for(let p=2;p*p<=m;p++)while(m%p===0){f.push(p);m/=p;}if(m>1)f.push(m);return f;};
+ const uniq=(a,ans)=>a.filter((v,i,A)=>A.indexOf(v)===i&&v!==ans);
+CONCEPT.c8a={t:'A Square and A Cube (Ch 1)',te:'వర్గము మరియు ఘనము',p:['Lockers puzzle: a locker stays open if it is toggled an odd number of times. Only square numbers have an odd number of factors, so lockers 1, 4, 9, …, 100 stay open.','n × n = n² (n squared). Squares of natural numbers are perfect squares.','Perfect squares end in 0, 1, 4, 5, 6 or 9, and have an even number of zeros at the end. A number ending in 2, 3, 7 or 8 is never a square.','The sum of the first n odd numbers is n². The nth odd number is 2n − 1. There are 2n numbers between n² and (n + 1)².','If y = x², x is the square root of y: √49 = 7. A number is a perfect square if its prime factors split into two identical groups (pairs).','Estimate: 15² = 225 and 16² = 256, so 15 < √250 < 16.','n × n × n = n³ (n cubed). A number is a perfect cube if its prime factors split into three identical groups (triplets). ∛8 = 2.','1729 = 1³ + 12³ = 9³ + 10³: the Hardy–Ramanujan (taxicab) number.'],
+ e:['324 = (2×2)×(3×3)×(3×3) → √324 = 18','35² = 1225 → 36² = 1225 + 71 = 1296','3375 = (3×5)³ → ∛3375 = 15','7 + 9 + 11 = 27 = 3³','In Sanskrit: varga = square, ghana = cube, mula = root'],
+ steps:['Write the prime factorisation.','Group equal factors in pairs (square) or triplets (cube).','If every factor is grouped, take one factor from each group.','Multiply them to get the root.'],
+ mis:'Thinking 4² = 8 or 2³ = 6. A square is the number multiplied by itself (4 × 4 = 16); a cube is multiplied three times (2 × 2 × 2 = 8).',sim:'sq8'};
+GEN.c8a=function(){const t=(window.__TS?pick(window.__TS):pick([0,1,2,3,8,9]));
+ if(t===0){let Q,g=0;do{Q=G0();}while(Q.opts.length<3&&g++<20);return Q;}
+ if(t===1){const n=rand(11,30),s=n*n;return mkQ('<b>'+n+'² = ?</b>',s,uniq([s+n,s-n,n*20,s+10,(n+1)*(n-1)],s),n+' × '+n+' = '+s+'.',n+'² = '+s);}
+ if(t===2){const n=rand(11,30),s=n*n;return mkQ('<b>√'+s+' = ?</b>',n,uniq([n+1,n-1,n+2,Math.round(s/2)>99?n+3:Math.round(s/2)],n),n+' × '+n+' = '+s+', so √'+s+' = '+n+'.','√'+s+' = '+n);}
+ if(t===3){const d=pick([2,3,7,8]),a=rand(10,99)*10+d;const ok=[rand(11,40)**2,rand(11,40)**2,rand(11,40)**2].filter(v=>v!==a);return mkQ('Which is <b>NOT</b> a perfect square? <span class="te">(look at the units digit)</span>',a,uniq(ok,a),a+' ends in '+d+'. Squares never end in 2, 3, 7 or 8.',a+' ends in '+d+' → not a square');}
+ if(t===4){const n=rand(12,99),u=(n*n)%10;return mkQ('Units digit of <b>'+n+'²</b>?',u,uniq([(u+2)%10,(n%10*2)%10,(u+5)%10,n%10],u),'The units digit of '+n+'² comes from '+(n%10)+' × '+(n%10)+' = '+(n%10)**2+', so it is '+u+'.',n+'² ends in '+u);}
+ if(t===5){const n=rand(12,40),s=n*n,add=2*n+1;return mkQ('<b>'+n+'² = '+s+'</b>. So <b>'+(n+1)+'² = '+s+' + ?</b>',add,uniq([n+1,2*n,2*n+2,2*n-1],add),'Add the '+(n+1)+'th odd number: 2×'+(n+1)+' − 1 = '+add+'. '+s+' + '+add+' = '+(n+1)**2+'.',(n+1)+'² = '+s+' + '+add);}
+ if(t===6){const n=rand(4,12),odd=Array.from({length:n},(_,i)=>2*i+1);const s=n*n;return mkQ('<b>'+(n<=6?odd.join(' + '):'1 + 3 + 5 + … + '+(2*n-1))+' = ?</b>',s,uniq([s+n,s-1,(n+1)*(n+1),2*s],s),'The sum of the first '+n+' odd numbers is '+n+'² = '+s+'.','Sum of first '+n+' odd numbers = '+n+'²');}
+ if(t===7){const n=rand(5,99);return mkQ('How many numbers lie <b>between '+n+'² and '+(n+1)+'²</b>?',2*n,uniq([2*n+1,n,2*n-1,n+1],2*n),'Between n² and (n+1)² there are 2n numbers: 2 × '+n+' = '+2*n+'.','2 × '+n+' = '+2*n);}
+ if(t===8){const n=rand(2,15),c=n**3;return mkQ('<b>'+n+'³ = ?</b>',c,uniq([n*n,3*n,c+n,(n+1)**3,c-n*n],c),n+' × '+n+' × '+n+' = '+c+'.',n+'³ = '+c);}
+ if(t===9){const n=rand(2,20),c=n**3;return mkQ('<b>∛'+c+' = ?</b>',n,uniq([n+1,n-1,n*2,n+2],n),n+' × '+n+' × '+n+' = '+c+', so ∛'+c+' = '+n+'.','∛'+c+' = '+n);}
+ if(t===10){const n=rand(3,12),c=n**3;const w=uniq([n*n*(n+1),c+1,(n*n)*2,c-1,n*100].filter(v=>!isCu(v)),c);return mkQ('Which is a <b>perfect cube</b>?',c,w,c+' = '+n+' × '+n+' × '+n+' = '+n+'³.',c+' = '+n+'³');}
+ if(t===11){const base=pick([[2,2,3],[2,3,3],[2,2,5],[3,3,5],[2,5,5],[2,2,7],[3,7,7],[2,2,2,3,3],[2,3,3,5,5]]),odd=pick([2,3,5,7].filter(p=>!base.includes(p))),F=base.concat([odd]).sort((a,b)=>a-b),N=F.reduce((a,b)=>a*b,1);
+   const cnt={};F.forEach(p=>cnt[p]=(cnt[p]||0)+1);const need=Object.keys(cnt).filter(p=>cnt[p]%2).reduce((a,p)=>a*p,1);
+   return mkQ('<b>'+N+' = '+F.join(' × ')+'</b>. Multiply by the <b>smallest</b> number to make a perfect square:',need,uniq([2,3,5,7,need*2,need+1].filter(v=>v!==need),need),'Pair up equal factors. The unpaired factor'+(String(need).length>1?'s':'')+' multiply to '+need+', so '+N+' × '+need+' = '+N*need+' = '+Math.round(Math.sqrt(N*need))+'².',N+' × '+need+' = '+Math.round(Math.sqrt(N*need))+'²');}
+ if(t===12){const p=pick([['1729','1³ + 12³','9³ + 10³'],['4104','2³ + 16³','9³ + 15³'],['13832','2³ + 24³','18³ + 20³']]);const w=pick([0,1]);const opts=[p[1+w],'10³ + 7³','11³ + 2³','8³ + 9³'];
+   return mkQ('<b>'+p[0]+'</b> is a taxicab number. Which one equals '+p[0]+'?',p[1+w],uniq(opts,p[1+w]),p[0]+' = '+p[1]+' = '+p[2]+' (sum of two cubes in two ways).',p[0]+' = '+p[1]+' = '+p[2]);}
+ if(t===13){const k=rand(1,4),n=rand(2,9);return mkQ('<b>'+n+'0'.repeat(k)+'</b>² ends with how many zeros?',2*k,uniq([k,2*k+1,k+1,3*k],2*k),'The square of a number with '+k+' zero'+(k>1?'s':'')+' at the end has 2 × '+k+' = '+2*k+' zeros.',(n+'0'.repeat(k))+'² has '+2*k+' zeros');}
+ if(t===14){let x;do{x=rand(20,999);}while(isSq(x));const r=Math.floor(Math.sqrt(x));return mkQ('<b>√'+x+'</b> lies between?',r+' and '+(r+1),uniq([(r-1)+' and '+r,(r+1)+' and '+(r+2),Math.floor(x/10)+' and '+(Math.floor(x/10)+1)],r+' and '+(r+1)),r+'² = '+r*r+' and '+(r+1)+'² = '+(r+1)**2+'. '+x+' is between them, so '+r+' < √'+x+' < '+(r+1)+'.',r+' < √'+x+' < '+(r+1));}
+ const n=rand(2,6),st=n*n-n+1,od=Array.from({length:n},(_,i)=>st+2*i),c=n**3;return mkQ('<b>'+od.join(' + ')+' = ?</b>',c,uniq([n*n,c+n,(n+1)**3,c-2],c),'This sum of '+n+' consecutive odd numbers equals '+n+'³ = '+c+'.',od.join(' + ')+' = '+n+'³');};
+})();
+
 // ===== Class 7: three concept games per chapter + chapter-wise arrangement with quick navigation =====
 (()=>{const M=window.MM_SIM;if(!M||!M.GAMES||!M.CLASSG)return;const{GEN,CONCEPT,GAMES,CLASSG,CLASSG2,MECH}=M;
  const CH7={'Large Numbers Around Us':1,'Arithmetic Expressions':2,'A Peek Beyond the Point':3,'Expressions using Letter-Numbers':4,'Parallel and Intersecting Lines':5,'Number Play':6,'A Tale of Three Intersecting Lines':7,'Working with Fractions':8,'Geometric Twins':9,'Operations with Integers':10,'Finding Common Ground':11,'Another Peek Beyond the Point':12,'Connecting the Dots':13,'Constructions and Tilings':14,'Finding the Unknown':15};
+ const CH8={'A Square and A Cube':1,'Power Play':2,'A Story of Numbers':3,'Quadrilaterals':4,'Number Play':5,'We Distribute, Yet Things Multiply':6,'Proportional Reasoning':7,'Proportional Reasoning-1':7,'Proportional Reasoning–1':7,'Fractions in Disguise':8,'The Baudhayana Pythagoras Theorem':9,'Proportional Reasoning–2':10,'Proportional Reasoning-2':10,'Exploring Some Geometric Themes':11,'Tales by Dots and Lines':12,'Algebra Play':13,'Area':14};
  const CH6={'Patterns in Mathematics':1,'Lines and Angles':2,'Number Play':3,'Data Handling':4,'Data Handling and Presentation':4,'Prime Time':5,'Perimeter and Area':6,'Fractions':7,'Playing with Constructions':8,'Symmetry':9,'The Other Side of Zero':10};
  const NEW=[ // [base key, sem, [ [title, move, types], ×3 ]]
   ['c7f',1,[['Indian & American Numbers','touch',[0,1,4,6]],['Rounding Race','run',[2,8]],['Compare Numbers Arrows','arrow',[3]]]],
@@ -1531,6 +1601,7 @@ GEN.c1c=function(){const t=(window.__TS?pick(window.__TS):pick([0,1,1,2,3]));
  NEW.push(['c1a',1,[['Count the Objects Balloons','balloon',[1,8,10]],['Number Names Catch','catch',[2,9]],['Between Numbers Arrows','arrow',[5,6,7,3,4]]]]);
 NEW.push(['c1b',1,[['Make Together Balloons','balloon',[1,3,4,2]],['Number Line Hop Catch','catch',[5,8,10,7]],['Plus Facts Arrows','arrow',[6,9,11,12]]]]);
 NEW.push(['c1c',1,[['Take Away Balloons','balloon',[1,2,6]],['Hop Back Catch','catch',[3,5,9,7]],['Minus Facts Arrows','arrow',[4,8,10,11]]]]);
+NEW.push(['c8a',1,[['Perfect Square Balloons','balloon',[1,2,3,6]],['Square Patterns Catch','catch',[4,5,7,13,14]],['Cube & Cube Root Arrows','arrow',[8,9,10,11,12,15]]]]);
  NEW.push(['s6d',2,[['Integer Balloons','balloon',[1,2,9,10]],['Lift Catch','catch',[0,3,4,8]],['Token Arrows','arrow',[5,6,7]]]]);
  NEW.push(['s6b',2,[['Lines of Symmetry Balloons','balloon',[1,6,7]],['Rotation Catch','catch',[2,3,4,8]],['Fold & Reflect Arrows','arrow',[5,9]]]]);
  NEW.push(['s6e',2,[['Square & Rectangle Balloons','balloon',[1,2,3,4,12]],['Diagonal Angle Catch','catch',[5,6,7]],['Compass Arrows','arrow',[8,9,10,11]]]]);
@@ -1553,7 +1624,7 @@ NEW.push(['c1c',1,[['Take Away Balloons','balloon',[1,2,6]],['Hop Back Catch','c
   const stop=gl.querySelector('h3.cls-head');const tiles=[...gl.querySelectorAll(':scope>.gtile')].filter(t=>!stop||(t.compareDocumentPosition(stop)&4));
   const G=t=>GAMES[t.dataset.g]||{};const cls=String(G(tiles[0]||{dataset:{}}).cls||'');
   const chs=[];tiles.forEach(t=>{const c=G(t).chapter;if(c&&!/^Review/.test(c)&&!chs.includes(c))chs.push(c);});if(chs.length<2)return;
-  const CHM={'1':{'Numbers (0 – 9)':1,'Addition':2,'Subtraction':3},'6':CH6,'7':CH7}[cls]||{};const num=c=>CHM[c]||0;chs.sort((a,b)=>(num(a)||99)-(num(b)||99));
+  const CHM={'1':{'Numbers (0 – 9)':1,'Addition':2,'Subtraction':3},'6':CH6,'7':CH7,'8':CH8}[cls]||{};const num=c=>CHM[c]||0;chs.sort((a,b)=>(num(a)||99)-(num(b)||99));
   const rev=tiles.filter(t=>/^Review/.test(G(t).chapter||''));const tabs=chs.map((c,i)=>({c,n:num(c)||i+1,ts:tiles.filter(t=>G(t).chapter===c)}));if(rev.length)tabs.push({c:'Review',n:'★',ts:rev});
   const ref=document.createComment('g');gl.insertBefore(ref,tiles[0]);
   const nav=document.createElement('div');nav.className='chpills';nav.innerHTML=tabs.map((T,i)=>'<button data-j="'+i+'" title="'+T.c.replace(/"/g,'')+'">'+(T.c==='Review'?'★ Review':'Ch '+T.n)+'</button>').join('');gl.insertBefore(nav,ref);
