@@ -2582,6 +2582,58 @@ GEN.t2b=function(){const t=(window.__TS?pick(window.__TS):pick([1,2,3,5,6,8,11,1
  const V=pick([['🚲',2],['🛺',3],['🚗',4]]),n=rand(2,6);let b='';for(let i=0;i<n;i++)b+=M.em(24+i*46,34,V[0],34)+T(24+i*46,62,V[1],'text-anchor="middle" font-size="14" font-weight="900" fill="#dc2626"');
  return mkQ('Each '+V[0]+' has <b>'+V[1]+'</b> wheels. Total wheels?',n*V[1],uniq([n+V[1],n*V[1]+V[1],n*V[1]-V[1],n*2===n*V[1]?n*3:n*2],n*V[1]),n+' × '+V[1]+' = '+n*V[1]+' wheels.',n+' × '+V[1],FIG(n*46,66,b));};
 })();
+// --- Class 2 Sem 2 · Unit 6 · Share it: equal sharing, ÷ sign, sharing one at a time, making equal groups, repeated subtraction, division with tables (up to 20, dividing by 1–5) ---
+(()=>{const{SIMS,sv,T}=window.MM_SIM;if(!SIMS)return;
+ const cap=s=>T(200,224,s,'text-anchor="middle" font-size="17" font-weight="900" fill="#14313a"');
+ const em=(x,y,e,s)=>'<text x="'+x+'" y="'+y+'" text-anchor="middle" font-size="'+(s||22)+'">'+e+'</text>';
+ const OB=[['🥭','mangoes'],['🍬','sweets'],['⚽','balls'],['🍪','biscuits'],['🥕','carrots'],['🍩','laddoos']];
+ // plates: k plates each with q objects (+ leftover r in the middle)
+ const plates=(k,q,e,x0,y0,W,r)=>{let b='';const pw=Math.min(84,W/k),s=Math.min(18,pw/3.6);for(let i=0;i<k;i++){const cx=x0+i*pw+pw/2;b+='<ellipse cx="'+cx+'" cy="'+(y0+40)+'" rx="'+(pw/2-4)+'" ry="32" fill="#fef9c3" stroke="#a16207" stroke-width="2"/>';for(let j=0;j<q;j++){const c=j%3,rr=Math.floor(j/3);b+=em(cx+(c-1)*s*1.15,y0+26+rr*s*1.05+s*0.4,e,s);}}
+  if(r)for(let j=0;j<r;j++)b+=em(x0+W/2+(j-(r-1)/2)*s*1.3,y0+102,e,s);return b;};
+ const lay=(n,d,q,showQ)=>'<g font-family="monospace" font-weight="900">'+T(20,32,d+')','font-size="28" fill="#2563eb"')+T(62,32,n,'font-size="28" fill="#14313a"')+T(104,32,'(','font-size="28" fill="#14313a"')+T(122,32,showQ?q:'?','font-size="28" fill="'+(showQ?'#16a34a':'#dc2626')+'"')+T(62,64,showQ?(d*q):'','font-size="24" fill="#7c3aed"')+(showQ?'<line x1="56" y1="72" x2="104" y2="72" stroke="#14313a" stroke-width="2.5"/>'+T(76,98,'0','font-size="24" fill="#14313a"'):'')+'</g>';
+ window.MM_D2={plates,lay,em,OB};
+ SIMS.div2={c:[{id:'m',l:'Explore (as in the textbook)',opts:['Share one at a time','Make equal groups','Repeated subtraction','Divide using the table'],v:0},
+  {id:'n',l:'Total',min:2,max:20,v:12,show:V=>V.m<=2},{id:'k',l:'Friends',min:1,max:5,v:3,show:V=>V.m===0||V.m===2},{id:'g',l:'In each group',min:1,max:5,v:4,show:V=>V.m===1},{id:'o',l:'Objects',opts:OB.map(x=>x[1]),v:0,show:V=>V.m<=1},
+  {id:'r',l:'Rounds dealt',min:0,max:20,v:20,show:V=>V.m===0},{id:'d',l:'Divide by',min:2,max:5,v:2,show:V=>V.m===3},{id:'q',l:'Answer (try!)',min:1,max:10,v:3,show:V=>V.m===3}],
+ d:V=>{let b='';
+  if(V.m===0){const n=V.n,k=V.k,e=OB[V.o][0],full=Math.floor(n/k),rounds=Math.min(V.r,full),left=n-rounds*k;b+=em(200,22,[...'👧🧒👦👩🧑'].slice(0,k).join(''),20)+plates(k,rounds,e,20,30,360,0);
+   for(let j=0;j<left;j++)b+=em(40+(j%10)*34,168+Math.floor(j/10)*24,e,20);
+   return [sv(400,232,b+T(200,214,rounds<full?'Round '+rounds+': '+left+' left to share':n+' ÷ '+k+' = '+full+(left?' (left over '+left+')':''),'text-anchor="middle" font-size="20" font-weight="900" fill="#dc2626"')),'<p>Give <b>one to each friend</b> again and again. Each round uses '+k+'. After '+full+' rounds, each friend has '+full+(n%k?' and '+n%k+' are left over':' and nothing is left')+'. We write <b>'+n+' ÷ '+k+' = '+full+'</b> (÷ means "divided by").</p>'];}
+  if(V.m===1){const n=V.n,g=V.g,e=OB[V.o][0],G=Math.floor(n/g),L=n%g;for(let i=0;i<G;i++){const cx=44+(i%5)*76,cy=50+Math.floor(i/5)*80;b+='<circle cx="'+cx+'" cy="'+cy+'" r="34" fill="#ecfeff" stroke="#0891b2" stroke-width="2.5"/>';for(let j=0;j<g;j++){const a=g===1?0:j*2*Math.PI/g;b+=em(cx+(g===1?0:15*Math.cos(a)),cy+(g===1?0:15*Math.sin(a))+7,e,18);}}for(let j=0;j<L;j++)b+=em(60+j*30,200,e,20);
+   return [sv(400,232,b+cap(n+' in groups of '+g+' → '+G+' groups'+(L?', '+L+' left':''))),'<p>Make groups of '+g+': you get <b>'+G+' groups</b>'+(L?' and '+L+' left out (like Rani in the group game!)':'')+'. '+(L?'':n+' ÷ '+g+' = '+G+'.')+'</p>'];}
+  if(V.m===2){const n=V.n,k=V.k,X=v=>20+v*18;b+='<line x1="'+X(0)+'" y1="120" x2="'+X(20)+'" y2="120" stroke="#14313a" stroke-width="2"/>';for(let v=0;v<=20;v++)b+='<line x1="'+X(v)+'" y1="114" x2="'+X(v)+'" y2="126" stroke="#14313a"/>'+T(X(v),142,v,'text-anchor="middle" font-size="10" font-weight="800" fill="#14313a"');
+   let c=n,i=0;const steps=[];while(c-k>=0){b+='<path d="M'+X(c)+' 112 Q'+X(c-k/2)+' '+(112-20-k*6)+' '+X(c-k)+' 112" fill="none" stroke="#dc2626" stroke-width="2.5"/>'+T(X(c-k/2),112-14-k*3,'−'+k,'text-anchor="middle" font-size="11" font-weight="900" fill="#dc2626"');steps.push(c);c-=k;i++;}
+   b+='<circle cx="'+X(n)+'" cy="120" r="6" fill="#2563eb"/>';return [sv(400,232,b+T(200,176,n+(steps.map(()=>' − '+k).join(''))+' = '+c,'text-anchor="middle" font-size="'+(i>6?13:17)+'" font-weight="900" fill="#14313a"')+cap(k+' taken away '+i+' times → '+n+' ÷ '+k+' = '+i+(c?' (left '+c+')':''))),'<p>Subtract '+k+' again and again until nothing (or less than '+k+') is left. We subtracted '+i+' times, so <b>'+n+' ÷ '+k+' = '+i+'</b>'+(c?' with '+c+' left over':'')+'.</p>'];}
+  const d=V.d,q=V.q,n=d*q;for(let i=1;i<=10;i++){const on=i===q;b+=T(310,12+i*19,d+' × '+i+' = '+d*i,'text-anchor="middle" font-size="'+(on?16:13)+'" font-weight="900" fill="'+(on?'#16a34a':'#94a3b8')+'"');}
+  return [sv(400,232,b+'<g transform="translate(20,40) scale(1.5)">'+lay(n,d,q,true)+'</g>'+cap(d+' × '+q+' = '+n+', so '+n+' ÷ '+d+' = '+q)),'<p>To divide '+n+' by '+d+', look in the table of '+d+' for '+n+': '+d+' × '+q+' = '+n+'. Write '+q+' as the answer, subtract '+n+' − '+n+' = 0.</p>'];}};
+})();
+(()=>{const MS=window.MM_SIM;const{GEN,CONCEPT,mkQ,rand,pick,T}=MS;if(!GEN||!GEN.t2c||!window.MM_D2)return;const G0=GEN.t2c;const D=window.MM_D2;
+ const FIG=(w,h,b)=>'<div class="anglecard" style="background:#fff;text-align:center"><svg viewBox="-6 -10 '+(w+12)+' '+(h+20)+'" style="width:min(100%,'+Math.round((w+12)*1.1)+'px);height:auto">'+b+'</svg></div>';
+ const uniq=(a,ans)=>a.filter((v,i,A)=>A.indexOf(v)===i&&v!==ans&&v!=null&&!/NaN|undefined|Infinity/.test(String(v))&&!(typeof v==='number'&&v<0));
+ const pr=()=>{const k=rand(2,5),q=rand(1,Math.floor(20/k));return [k*q,k,q];};const E=()=>pick(D.OB)[0];
+ const pile=(n,e)=>{let b='';for(let j=0;j<n;j++)b+=D.em(14+(j%10)*28,24+Math.floor(j/10)*30,e,22);return [b,Math.min(n,10)*28+4,Math.ceil(n/10)*30+6];};
+CONCEPT.t2c={t:'Share it (Unit 6)',te:'పంచుకుందాం',p:['Sharing equally means everyone gets the same number.','Share one at a time: 12 mangoes to 3 friends → each gets 4.','The sign ÷ means "divided by": 12 ÷ 3 = 4.','Division is repeated subtraction: 8 − 2 − 2 − 2 − 2 = 0, so 8 ÷ 2 = 4.','Use the table: 2 × 3 = 6, so 6 ÷ 2 = 3.','Sometimes some are left over (13 children in groups of 4 → 3 groups, 1 left).'],
+ e:['12 ÷ 2 = 6','8 ÷ 4 = 2','10 ÷ 5 = 2','15 ÷ 5 = 3','9 ÷ 3 = 3'],
+ steps:['Count how many in all.','Count how many share (or the group size).','Share one at a time, or subtract again and again.','Check with the table: answer × friends = total.'],
+ mis:'Multiplying instead of dividing: 12 shared by 3 is 4, not 36.',sim:'div2'};
+GEN.t2c=function(){let t=(window.__TS?pick(window.__TS):pick([1,2,3,4,6,7,11,12,13]));
+ if(t===0){let Q,g=0;do{Q=G0();}while(Q.opts.length<3&&g++<20);if(Q.opts.length>=3)return Q;t=5;}
+ if(t===1){const [n,k,q]=pr(),e=E();return mkQ(n+' '+e+' shared equally on '+k+' plates. How many on each plate?',q,uniq([q+1,q-1,n-k,k,n],q),n+' ÷ '+k+' = '+q+'.',n+' ÷ '+k+' = '+q,FIG(k*76,80,D.plates(k,q,e,0,0,k*76,0)));}
+ if(t===2){const [n,k,q]=pr(),e=E();const [b,w,h]=pile(n,e);const kids=[...'👧🧒👦👩🧑'].slice(0,k).join('');return mkQ('Share these equally among '+kids+'. Each gets?',q,uniq([q+1,q-1,n+k,k,n-k],q),'Share one at a time: '+n+' ÷ '+k+' = '+q+'.',n+' ÷ '+k+' = '+q,FIG(Math.max(w,140),h,b));}
+ if(t===3||t===13){const [n,k,q]=pr(),e=E();const ans=n+' ÷ '+k+' = '+q;return mkQ('Which division fact shows the picture?',ans,uniq([n+' ÷ '+q+' = '+(k+1),n+' − '+k+' = '+(n-k),k+' × '+q+' = '+(n+k),(n+k)+' ÷ '+k+' = '+(q+1)],ans),n+' shared on '+k+' plates → '+q+' each.',ans,FIG(k*76,80,D.plates(k,q,e,0,0,k*76,0)));}
+ if(t===4||t===14){const [n,k,q]=pr();const X=v=>6+v*14;let b='<line x1="'+X(0)+'" y1="60" x2="'+X(20)+'" y2="60" stroke="#14313a" stroke-width="2"/>';for(let v=0;v<=20;v++)b+='<line x1="'+X(v)+'" y1="55" x2="'+X(v)+'" y2="65" stroke="#14313a"/>'+(v%2===0||v===n?T(X(v),80,v,'text-anchor="middle" font-size="10" font-weight="800" fill="'+(v===n?'#2563eb':'#14313a')+'"'):'');let c=n;while(c>0){b+='<path d="M'+X(c)+' 54 Q'+X(c-k/2)+' '+(30-k*3)+' '+X(c-k)+' 54" fill="none" stroke="#dc2626" stroke-width="2.2"/>';c-=k;}
+   if(t===4)return mkQ('Jumping back by <b>'+k+'</b> from '+n+' to 0. How many jumps?',q,uniq([q+1,q-1,k,n-k,n],q),n+' − '+k+' … = 0 takes '+q+' jumps → '+n+' ÷ '+k+' = '+q+'.',n+' ÷ '+k+' = '+q,FIG(X(20)+6,86,b));
+   const ans=n+' ÷ '+k+' = '+q;return mkQ('<b>'+n+Array(q).fill(' − '+k).join('')+' = 0</b>. Division form?',ans,uniq([n+' ÷ '+q+' = '+(k===q?k+1:k),n+' − '+k+' = '+(n-k),q+' ÷ '+k+' = '+n],ans),k+' is subtracted '+q+' times → '+ans+'.',ans);}
+ if(t===5){const [n,k,q]=pr();return mkQ('<b>'+n+' ÷ '+k+'</b> = ?',q,uniq([q+1,q-1,n-k,n*k,k],q),k+' × '+q+' = '+n+', so '+n+' ÷ '+k+' = '+q+'.',q);}
+ if(t===6){const g=rand(2,5),G=rand(2,Math.floor(20/g)),n=g*G,e=E();const [b,w,h]=pile(n,e);return mkQ('Make groups of <b>'+g+'</b>. How many groups?',G,uniq([G+1,G-1,g,n-g],G),n+' ÷ '+g+' = '+G+' groups.',G+' groups',FIG(Math.max(w,140),h,b));}
+ if(t===7){const k=rand(2,4),q=rand(2,4),eq=Math.random()<.5,e=E();const qs=Array(k).fill(q);if(!eq)qs[rand(0,k-1)]+=pick([-1,1]);let b='';qs.forEach((qq,i)=>b+=D.plates(1,qq,e,i*76,0,76,0));return mkQ('Is it shared <b>equally</b>?',eq?'Yes':'No',[eq?'No':'Yes','Cannot say'],eq?'Every plate has '+q+'.':'Plates have '+qs.join(', ')+' — not equal.',eq?'equal':'not equal',FIG(k*76,80,b));}
+ if(t===8){const [n,k,q]=pr();return mkQ('<b>'+k+' × '+q+' = '+n+'</b>, so <b>'+n+' ÷ '+k+'</b> = ?',q,uniq([n,k,q+1,n-k],q),'Division undoes multiplication: '+n+' ÷ '+k+' = '+q+'.',q);}
+ if(t===9){const [n,k,q]=pr();return mkQ('<b>? ÷ '+k+' = '+q+'</b>',n,uniq([n+k,q+k,n-k,q],n),k+' × '+q+' = '+n+'.',n);}
+ if(t===10){const [n,k,q]=pr();if(k===q)return GEN.t2c();return mkQ('<b>'+n+' ÷ ? = '+q+'</b>',k,uniq([q,k+1,n-q,k-1],k),q+' × '+k+' = '+n+', so ? = '+k+'.',k);}
+ if(t===11){const [n,k,q]=pr();return mkQ('Divide using the table of '+k+':',q,uniq([q+1,q-1,n-k,k+q],q),k+' × '+q+' = '+n+' → quotient '+q+', remainder 0.',q,FIG(150,40,D.lay(n,k,q,false)));}
+ if(t===12){let n,g;do{n=rand(7,20);g=rand(2,5);}while(n%g===0);const G=Math.floor(n/g),L=n%g,e=pick(['🧒','👧','👦']);const [b,w,h]=pile(n,e);return mkQ('Make groups of <b>'+g+'</b>. How many are <b>left out</b>?',L,uniq([0,L+1,G,g-L].filter(v=>v<g+3),L),G+' groups of '+g+' = '+G*g+'; '+n+' − '+G*g+' = '+L+' left.',L+' left',FIG(Math.max(w,140),h,b));}
+ const z=Math.random()<.5,a=rand(2,20);return mkQ('<b>'+(z?a+' ÷ 1':a+' ÷ '+a)+'</b> = ?',z?a:1,uniq(z?[1,0,a+1]:[a,0,2],z?a:1),z?'Sharing with 1 person: they get all '+a+'.':'Sharing '+a+' among '+a+': each gets 1.',z?a:1);};
+})();
 // ===== Class 7: three concept games per chapter + chapter-wise arrangement with quick navigation =====
 (()=>{const M=window.MM_SIM;if(!M||!M.GAMES||!M.CLASSG)return;const{GEN,CONCEPT,GAMES,CLASSG,CLASSG2,MECH}=M;
  const CH7={'Large Numbers Around Us':1,'Arithmetic Expressions':2,'A Peek Beyond the Point':3,'Expressions using Letter-Numbers':4,'Parallel and Intersecting Lines':5,'Number Play':6,'A Tale of Three Intersecting Lines':7,'Working with Fractions':8,'Geometric Twins':9,'Operations with Integers':10,'Finding Common Ground':11,'Another Peek Beyond the Point':12,'Connecting the Dots':13,'Constructions and Tilings':14,'Finding the Unknown':15};
@@ -2622,6 +2674,7 @@ NEW.push(['s8d',2,[['Pyramid & Grid Balloons','balloon',[3,4,5,6,7,8]],['Number 
 NEW.push(['s8e',2,[['Area Shapes Balloons','balloon',[1,2,4,5,6]],['Height & Path Catch','catch',[3,7,8,13,14]],['Equal Area Arrows','arrow',[9,10,11,12,15]]]]);
 NEW.push(['t2a',2,[['Hundreds & Blocks Balloons','balloon',[1,2,3,10,15]],['Place Value Catch','catch',[4,5,8,9,11]],['Compare & Round Arrows','arrow',[6,7,12,13,14]]]]);
 NEW.push(['t2b',2,[['Equal Groups Balloons','balloon',[1,2,7,14,15]],['Times Table Catch','catch',[5,6,13,3,4]],['Multiply Arrows','arrow',[8,9,10,11,12]]]]);
+NEW.push(['t2c',2,[['Sharing Plates Balloons','balloon',[1,2,6,7,12]],['Division Facts Catch','catch',[3,5,8,9,10]],['Repeated Subtraction Arrows','arrow',[4,11,13,14,15]]]]);
  NEW.push(['s6d',2,[['Integer Balloons','balloon',[1,2,9,10]],['Lift Catch','catch',[0,3,4,8]],['Token Arrows','arrow',[5,6,7]]]]);
  NEW.push(['s6b',2,[['Lines of Symmetry Balloons','balloon',[1,6,7]],['Rotation Catch','catch',[2,3,4,8]],['Fold & Reflect Arrows','arrow',[5,9]]]]);
  NEW.push(['s6e',2,[['Square & Rectangle Balloons','balloon',[1,2,3,4,12]],['Diagonal Angle Catch','catch',[5,6,7]],['Compass Arrows','arrow',[8,9,10,11]]]]);
