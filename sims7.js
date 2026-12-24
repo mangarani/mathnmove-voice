@@ -1385,6 +1385,70 @@ GEN.c1a=function(){const t=(window.__TS?pick(window.__TS):pick([0,0,1,8]));
  return Math.random()<.5?mkQ('<b>'+tot+'</b> tamarind seeds. <b>'+w+'</b> white. How many black?',k,[k+1,k-1,tot].filter(v=>v>=0&&v<=9&&v!==k),w+' and '+k+' make '+tot+'.',w+' + '+k+' = '+tot,vis):mkQ('<b>'+w+'</b> white and <b>'+k+'</b> black seeds. How many in all?',tot,[tot+1,tot-1,Math.abs(w-k)].filter((v,i,a)=>v>=0&&v<=9&&v!==tot&&a.indexOf(v)===i),w+' and '+k+' make '+tot+'.',w+' and '+k+' make '+tot,vis);};
 })();
 
+// --- Class 1 Sem 1 · Unit 2 · Addition (sums up to 9): one more, "and make", fingers, dots, number-line hops, vertical addition, three numbers, +1/+2 facts, pairs that make 9 ---
+(()=>{const{SIMS,sv,T}=window.MM_SIM;if(!SIMS)return;
+ const OB=[['🎈','balloons'],['🌸','flowers'],['🦆','ducks'],['⭐','stars'],['🍎','apples'],['🐟','fish']];
+ const cap=s=>T(200,224,s,'text-anchor="middle" font-size="17" font-weight="900" fill="#14313a"');
+ const em=(x,y,e,s)=>'<text x="'+x+'" y="'+y+'" text-anchor="middle" font-size="'+(s||30)+'">'+e+'</text>';
+ SIMS.add1={c:[{id:'m',l:'Explore (as in the textbook)',opts:['Put two groups together','One more bead','Hop on the number line','Add three numbers'],v:0},
+  {id:'a',l:'First group',min:0,max:9,v:4,show:V=>V.m===0||V.m===2||V.m===3},{id:'b',l:'Second group',min:0,max:9,v:3,show:V=>V.m===0||V.m===2||V.m===3},
+  {id:'c',l:'Third group',min:0,max:9,v:1,show:V=>V.m===3},{id:'o',l:'Objects',opts:OB.map(x=>x[1]),v:0,show:V=>V.m===0},
+  {id:'n',l:'Beads now',min:0,max:8,v:3,show:V=>V.m===1}],
+ d:V=>{let b='';
+  if(V.m===0){let a=V.a,c=Math.min(V.b,9-a);const O=OB[V.o];
+   b+='<rect x="14" y="20" width="170" height="130" rx="16" fill="#e0f2fe" stroke="#0284c7" stroke-width="2"/><rect x="216" y="20" width="170" height="130" rx="16" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>';
+   for(let i=0;i<a;i++)b+=em(42+(i%5)*30,62+Math.floor(i/5)*44,O[0],26);for(let i=0;i<c;i++)b+=em(244+(i%5)*30,62+Math.floor(i/5)*44,O[0],26);
+   b+=T(99,145,a,'text-anchor="middle" font-size="20" font-weight="900" fill="#0369a1"')+T(301,145,c,'text-anchor="middle" font-size="20" font-weight="900" fill="#b45309"')+T(200,94,'+','text-anchor="middle" font-size="34" font-weight="900" fill="#ef4444"');
+   b+=T(200,190,a+' + '+c+' = '+(a+c),'text-anchor="middle" font-size="30" font-weight="900" fill="#ef4444"');
+   return [sv(400,232,b+cap(a+' and '+c+' make '+(a+c))),'<p>Put the two groups together and count them all: '+(a+c?Array.from({length:a+c},(_,i)=>i+1).join(', '):'0')+'. Combining things in different groups together is called <b>addition</b>. The sign <b>+</b> means add.'+(V.b>c?' <i>(Class 1 sums go up to 9.)</i>':'')+'</p>'];}
+  if(V.m===1){const n=V.n;b+='<line x1="30" y1="100" x2="370" y2="100" stroke="#78350f" stroke-width="4"/>';
+   for(let i=0;i<=n;i++){const x=200-n*19+i*38;b+='<circle cx="'+x+'" cy="100" r="16" fill="'+(i===n?'#ef4444':'#3b82f6')+'" stroke="#14313a" stroke-width="2"/>';}
+   b+=T(200,60,i18(n),'text-anchor="middle" font-size="20" font-weight="900" fill="#14313a"')+T(200,170,n+' + 1 = '+(n+1),'text-anchor="middle" font-size="32" font-weight="900" fill="#ef4444"');
+   return [sv(400,232,b+cap('One more than '+n+' is '+(n+1))),'<p>Add one more bead (the red one) and say the total. Adding 1 gives the <b>next number</b>: '+n+' + 1 = '+(n+1)+'.</p>'];}
+  if(V.m===2){let a=V.a,c=Math.min(V.b,9-a);const X=n=>28+n*38;b+='<line x1="18" y1="150" x2="382" y2="150" stroke="#14313a" stroke-width="3"/>';
+   for(let n=0;n<=9;n++)b+='<line x1="'+X(n)+'" y1="142" x2="'+X(n)+'" y2="158" stroke="#14313a" stroke-width="2"/>'+T(X(n),182,n,'text-anchor="middle" font-size="19" font-weight="900" fill="'+(n===a?'#2563eb':n===a+c?'#ef4444':'#14313a')+'"');
+   for(let i=0;i<c;i++){const x1=X(a+i),x2=X(a+i+1);b+='<path d="M'+x1+' 140 Q'+(x1+x2)/2+' 96 '+x2+' 140" fill="none" stroke="#16a34a" stroke-width="3"/>'+T((x1+x2)/2,108,i+1,'text-anchor="middle" font-size="13" font-weight="800" fill="#16a34a"');}
+   b+=em(X(a+c),134,'🐸',30)+T(200,40,a+' + '+c+' = '+(a+c),'text-anchor="middle" font-size="28" font-weight="900" fill="#ef4444"');
+   return [sv(400,232,b+cap('Start at '+a+', hop '+c)),'<p>Start at <b>'+a+'</b> and make <b>'+c+'</b> hop'+(c===1?'':'s')+' forward: '+(c?Array.from({length:c},(_,i)=>a+i+1).join(', '):a)+'. You land on <b>'+(a+c)+'</b>.</p>'];}
+  let a=V.a,c=V.b,d=V.c;if(a+c+d>9){c=Math.min(c,9-a);d=Math.min(d,9-a-c);}const s=a+c+d,cols=['#3b82f6','#f59e0b','#16a34a'];let x=200-(s-1)*19;
+  [a,c,d].forEach((k,j)=>{for(let i=0;i<k;i++){b+='<circle cx="'+x+'" cy="90" r="15" fill="'+cols[j]+'" stroke="#14313a" stroke-width="2"/>';x+=38;}});
+  b+=T(200,160,a+' + '+c+' + '+d+' = '+s,'text-anchor="middle" font-size="30" font-weight="900" fill="#ef4444"');
+  return [sv(400,232,b+cap('Three groups together make '+s)),'<p>Count the blue, then the yellow, then the green: '+a+' + '+c+' = '+(a+c)+', and '+(a+c)+' + '+d+' = <b>'+s+'</b>.</p>'];}};
+ function i18(n){return n+' bead'+(n===1?'':'s')+' + 1 more';}
+})();
+(()=>{const MS=window.MM_SIM;const{GEN,CONCEPT,mkQ,rand,pick,CLASSG}=MS;if(!GEN||!GEN.c1b)return;const G0=GEN.c1b;
+ if(CLASSG&&CLASSG[1])CLASSG[1].forEach(g=>{if(['c1b','f1a'].includes(g[0])){g[3]='Addition';if(MS.GAMES&&MS.GAMES[g[0]])MS.GAMES[g[0]].chapter='Addition';}});
+ const OB=['🎈','🌸','🦆','⭐','🍎','🐟','🦋','🍊'];
+ const card=h=>'<div class="anglecard" style="text-align:center;font-size:36px;line-height:1.3;letter-spacing:3px;color:#14313a;background:#fff">'+h+'</div>';
+ const two=(a,b,e)=>card((a?e.repeat(a):'<small style="font-size:20px">none</small>')+' <b style="color:#ef4444">+</b> '+(b?e.repeat(b):'<small style="font-size:20px">none</small>'));
+ const dots=n=>'<span style="display:inline-grid;grid-template-columns:repeat(3,14px);gap:4px;padding:8px;border:2px solid #14313a;border-radius:10px;vertical-align:middle;min-width:54px;min-height:30px">'+'<i style="width:14px;height:14px;border-radius:50%;background:#2563eb;display:block"></i>'.repeat(n)+'</span>';
+ const FG=['','☝️','✌️','🤟','🖖','🖐️'];
+ const cnt=(a,b)=>'Start at '+a+' and count on '+b+': '+Array.from({length:b},(_,i)=>a+i+1).join(', ')+'. So '+a+' + '+b+' = '+(a+b)+'.';
+ const near=(s,x)=>[s+1,s-1,s+2,s-2,x].filter((v,i,A)=>v>=0&&v<=9&&v!==s&&A.indexOf(v)===i);
+ const pr=()=>{const a=rand(0,8),b=rand(a===0?1:0,9-a);return[a,b,a+b];};
+CONCEPT.c1b={t:'Addition (Unit 2)',te:'కూడిక',p:['Combining things in different groups together is called addition. 5 and 4 make 9.','We write it with the sign + : 5 + 4 = 9 (read “five plus four equals nine”).','Add one more and you get the next number: 3 + 1 = 4.','To add on the number line, start at the first number and hop forward.','Adding 0 keeps the number the same: 7 + 0 = 7.','We can change the order: 2 + 4 = 4 + 2 = 6.'],
+ e:['6 and 3 make 9 → 6 + 3 = 9','Hop: 5 + 4 → start at 5, hop 6, 7, 8, 9','Vertical: 2 over +4 → 6','Three numbers: 3 + 2 + 1 = 6','Pairs that make 9: 9+0, 8+1, 7+2, 6+3, 5+4'],
+ steps:['Count the first group.','Count on the second group.','Say the total.','Write it with + and =.'],
+ mis:'Counting the first group again from 1 is slow, and starting the count at the first number (not the next one) gives one less. Start at the first number, then count on the next ones.',sim:'add1'};
+ CONCEPT.f1a=CONCEPT.c1b;
+GEN.c1b=function(){const t=(window.__TS?pick(window.__TS):pick([0,1,1,2,3]));
+ if(t===0){let Q,g=0;do{Q=G0();}while(Q.opts.length<3&&g++<20);return Q;}
+ if(t===1){const[a,b,s]=pr(),e=pick(OB);return mkQ('<b>'+a+'</b> and <b>'+b+'</b> make?',s,near(s,a+b===s?Math.abs(a-b):0),a+' and '+b+' make '+s+'. It is written as '+a+' + '+b+' = '+s+'.',a+' + '+b+' = '+s,two(a,b,e));}
+ if(t===2){const n=rand(0,8),e=pick(OB);return mkQ('Add <b>one more</b>: <b>'+n+' + 1 = ?</b>',n+1,near(n+1,n),'One more than '+n+' is '+(n+1)+' (the next number).',n+' + 1 = '+(n+1),card(e.repeat(n)+' <b style="color:#ef4444">+ '+e+'</b>'));}
+ if(t===3){const a=rand(1,5),b=rand(0,Math.min(5,9-a)),s=a+b;return mkQ('How many fingers in all?',s,near(s,a),a+' fingers and '+b+' fingers make '+s+'.',a+' + '+b+' = '+s,card('☝️'.repeat(a)+' <b style="color:#ef4444">+</b> '+(b?'☝️'.repeat(b):'✊')));}
+ if(t===4){const[a,b,s]=pr();return mkQ('Add the dots: <b>'+a+' + '+b+' = ?</b>',s,near(s,b),a+' dots and '+b+' dots make '+s+' dots.',a+' + '+b+' = '+s,card(dots(a)+' <b style="color:#ef4444">+</b> '+dots(b)));}
+ if(t===5){const a=rand(1,7),b=rand(1,9-a),s=a+b;return mkQ('Hop on the number line: <b>'+a+' + '+b+' = ?</b>',s,near(s,s-1),'Start at '+a+' and hop '+b+': '+Array.from({length:b},(_,i)=>a+i+1).join(', ')+'. You land on '+s+'.',a+' + '+b+' = '+s,card('<span style="font-size:22px;letter-spacing:6px">'+Array.from({length:10},(_,n)=>n===a?'<b style="color:#2563eb">'+n+'</b>':n).join(' ')+'</span><br><span style="font-size:18px">🐸 start at '+a+', hop '+b+'</span>'));}
+ if(t===6){const[a,b,s]=pr();return mkQ('Add (vertical):',s,near(s,a),cnt(a,b),a+' + '+b+' = '+s,card('<span style="display:inline-block;text-align:right;font-family:monospace;font-size:40px;line-height:1.1"> '+a+'<br>+'+b+'<br><span style="border-top:3px solid #14313a;display:inline-block;min-width:60px">?</span></span>'));}
+ if(t===7){const a=rand(1,4),b=rand(1,Math.min(4,8-a)),c=rand(1,9-a-b),s=a+b+c;return mkQ('<b>'+a+' + '+b+' + '+c+' = ?</b>',s,near(s,a+b),a+' + '+b+' = '+(a+b)+', then '+(a+b)+' + '+c+' = '+s+'.',a+' + '+b+' + '+c+' = '+s);}
+ if(t===8){const k=pick([1,2]),a=rand(0,9-k);return mkQ('Addition fact for '+k+': <b>'+a+' + '+k+' = ?</b>',a+k,near(a+k,a),'Adding '+k+' means counting on '+k+': '+cnt(a,k).split(': ')[1],a+' + '+k+' = '+(a+k));}
+ if(t===9){const a=rand(0,9);return mkQ('Which pair makes <b>9</b>?',a+' + '+(9-a),[(a)+' + '+(8-a>=0?8-a:9-a+1),(9-a)+' + '+(a>0?a-1:2),rand(1,3)+' + '+rand(1,4)].filter((v,i,A)=>A.indexOf(v)===i&&v!==a+' + '+(9-a)),a+' + '+(9-a)+' = 9.',a+' + '+(9-a)+' = 9');}
+ if(t===10){const a=rand(0,9);return Math.random()<.5?mkQ('<b>'+a+' + 0 = ?</b>',a,near(a,a===0?1:0),'Adding 0 adds nothing, so the number stays '+a+'.',a+' + 0 = '+a):mkQ('<b>0 + '+a+' = ?</b>',a,near(a,0),'Adding 0 adds nothing: 0 + '+a+' = '+a+'.','0 + '+a+' = '+a);}
+ if(t===11){const a=rand(1,8),b=rand(1,9-a);if(a===b)return GEN.c1b();return mkQ('<b>'+a+' + '+b+'</b> is the same as?',b+' + '+a,[(a+1)+' + '+b,a+' + '+(b+1>9-a?b-1:b+1),(b-1>=0?b-1:b+2)+' + '+a].filter((v,i,A)=>A.indexOf(v)===i&&v!==b+' + '+a),'We can swap the numbers: '+a+' + '+b+' = '+b+' + '+a+' = '+(a+b)+'.',a+' + '+b+' = '+b+' + '+a);}
+ const S=rand(3,8),a=rand(1,S-1),b=S-a;let c=rand(1,S-1);if(c===a){c=c===S-1?c-1:c+1;}if(c<1||c===a)return GEN.c1b();const p1=a+' + '+b,p2=c+' + '+(S-c),O=Math.random()<.5&&S<8?S+1:S-1,x=rand(1,O-1),od=x+' + '+(O-x);
+ if(od===p1||od===p2||p1===p2)return GEN.c1b();
+ return mkQ('Find the <b>odd one out</b>:',od,[p1,p2],p1+' and '+p2+' both make '+S+', but '+od+' makes '+O+'.','Odd one: '+od);};
+})();
+
 // ===== Class 7: three concept games per chapter + chapter-wise arrangement with quick navigation =====
 (()=>{const M=window.MM_SIM;if(!M||!M.GAMES||!M.CLASSG)return;const{GEN,CONCEPT,GAMES,CLASSG,CLASSG2,MECH}=M;
  const CH7={'Large Numbers Around Us':1,'Arithmetic Expressions':2,'A Peek Beyond the Point':3,'Expressions using Letter-Numbers':4,'Parallel and Intersecting Lines':5,'Number Play':6,'A Tale of Three Intersecting Lines':7,'Working with Fractions':8,'Geometric Twins':9,'Operations with Integers':10,'Finding Common Ground':11,'Another Peek Beyond the Point':12,'Connecting the Dots':13,'Constructions and Tilings':14,'Finding the Unknown':15};
@@ -1406,6 +1470,7 @@ GEN.c1a=function(){const t=(window.__TS?pick(window.__TS):pick([0,0,1,8]));
   ['s7h',2,[['Construction Clap','clap',[3,4,5,7]],['Angles at a Point Slice','slice',[2,6]],['Which Shapes Tile? Basket','basket',[0,1]]]],
   ['s7f',2,[['Two-Step Fruit Slice','slice',[0,1]],['Both Sides Clap','clap',[2]],['Divide & Brackets Butterflies','whack',[4,8]]]]];
  NEW.push(['c1a',1,[['Count the Objects Balloons','balloon',[1,8,10]],['Number Names Catch','catch',[2,9]],['Between Numbers Arrows','arrow',[5,6,7,3,4]]]]);
+NEW.push(['c1b',1,[['Make Together Balloons','balloon',[1,3,4,2]],['Number Line Hop Catch','catch',[5,8,10,7]],['Plus Facts Arrows','arrow',[6,9,11,12]]]]);
  NEW.push(['s6d',2,[['Integer Balloons','balloon',[1,2,9,10]],['Lift Catch','catch',[0,3,4,8]],['Token Arrows','arrow',[5,6,7]]]]);
  NEW.push(['s6b',2,[['Lines of Symmetry Balloons','balloon',[1,6,7]],['Rotation Catch','catch',[2,3,4,8]],['Fold & Reflect Arrows','arrow',[5,9]]]]);
  NEW.push(['s6e',2,[['Square & Rectangle Balloons','balloon',[1,2,3,4,12]],['Diagonal Angle Catch','catch',[5,6,7]],['Compass Arrows','arrow',[8,9,10,11]]]]);
