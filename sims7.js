@@ -1449,6 +1449,65 @@ GEN.c1b=function(){const t=(window.__TS?pick(window.__TS):pick([0,1,1,2,3]));
  return mkQ('Find the <b>odd one out</b>:',od,[p1,p2],p1+' and '+p2+' both make '+S+', but '+od+' makes '+O+'.','Odd one: '+od);};
 })();
 
+// --- Class 1 Sem 1 · Unit 3 · Subtraction (up to 9): take away, birds fly away, cross out, number-line hops back, vertical subtraction, one less, hidden dots ---
+(()=>{const{SIMS,sv,T}=window.MM_SIM;if(!SIMS)return;
+ const OB=[['🐦','birds fly away'],['🥕','carrots eaten'],['🥭','mangoes given'],['🌹','roses plucked'],['🍦','ice creams eaten'],['🎈','balloons burst']];
+ const cap=s=>T(200,224,s,'text-anchor="middle" font-size="17" font-weight="900" fill="#14313a"');
+ const em=(x,y,e,s,op)=>'<text x="'+x+'" y="'+y+'" text-anchor="middle" font-size="'+(s||30)+'"'+(op!=null?' opacity="'+op+'"':'')+'>'+e+'</text>';
+ SIMS.sub1={c:[{id:'m',l:'Explore (as in the textbook)',opts:['Take away','Hop back on the number line','Hidden dots card (9)','One less: count down'],v:0},
+  {id:'a',l:'How many at first?',min:1,max:9,v:5,show:V=>V.m<=1},{id:'b',l:'Take away',min:0,max:9,v:2,show:V=>V.m<=1},
+  {id:'o',l:'Story',opts:OB.map(x=>x[1]),v:0,show:V=>V.m===0},{id:'h',l:'Dots hidden',min:0,max:9,v:3,show:V=>V.m===2},
+  {id:'n',l:'Start number',min:1,max:9,v:5,show:V=>V.m===3}],
+ d:V=>{let b='';
+  if(V.m===0){const a=V.a,k=Math.min(V.b,a),d=a-k,O=OB[V.o];
+   for(let i=0;i<a;i++){const x=200-(Math.min(a,5)-1)*30+(i%5)*60,y=70+Math.floor(i/5)*62,gone=i>=d;b+=em(x,y,O[0],38,gone?.25:1);if(gone)b+='<path d="M'+(x-18)+' '+(y-30)+' L'+(x+18)+' '+(y+6)+' M'+(x+18)+' '+(y-30)+' L'+(x-18)+' '+(y+6)+'" stroke="#ef4444" stroke-width="4" stroke-linecap="round"/>';}
+   b+=T(200,190,a+' − '+k+' = '+d,'text-anchor="middle" font-size="32" font-weight="900" fill="#ef4444"');
+   return [sv(400,232,b+cap(d+' left')),'<p>There were <b>'+a+'</b>. <b>'+k+'</b> '+O[1]+' (crossed out). Count what is left: <b>'+d+'</b>. We write <b>'+a+' − '+k+' = '+d+'</b> and read it “'+a+' minus '+k+' is equal to '+d+'”.'+(V.b>a?' <i>(We cannot take away more than we have.)</i>':'')+'</p>'];}
+  if(V.m===1){const a=V.a,k=Math.min(V.b,a),d=a-k,X=n=>28+n*38;b+='<line x1="18" y1="150" x2="382" y2="150" stroke="#14313a" stroke-width="3"/>';
+   for(let n=0;n<=9;n++)b+='<line x1="'+X(n)+'" y1="142" x2="'+X(n)+'" y2="158" stroke="#14313a" stroke-width="2"/>'+T(X(n),182,n,'text-anchor="middle" font-size="19" font-weight="900" fill="'+(n===a?'#2563eb':n===d?'#ef4444':'#14313a')+'"');
+   for(let i=0;i<k;i++){const x1=X(a-i),x2=X(a-i-1);b+='<path d="M'+x1+' 140 Q'+(x1+x2)/2+' 96 '+x2+' 140" fill="none" stroke="#f59e0b" stroke-width="3"/>'+T((x1+x2)/2,108,i+1,'text-anchor="middle" font-size="13" font-weight="800" fill="#b45309"');}
+   b+=em(X(d),134,'🐸',30)+T(200,40,a+' − '+k+' = '+d,'text-anchor="middle" font-size="28" font-weight="900" fill="#ef4444"');
+   return [sv(400,232,b+cap('Start at '+a+', hop back '+k)),'<p>Start at <b>'+a+'</b> and hop <b>back</b> '+k+': '+(k?Array.from({length:k},(_,i)=>a-i-1).join(', '):a)+'. You land on <b>'+d+'</b>.</p>'];}
+  if(V.m===2){const h=V.h,s=9-h;b+='<rect x="60" y="20" width="280" height="150" rx="16" fill="#fff" stroke="#14313a" stroke-width="3"/>';
+   for(let i=0;i<9;i++){const x=110+(i%3)*90,y=50+Math.floor(i/3)*45;b+='<circle cx="'+x+'" cy="'+y+'" r="15" fill="#2563eb"/>';}
+   if(h)b+='<rect x="'+(200-h*14)+'" y="24" width="'+(h*28)+'" height="142" rx="10" fill="#f59e0b" opacity=".92"/>'+T(200,102,h+' hidden','text-anchor="middle" font-size="20" font-weight="900" fill="#fff"');
+   b+=T(200,200,'9 − '+h+' = '+s,'text-anchor="middle" font-size="28" font-weight="900" fill="#ef4444"');
+   return [sv(400,232,b+cap('Nine dots card')),'<p>The card has 9 dots. Hide some with your hand and ask a friend how many are hidden. Here '+h+' are hidden, so '+s+' can be seen: <b>9 − '+h+' = '+s+'</b>.</p>'];}
+  const n=V.n;for(let i=n;i>=0;i--){const x=200+(i-(n)/2)*-38;b+='<rect x="'+(x-16)+'" y="70" width="32" height="40" rx="6" fill="'+(i===n?'#2563eb':i===n-1?'#ef4444':'#e2e8f0')+'"/>'+T(x,98,i,'text-anchor="middle" font-size="20" font-weight="900" fill="'+(i>=n-1?'#fff':'#14313a')+'"');}
+  b+=T(200,170,n+' − 1 = '+(n-1),'text-anchor="middle" font-size="32" font-weight="900" fill="#ef4444"');
+  return [sv(400,232,b+cap('One less than '+n+' is '+(n-1))),'<p>Taking away 1 gives the number just <b>before</b>: '+Array.from({length:n+1},(_,i)=>n-i).join(', ')+'. So '+n+' − 1 = '+(n-1)+'.</p>'];}};
+})();
+(()=>{const MS=window.MM_SIM;const{GEN,CONCEPT,mkQ,rand,pick,CLASSG}=MS;if(!GEN||!GEN.c1c)return;const G0=GEN.c1c;
+ if(CLASSG&&CLASSG[1])CLASSG[1].forEach(g=>{if(['c1c','f1b'].includes(g[0])){g[3]='Subtraction';if(MS.GAMES&&MS.GAMES[g[0]])MS.GAMES[g[0]].chapter='Subtraction';}});
+ const card=h=>'<div class="anglecard" style="text-align:center;font-size:36px;line-height:1.3;letter-spacing:3px;color:#14313a;background:#fff">'+h+'</div>';
+ const cross=(a,k,e)=>card(e.repeat(a-k)+'<span style="opacity:.35;text-decoration:line-through;text-decoration-color:#ef4444;text-decoration-thickness:4px">'+e.repeat(k)+'</span>');
+ const near=(s,x)=>[s+1,s-1,s+2,s-2,x].filter((v,i,A)=>v>=0&&v<=9&&v!==s&&A.indexOf(v)===i);
+ const ST=[['🐦','birds on a tree','fly away'],['🥕','carrots','are eaten by the rabbits'],['🥭','mangoes','are given to Ramu'],['🌹','roses on the plant','are plucked'],['🍦','ice creams','are eaten'],['🥤','cups','are broken'],['🍃','leaves','are taken away'],['✏️','pencils','are lost']];
+ const pr=()=>{const a=rand(1,9),b=rand(0,a);return[a,b,a-b];};
+ const bk=(a,b)=>'Start at '+a+' and count back '+b+': '+Array.from({length:b},(_,i)=>a-i-1).join(', ')+'. So '+a+' − '+b+' = '+(a-b)+'.';
+CONCEPT.c1c={t:'Subtraction (Unit 3)',te:'తీసివేత',p:['Taking away some things from a group is called subtraction.','The sign “ − ” is read MINUS. 3 − 2 = 1 is read “three minus two is equal to one”.','Cross out the things taken away and count what is left.','On the number line, start at the bigger number and hop back.','Taking away 1 gives the number just before: 6 − 1 = 5.','Taking away 0 leaves the same number; taking away all leaves 0.','Vertical subtraction: write the bigger number on top and the smaller number below it with the minus sign.'],
+ e:['Ramu’s mother had 3 mangoes, she gave 2 → 3 − 2 = 1','4 roses, Ammulu plucked 1 → 4 − 1 = 3','Hop back: 7 − 3 → 6, 5, 4 → 4','Nine dots card: 9 − 3 = 6','Count down: 5 − 1 = 4, 4 − 1 = 3 …'],
+ steps:['Count how many there are.','Cross out (or count back) the ones taken away.','Count what is left.','Write it with − and =.'],
+ mis:'Subtracting the bigger number from the smaller one, or counting the starting number as a hop. Start at the bigger number and count back.',sim:'sub1'};
+ CONCEPT.f1b=CONCEPT.c1c;
+GEN.c1c=function(){const t=(window.__TS?pick(window.__TS):pick([0,1,1,2,3]));
+ if(t===0){let Q,g=0;do{Q=G0();}while(Q.opts.length<3&&g++<20);return Q;}
+ if(t===1){const a=rand(2,9),k=rand(1,a),S=pick(ST);return mkQ('<b>'+a+'</b> '+S[1]+'. <b>'+k+'</b> '+S[2]+'. How many are left?',a-k,near(a-k,a+k<=9?a+k:k),a+' − '+k+' = '+(a-k)+'.',a+' − '+k+' = '+(a-k),cross(a,k,S[0]));}
+ if(t===2){const[a,k,d]=pr(),S=pick(ST);return mkQ('How many are left? <b>'+a+' − '+k+' = ?</b>',d,near(d,k),'Cross out '+k+' and count the rest: '+d+'.',a+' − '+k+' = '+d,cross(a,k,S[0]));}
+ if(t===3){const a=rand(2,9),k=rand(1,a-1);return mkQ('Hop back on the number line: <b>'+a+' − '+k+' = ?</b>',a-k,near(a-k,a-k+1),'Start at '+a+' and hop back '+k+': '+Array.from({length:k},(_,i)=>a-i-1).join(', ')+'. You land on '+(a-k)+'.',a+' − '+k+' = '+(a-k),card('<span style="font-size:22px;letter-spacing:6px">'+Array.from({length:10},(_,n)=>n===a?'<b style="color:#2563eb">'+n+'</b>':n).join(' ')+'</span><br><span style="font-size:18px">🐸 start at '+a+', hop back '+k+'</span>'));}
+ if(t===4){const[a,k,d]=pr();return mkQ('Subtract (vertical):',d,near(d,a+k<=9?a+k:k),bk(a,k),a+' − '+k+' = '+d,card('<span style="display:inline-block;text-align:right;font-family:monospace;font-size:40px;line-height:1.1"> '+a+'<br>−'+k+'<br><span style="border-top:3px solid #14313a;display:inline-block;min-width:60px">?</span></span>'));}
+ if(t===5){const n=rand(1,9);return mkQ('One less: <b>'+n+' − 1 = ?</b>',n-1,near(n-1,n),'One less than '+n+' is '+(n-1)+' (the number just before).',n+' − 1 = '+(n-1));}
+ if(t===6){const h=rand(1,8);return mkQ('Nine dots card. <b>'+(9-h)+'</b> dots can be seen. How many are <b>hidden</b>?',h,near(h,9-h),'9 − '+(9-h)+' = '+h+', so '+h+' dots are hidden.','9 − '+(9-h)+' = '+h,card('<span style="font-size:30px;letter-spacing:6px;color:#2563eb">'+'●'.repeat(9-h)+'</span><span style="font-size:30px;letter-spacing:6px;color:#f59e0b">'+'■'.repeat(h)+'</span>'));}
+ if(t===7){const a=rand(0,9);return Math.random()<.5?mkQ('<b>'+a+' − 0 = ?</b>',a,near(a,0),'Taking away nothing leaves the same: '+a+'.',a+' − 0 = '+a):mkQ('<b>'+a+' − '+a+' = ?</b>',0,near(0,a),'Taking away all of them leaves nothing: 0.',a+' − '+a+' = 0');}
+ if(t===8){const a=rand(3,9),d=rand(0,a-1),k=a-d;return mkQ('<b>'+a+' − ? = '+d+'</b>',k,near(k,d),a+' − '+k+' = '+d+'.',a+' − '+k+' = '+d);}
+ if(t===9){const k=rand(1,3),a=rand(k,9);return mkQ('Subtraction fact for '+k+': <b>'+a+' − '+k+' = ?</b>',a-k,near(a-k,a),bk(a,k),a+' − '+k+' = '+(a-k));}
+ if(t===10){const d=rand(0,7);const p=[];for(let a=d+1;a<=9;a++)p.push(a);const a=pick(p),k=a-d;const w=[(a)+' − '+(k===1?2:k-1),(a===9?a-1:a+1)+' − '+k,rand(1,9)+' − 0'].filter((v,i,A)=>A.indexOf(v)===i&&v!==a+' − '+k);
+   const ww=w.filter(v=>{const[x,y]=v.split(' − ').map(Number);return x>=y&&x-y!==d;});if(ww.length<2)return GEN.c1c();
+   return mkQ('Which one equals <b>'+d+'</b>?',a+' − '+k,ww,a+' − '+k+' = '+d+'.',a+' − '+k+' = '+d);}
+ const a=rand(2,9),k=rand(1,a-1),d=a-k;
+ return mkQ('Read it: <b>'+a+' − '+k+' = '+d+'</b> is read as?',a+' minus '+k+' is equal to '+d,[a+' plus '+k+' is equal to '+d,k+' minus '+a+' is equal to '+d],'The sign − is read MINUS.',a+' − '+k+' → '+a+' minus '+k);};
+})();
+
 // ===== Class 7: three concept games per chapter + chapter-wise arrangement with quick navigation =====
 (()=>{const M=window.MM_SIM;if(!M||!M.GAMES||!M.CLASSG)return;const{GEN,CONCEPT,GAMES,CLASSG,CLASSG2,MECH}=M;
  const CH7={'Large Numbers Around Us':1,'Arithmetic Expressions':2,'A Peek Beyond the Point':3,'Expressions using Letter-Numbers':4,'Parallel and Intersecting Lines':5,'Number Play':6,'A Tale of Three Intersecting Lines':7,'Working with Fractions':8,'Geometric Twins':9,'Operations with Integers':10,'Finding Common Ground':11,'Another Peek Beyond the Point':12,'Connecting the Dots':13,'Constructions and Tilings':14,'Finding the Unknown':15};
@@ -1471,6 +1530,7 @@ GEN.c1b=function(){const t=(window.__TS?pick(window.__TS):pick([0,1,1,2,3]));
   ['s7f',2,[['Two-Step Fruit Slice','slice',[0,1]],['Both Sides Clap','clap',[2]],['Divide & Brackets Butterflies','whack',[4,8]]]]];
  NEW.push(['c1a',1,[['Count the Objects Balloons','balloon',[1,8,10]],['Number Names Catch','catch',[2,9]],['Between Numbers Arrows','arrow',[5,6,7,3,4]]]]);
 NEW.push(['c1b',1,[['Make Together Balloons','balloon',[1,3,4,2]],['Number Line Hop Catch','catch',[5,8,10,7]],['Plus Facts Arrows','arrow',[6,9,11,12]]]]);
+NEW.push(['c1c',1,[['Take Away Balloons','balloon',[1,2,6]],['Hop Back Catch','catch',[3,5,9,7]],['Minus Facts Arrows','arrow',[4,8,10,11]]]]);
  NEW.push(['s6d',2,[['Integer Balloons','balloon',[1,2,9,10]],['Lift Catch','catch',[0,3,4,8]],['Token Arrows','arrow',[5,6,7]]]]);
  NEW.push(['s6b',2,[['Lines of Symmetry Balloons','balloon',[1,6,7]],['Rotation Catch','catch',[2,3,4,8]],['Fold & Reflect Arrows','arrow',[5,9]]]]);
  NEW.push(['s6e',2,[['Square & Rectangle Balloons','balloon',[1,2,3,4,12]],['Diagonal Angle Catch','catch',[5,6,7]],['Compass Arrows','arrow',[8,9,10,11]]]]);
