@@ -3956,12 +3956,12 @@ NEW.push(['s8f',2,[['Fractal Steps Balloons','balloon',[1,2,3,4,5,6,7]],['Solids
 NEW.push(['s8g',2,[['Dot Plot Balloons','balloon',[1,2,3,7,12]],['Mean Shift Catch','catch',[4,5,6,10,11]],['Tables & Graphs Arrows','arrow',[8,9,13,14,15]]]]);
 NEW.push(['s8d',2,[['Pyramid & Grid Balloons','balloon',[3,4,5,6,7,8]],['Number Trick Catch','catch',[1,2,14,15]],['Digit Magic Arrows','arrow',[9,10,11,12,13]]]]);
 NEW.push(['s8e',2,[['Area Shapes Balloons','balloon',[1,2,4,5,6]],['Height & Path Catch','catch',[3,7,8,13,14]],['Equal Area Arrows','arrow',[9,10,11,12,15]]]]);
-NEW.push(['t1a',1,[['Bundle & Sticks Balloons','balloon',[1,2,3,13]],['Number Names Catch','catch',[4,5,12,16]],['Before & After Arrows','arrow',[6,7,8,9,10,11,14,15]]]]);
-NEW.push(['t1b',1,[['Tens & Ones Balloons','balloon',[1,2,3,16]],['Number Chart Catch','catch',[4,5,6,7,8,9,10]],['Add & Take Away Arrows','arrow',[11,12,13,14,15]]]]);
-NEW.push(['t1c',1,[['Coins & Notes Balloons','balloon',[1,2,3,4,11]],['Make the Amount Catch','catch',[5,6,7,8,16]],['Shop & Change Arrows','arrow',[10,12,13,15]]]]);
-NEW.push(['t1d',1,[['Long & Tall Balloons','balloon',[1,2,3,4,14]],['Measure It Catch','catch',[5,6,12,13,15]],['Heavy & Holds Arrows','arrow',[7,8,9,10,11,16]]]]);
-NEW.push(['t1e',1,[['Day & Night Balloons','balloon',[1,2,3,4,15]],['Days of the Week Catch','catch',[5,6,7,8,13,14,16]],['More or Less Time Arrows','arrow',[9,10,11,12]]]]);
-NEW.push(['t1f',1,[['Shapes Around Us Balloons','balloon',[1,2,3,4,16]],['Roll, Slide & Trace Catch','catch',[5,6,7,8,15]],['Pattern Arrows','arrow',[9,10,11,12,13,14]]]]);
+NEW.push(['t1a',2,[['Bundle & Sticks Balloons','balloon',[1,2,3,13]],['Number Names Catch','catch',[4,5,12,16]],['Before & After Arrows','arrow',[6,7,8,9,10,11,14,15]]]]);
+NEW.push(['t1b',2,[['Tens & Ones Balloons','balloon',[1,2,3,16]],['Number Chart Catch','catch',[4,5,6,7,8,9,10]],['Add & Take Away Arrows','arrow',[11,12,13,14,15]]]]);
+NEW.push(['t1c',2,[['Coins & Notes Balloons','balloon',[1,2,3,4,11]],['Make the Amount Catch','catch',[5,6,7,8,16]],['Shop & Change Arrows','arrow',[10,12,13,15]]]]);
+NEW.push(['t1d',2,[['Long & Tall Balloons','balloon',[1,2,3,4,14]],['Measure It Catch','catch',[5,6,12,13,15]],['Heavy & Holds Arrows','arrow',[7,8,9,10,11,16]]]]);
+NEW.push(['t1e',2,[['Day & Night Balloons','balloon',[1,2,3,4,15]],['Days of the Week Catch','catch',[5,6,7,8,13,14,16]],['More or Less Time Arrows','arrow',[9,10,11,12]]]]);
+NEW.push(['t1f',2,[['Shapes Around Us Balloons','balloon',[1,2,3,4,16]],['Roll, Slide & Trace Catch','catch',[5,6,7,8,15]],['Pattern Arrows','arrow',[9,10,11,12,13,14]]]]);
 NEW.push(['c3e',1,[['Thousands Blocks Balloons','balloon',[1,2,12,14,16]],['Place Value Catch','catch',[3,4,5,6,7]],['Compare & Order Arrows','arrow',[8,9,11,13,15]]]]);
 NEW.push(['c3b',1,[['Column Addition Balloons','balloon',[1,2,3,5,15]],['Missing Number Catch','catch',[4,6,12,13,16]],['Estimate & Jump Arrows','arrow',[7,8,9,10,11,14]]]]);
 NEW.push(['c3c',1,[['Column Subtraction Balloons','balloon',[1,2,3,10,14]],['Missing Number Catch','catch',[4,5,11,13,15]],['Jump Back & Check Arrows','arrow',[6,7,8,9,12,16]]]]);
