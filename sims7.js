@@ -3032,6 +3032,73 @@ GEN.t1c=function(){let t=(window.__TS?pick(window.__TS):pick([1,2,3,4,5,6,7,8,10
  const L=coinsFor(20);if(L.length<3)return GEN.t1c();const s=L.reduce((p,q)=>p+q,0),need=20-s;if(need<=0)return GEN.t1c();const [b,w]=M.row(L,0,0);
  return mkQ('How much more is needed to make <b>₹20</b>?',R(need),uniq([R(need+1),R(need-1),R(s),R(need+5)],R(need)),'You have '+R(s)+'. '+R(s)+' + '+R(need)+' = ₹20.',R(need),FIG(w,40,b));};
 })();
+// --- Class 1 Sem 2 · Unit 7 · Let us Measure: longer/shorter, taller/shorter, hand span, finger span, cubit, foot, blocks, heavier/lighter on a balance, holds more/less water ---
+(()=>{const{SIMS,sv,T}=window.MM_SIM;if(!SIMS||!window.MM_ME2)return;const M=window.MM_ME2;
+ const cap=s=>T(200,224,s,'text-anchor="middle" font-size="17" font-weight="900" fill="#14313a"');
+ const COL=[['#ef4444','red'],['#3b82f6','blue'],['#22c55e','green'],['#eab308','yellow'],['#a855f7','purple'],['#f97316','orange']];
+ const ribbon=(x,y,len,col)=>'<rect x="'+x+'" y="'+y+'" width="'+len+'" height="14" rx="7" fill="'+col+'" stroke="#14313a" stroke-width="1.5"/>';
+ const span=(x,y,n,s,lab)=>{let b='';for(let i=0;i<n;i++)b+='<path d="M'+(x+i*s+3)+' '+y+' q'+(s/2-3)+' -22 '+(s-6)+' 0" fill="none" stroke="#dc2626" stroke-width="2.2"/>'+T(x+i*s+s/2,y-16,lab||'✋','text-anchor="middle" font-size="13"');return b;};
+ window.MM_ME1={COL,ribbon,span};
+ SIMS.meas1={c:[{id:'m',l:'Explore (as in the textbook)',opts:['Longer or shorter','Taller or shorter','Measure with hand spans','Heavier or lighter','Which holds more water?'],v:0},
+  {id:'a',l:'Red ribbon length',min:2,max:10,v:7,show:V=>V.m===0},{id:'b',l:'Blue ribbon length',min:2,max:10,v:4,show:V=>V.m===0},
+  {id:'p',l:'First animal',opts:['giraffe','elephant','horse','monkey','dog','rabbit'],v:0,show:V=>V.m===1},{id:'q',l:'Second animal',opts:['giraffe','elephant','horse','monkey','dog','rabbit'],v:3,show:V=>V.m===1},
+  {id:'o',l:'Object',opts:['table','blackboard','door','bench'],v:0,show:V=>V.m===2},{id:'h',l:'Whose hand?',opts:['Child (small hand)','Teacher (big hand)'],v:0,show:V=>V.m===2},
+  {id:'l',l:'Left pan',opts:['watermelon','pumpkin','coconut','ball','apple','pencil','feather'],v:2,show:V=>V.m===3},{id:'r',l:'Right pan',opts:['watermelon','pumpkin','coconut','ball','apple','pencil','feather'],v:5,show:V=>V.m===3},
+  {id:'c',l:'Container',opts:['bucket','jar','bottle','glass','cup'],v:1,show:V=>V.m===4}],
+ d:V=>{let b='';
+  if(V.m===0){const s=32;b+=ribbon(30,60,V.a*s,'#ef4444')+ribbon(30,120,V.b*s,'#3b82f6')+'<line x1="30" y1="40" x2="30" y2="156" stroke="#14313a" stroke-width="2" stroke-dasharray="4 3"/>';for(let i=0;i<=10;i++)b+='<line x1="'+(30+i*s)+'" y1="168" x2="'+(30+i*s)+'" y2="176" stroke="#94a3b8" stroke-width="2"/>';
+   const w=V.a>V.b?'Red is longer':V.a<V.b?'Blue is longer':'Same length';b+=T(200,200,w,'text-anchor="middle" font-size="20" font-weight="900" fill="#dc2626"');
+   return [sv(400,232,b+cap('Start both from the same line')),'<p>Keep one end of both ribbons on the same line. The one that goes farther is <b>longer</b>; the other is <b>shorter</b>. '+w+'.</p>'];}
+  if(V.m===1){const A=['giraffe','elephant','horse','monkey','dog','rabbit'],H={giraffe:9,elephant:6,horse:5,monkey:3,dog:2,rabbit:1},E={giraffe:'🦒',elephant:'🐘',horse:'🐴',monkey:'🐒',dog:'🐕',rabbit:'🐇'};const p=A[V.p],q=A[V.q];
+   b+='<line x1="20" y1="180" x2="380" y2="180" stroke="#14313a" stroke-width="3"/>'+T(120,180-H[p]*4,E[p],'text-anchor="middle" font-size="'+(24+H[p]*13)+'"')+T(290,180-H[q]*4,E[q],'text-anchor="middle" font-size="'+(24+H[q]*13)+'"');
+   const w=H[p]===H[q]?'Same height':(H[p]>H[q]?'The '+p:'The '+q)+' is taller';return [sv(400,232,b+cap(w)),'<p>Stand them on the same ground. The one whose head is higher is <b>taller</b>; the other is <b>shorter</b>. '+w+'.</p>'];}
+  if(V.m===2){const O=[['table',6,'🪑'],['blackboard',9,'⬛'],['door',4,'🚪'],['bench',8,'🪑']][V.o];const L=O[1]*(V.h?3:4),s=V.h?44:33,n=Math.round(L/(V.h?3:4)*(V.h?1:1)),cnt=V.h?Math.round(O[1]*0.75):O[1];
+   const len=O[1]*33;b+='<rect x="'+(200-len/2)+'" y="110" width="'+len+'" height="22" rx="4" fill="#d6a77a" stroke="#6b3e1f" stroke-width="2"/>'+T(200,160,'Length of the '+O[0],'text-anchor="middle" font-size="15" font-weight="800" fill="#6b3e1f"');
+   b+=span(200-len/2,104,cnt,len/cnt,V.h?'🖐️':'✋')+T(200,46,cnt+' hand spans','text-anchor="middle" font-size="24" font-weight="900" fill="#dc2626"');
+   return [sv(400,232,b+cap(V.h?'A bigger hand gives fewer spans':'A small hand gives more spans')),'<p>A <b>hand span</b> is the distance from the tip of the thumb to the tip of the little finger. The '+O[0]+' is about <b>'+cnt+'</b> '+(V.h?'teacher':'child')+' hand spans long. Different hands give different answers!</p>'];}
+  if(V.m===3){const N=['watermelon','pumpkin','coconut','ball','apple','pencil','feather'];const f=k=>M.W.find(w=>w[1]===N[k]);const l=f(V.l),r=f(V.r);const tl=l[2]===r[2]?0:l[2]>r[2]?12:-12;
+   b+=M.bal(200,40,(x,y)=>M.em(x,y,l[0],34),(x,y)=>M.em(x,y,r[0],34),tl);const w=tl===0?'Both weigh the same':(tl>0?'The '+l[1]:'The '+r[1])+' is heavier';
+   return [sv(400,232,b+cap(w)),'<p>On a balance, the <b>heavier</b> side goes <b>down</b> and the lighter side goes up. '+w+'.</p>'];}
+  const Cn=['bucket','jar','bottle','glass','cup'],c=M.C.find(x=>x[1]===Cn[V.c]);const g=Math.round(c[2]/150);b+=T(70,120,c[0],'text-anchor="middle" font-size="70"')+T(140,110,'=','text-anchor="middle" font-size="34" font-weight="900" fill="#dc2626"');
+  const k=Math.min(g,16);for(let i=0;i<k;i++)b+=T(185+(i%8)*26,80+Math.floor(i/8)*40,'☕','text-anchor="middle" font-size="22"');if(g>16)b+=T(300,170,'… and more','text-anchor="middle" font-size="14" font-weight="800" fill="#14313a"');
+  return [sv(400,232,b+cap('A '+c[1]+' holds about '+g+' cup'+(g!==1?'s':'')+' of water')),'<p>To see which holds more, fill it with cups of water. The one that needs more cups <b>holds more</b>. A '+c[1]+' holds about '+g+' cups.</p>'];}};
+})();
+(()=>{const MS=window.MM_SIM;const{GEN,CONCEPT,mkQ,rand,pick,T}=MS;if(!GEN||!GEN.t1d||!window.MM_ME1||!window.MM_ME2)return;const G0=GEN.t1d;const M=window.MM_ME2,K=window.MM_ME1;
+ const FIG=(w,h,b)=>'<div class="anglecard" style="background:#fff;text-align:center"><svg viewBox="-6 -10 '+(w+12)+' '+(h+20)+'" style="width:min(100%,'+Math.round((w+12)*1.1)+'px);height:auto">'+b+'</svg></div>';
+ const uniq=(a,ans)=>a.filter((v,i,A)=>A.indexOf(v)===i&&v!==ans&&v!=null&&!/NaN|undefined|Infinity/.test(String(v))&&!(typeof v==='number'&&v<0));
+ const two=()=>{let i=rand(0,5),j;do{j=rand(0,5);}while(j===i);return [i,j];};
+ const ani=()=>{let i=rand(0,7),j;do{j=rand(0,7);}while(Math.abs(M.AN[j][2]-M.AN[i][2])<2);return [M.AN[i],M.AN[j]];};
+ const tall=(L)=>{let b='<line x1="0" y1="150" x2="'+(L.length*130)+'" y2="150" stroke="#14313a" stroke-width="2.5"/>';L.forEach((a,i)=>b+=T(65+i*130,150-a[2]*2,a[0],'text-anchor="middle" font-size="'+(20+a[2]*10)+'"'));return FIG(L.length*130,152,b);};
+ const balQ=(l,r)=>{const tl=l[2]>r[2]?12:-12;return FIG(260,150,'<g transform="translate(-70,0)">'+M.bal(200,30,(x,y)=>M.em(x,y,l[0],30),(x,y)=>M.em(x,y,r[0],30),tl)+'</g>');};
+CONCEPT.t1d={t:'Let us Measure (Unit 7)',te:'మనం కొలుద్దాం',p:['Longer / shorter: keep one end of both things on the same line and see which goes farther.','Taller / shorter: stand them on the same ground; the higher one is taller.','We can measure length with our body: hand span (thumb tip to little finger tip), finger span, cubit (elbow to fingertip) and footsteps.','Different people get different answers because hands and feet are different sizes.','Heavier / lighter: on a balance the heavier side goes down.','Holds more / less: the container that needs more cups of water holds more.','Before measuring we can estimate (guess) and then check.'],
+ e:['A pencil is longer than a crayon','A giraffe is taller than a horse','The table is 6 hand spans long','A watermelon is heavier than an apple','A bucket holds more water than a glass'],
+ steps:['Start from the same line.','Count the units without gaps.','Compare the numbers.'],
+ mis:'Do not leave gaps or overlap the hand spans while measuring.',sim:'meas1'};
+GEN.t1d=function(){let t=(window.__TS?pick(window.__TS):pick([1,2,3,4,5,6,7,8,9,10,11,12,14,15]));
+ if(t===0){let Q,g=0;do{Q=G0();}while(Q.opts.length<3&&g++<20);if(Q.opts.length>=3)return Q;t=1;}
+ if(t===1||t===2){const [i,j]=two();let a=rand(3,9),c=rand(3,9);while(a===c)c=rand(3,9);const lg=t===1;const ans=K.COL[(a>c)===lg?i:j][1]+' ribbon';let b=K.ribbon(0,0,a*28,K.COL[i][0])+K.ribbon(0,30,c*28,K.COL[j][0])+'<line x1="0" y1="-6" x2="0" y2="50" stroke="#14313a" stroke-width="2" stroke-dasharray="4 3"/>';
+   return mkQ('Which ribbon is <b>'+(lg?'longer':'shorter')+'</b>?',ans,[K.COL[(a>c)===lg?j:i][1]+' ribbon','Both are the same'],'Both start from the same line. The '+ans+' is '+(lg?'longer':'shorter')+'.',ans,FIG(260,46,b));}
+ if(t===3){const [a,c]=ani();const ans=a[2]>c[2]?a[1]:c[1];return mkQ('Which animal is <b>taller</b>?',ans,[ans===a[1]?c[1]:a[1],'Both are the same height'],'The '+ans+' is taller.',ans,tall([a,c]));}
+ if(t===4){const L=[];while(L.length<3){const a=pick(M.AN);if(!L.some(x=>Math.abs(x[2]-a[2])<2))L.push(a);}const big=Math.random()<.5;const s=[...L].sort((p,q)=>p[2]-q[2]);const ans=(big?s[2]:s[0])[1];
+   return mkQ('Which animal is the <b>'+(big?'tallest':'shortest')+'</b>?',ans,L.map(x=>x[1]).filter(x=>x!==ans),'Look at whose head is '+(big?'highest':'lowest')+': the '+ans+'.',ans,tall(L));}
+ if(t===5){const n=rand(3,8),O=pick([['table','#d6a77a'],['bench','#a16207'],['blackboard','#334155'],['mat','#16a34a']]);const s=36,len=n*s;let b='<rect x="0" y="50" width="'+len+'" height="20" rx="4" fill="'+O[1]+'" stroke="#14313a" stroke-width="2"/>'+K.span(0,46,n,s);
+   return mkQ('How many <b>hand spans</b> long is the '+O[0]+'?',n,[n+1,n-1,n+2].filter(v=>v>0),'Count the hand spans: '+n+'.',n,FIG(len,72,b));}
+ if(t===6){const n=rand(3,10),s=26;let b=M.boxes(0,34,n+2,0,s)+M.crayon(0,0,n,s,K.COL[rand(0,5)][0]);return mkQ('How many blocks long is the crayon?',n,[n+1,n-1,n+2].filter(v=>v>0),'The crayon starts at the first block and ends after '+n+' blocks.',n,FIG((n+2)*s,34+s,b));}
+ if(t===7||t===8){let l,r;do{l=pick(M.W);r=pick(M.W);}while(Math.max(l[2],r[2])<2*Math.min(l[2],r[2]));const hv=t===7;const ans=(l[2]>r[2])===hv?l[1]:r[1];
+   return mkQ('Look at the balance. Which is <b>'+(hv?'heavier':'lighter')+'</b>?',ans,[ans===l[1]?r[1]:l[1],'Both weigh the same'],'The '+(hv?'heavier side goes down':'lighter side goes up')+': the '+ans+'.',ans,balQ(l,r));}
+ if(t===9||t===16){const L=[];while(L.length<(t===9?2:3)){const a=pick(M.W);if(!L.some(x=>Math.abs(Math.log(x[2]/a[2]))<0.6))L.push(a);}const hv=t===9;const s=[...L].sort((p,q)=>p[2]-q[2]);const ans=(hv?s[s.length-1]:s[0])[1];let b='';L.forEach((a,i)=>b+=T(40+i*90,46,a[0],'text-anchor="middle" font-size="46"')+T(40+i*90,82,a[1],'text-anchor="middle" font-size="13" font-weight="800" fill="#14313a"'));
+   return mkQ('Which is the <b>'+(hv?(L.length===2?'heavier':'heaviest'):'lightest')+'</b>?',ans,L.map(x=>x[1]).filter(x=>x!==ans).concat(L.length===2?['Both weigh the same']:[]),'A '+ans+' is '+(hv?'heavier':'lighter')+' than the others.',ans,FIG(L.length*90,86,b));}
+ if(t===10||t===11){let a,c;do{a=pick(M.C);c=pick(M.C);}while(a===c||a[1]==='bath tub'||c[1]==='bath tub');const mo=t===10;const ans=(a[2]>c[2])===mo?a[1]:c[1];let b=T(50,56,a[0],'text-anchor="middle" font-size="56"')+T(50,92,a[1],'text-anchor="middle" font-size="13" font-weight="800" fill="#14313a"')+T(170,56,c[0],'text-anchor="middle" font-size="56"')+T(170,92,c[1],'text-anchor="middle" font-size="13" font-weight="800" fill="#14313a"');
+   return mkQ('Which holds <b>'+(mo?'more':'less')+'</b> water?',ans,[ans===a[1]?c[1]:a[1],'Both hold the same'],'A '+ans+' holds '+(mo?'more':'less')+' water.',ans,FIG(220,96,b));}
+ if(t===12){const g=rand(2,8);let b=T(36,60,'🫗','text-anchor="middle" font-size="56"')+T(84,50,'=','text-anchor="middle" font-size="30" font-weight="900" fill="#dc2626"');for(let i=0;i<g;i++)b+=T(118+(i%4)*36,30+Math.floor(i/4)*40,'🥛','text-anchor="middle" font-size="28"');
+   return mkQ('The jug fills these glasses. How many glasses of water does the jug hold?',g,[g+1,g-1,g+2].filter(v=>v>0),'Count the glasses: '+g+'.',g,FIG(260,80,b));}
+ if(t===13){const U=[['hand span','✋','the length of a table'],['footsteps','👣','the length of the classroom'],['cubit','💪','the length of a cloth'],['finger span','☝️','the length of a pencil']];const u=pick(U);
+   return mkQ('Which is best to measure <b>'+u[2]+'</b>?',u[0],U.filter(x=>x!==u).map(x=>x[0]),'Use a small unit for small things and a big unit for big things: '+u[0]+'.',u[0],FIG(200,60,U.map((x,i)=>T(25+i*50,34,x[1],'text-anchor="middle" font-size="30"')).join('')));}
+ if(t===14){const idx=[0,1,2,3,4,5].sort(()=>Math.random()-.5).slice(0,3);const L=[];while(L.length<3){const v=rand(3,10);if(!L.includes(v))L.push(v);}const lg=Math.random()<.5;const k=L.indexOf(lg?Math.max(...L):Math.min(...L));const ans=K.COL[idx[k]][1]+' ribbon';let b='<line x1="0" y1="-6" x2="0" y2="84" stroke="#14313a" stroke-width="2" stroke-dasharray="4 3"/>';L.forEach((v,i)=>b+=K.ribbon(0,i*28,v*26,K.COL[idx[i]][0]));
+   return mkQ('Which ribbon is the <b>'+(lg?'longest':'shortest')+'</b>?',ans,idx.filter((_,i)=>i!==k).map(i=>K.COL[i][1]+' ribbon'),'All start from the same line; the '+ans+' is the '+(lg?'longest':'shortest')+'.',ans,FIG(262,82,b));}
+ const a=rand(4,10),c=rand(2,a-1),s=24;let b=M.boxes(0,0,a,0,s)+M.boxes(0,s+18,c,0,s,'#fde68a')+T(a*s+10,s*0.7,'pencil','font-size="13" font-weight="800" fill="#14313a"')+T(c*s+10,s*1.7+18,'eraser','font-size="13" font-weight="800" fill="#14313a"');
+ return mkQ('The pencil is '+a+' blocks long and the eraser is '+c+' blocks long. How many blocks <b>longer</b> is the pencil?',a-c,[a-c+1,a-c-1,a+c].filter(v=>v>0),a+' − '+c+' = '+(a-c)+' blocks.',(a-c),FIG(a*s+60,2*s+18,b));};
+})();
 // ===== Class 7: three concept games per chapter + chapter-wise arrangement with quick navigation =====
 (()=>{const M=window.MM_SIM;if(!M||!M.GAMES||!M.CLASSG)return;const{GEN,CONCEPT,GAMES,CLASSG,CLASSG2,MECH}=M;
  const CH7={'Large Numbers Around Us':1,'Arithmetic Expressions':2,'A Peek Beyond the Point':3,'Expressions using Letter-Numbers':4,'Parallel and Intersecting Lines':5,'Number Play':6,'A Tale of Three Intersecting Lines':7,'Working with Fractions':8,'Geometric Twins':9,'Operations with Integers':10,'Finding Common Ground':11,'Another Peek Beyond the Point':12,'Connecting the Dots':13,'Constructions and Tilings':14,'Finding the Unknown':15};
@@ -3073,6 +3140,7 @@ NEW.push(['s8e',2,[['Area Shapes Balloons','balloon',[1,2,4,5,6]],['Height & Pat
 NEW.push(['t1a',1,[['Bundle & Sticks Balloons','balloon',[1,2,3,13]],['Number Names Catch','catch',[4,5,12,16]],['Before & After Arrows','arrow',[6,7,8,9,10,11,14,15]]]]);
 NEW.push(['t1b',1,[['Tens & Ones Balloons','balloon',[1,2,3,16]],['Number Chart Catch','catch',[4,5,6,7,8,9,10]],['Add & Take Away Arrows','arrow',[11,12,13,14,15]]]]);
 NEW.push(['t1c',1,[['Coins & Notes Balloons','balloon',[1,2,3,4,11]],['Make the Amount Catch','catch',[5,6,7,8,16]],['Shop & Change Arrows','arrow',[10,12,13,15]]]]);
+NEW.push(['t1d',1,[['Long & Tall Balloons','balloon',[1,2,3,4,14]],['Measure It Catch','catch',[5,6,12,13,15]],['Heavy & Holds Arrows','arrow',[7,8,9,10,11,16]]]]);
 NEW.push(['t2a',2,[['Hundreds & Blocks Balloons','balloon',[1,2,3,10,15]],['Place Value Catch','catch',[4,5,8,9,11]],['Compare & Round Arrows','arrow',[6,7,12,13,14]]]]);
 NEW.push(['t2b',2,[['Equal Groups Balloons','balloon',[1,2,7,14,15]],['Times Table Catch','catch',[5,6,13,3,4]],['Multiply Arrows','arrow',[8,9,10,11,12]]]]);
 NEW.push(['t2c',2,[['Sharing Plates Balloons','balloon',[1,2,6,7,12]],['Division Facts Catch','catch',[3,5,8,9,10]],['Repeated Subtraction Arrows','arrow',[4,11,13,14,15]]]]);
@@ -3101,7 +3169,7 @@ NEW.push(['t2f',2,[['3D Shapes Balloons','balloon',[1,2,3,10,11]],['Trace & Coun
   const stop=gl.querySelector('h3.cls-head');const tiles=[...gl.querySelectorAll(':scope>.gtile')].filter(t=>!stop||(t.compareDocumentPosition(stop)&4));
   const G=t=>GAMES[t.dataset.g]||{};const cls=String(G(tiles[0]||{dataset:{}}).cls||'');
   const chs=[];tiles.forEach(t=>{const c=G(t).chapter;if(c&&!/^Review/.test(c)&&!chs.includes(c))chs.push(c);});if(chs.length<2)return;
-  const CHM={'1':{'Numbers (0 – 9)':1,'Addition':2,'Subtraction':3,'Numbers (10 to 20)':4,'Numbers (21 to 100)':5,'Money':6},'2':{'Shall we count':1,'Let us Add · How much left':2,'Play with Numbers':4,'How many Times?':5,'Share it':6,'Let us Measure':7,'Time':8,'Shapes around us':9},'6':CH6,'7':CH7,'8':CH8}[cls]||{};const num=c=>CHM[c]||0;chs.sort((a,b)=>(num(a)||99)-(num(b)||99));
+  const CHM={'1':{'Numbers (0 – 9)':1,'Addition':2,'Subtraction':3,'Numbers (10 to 20)':4,'Numbers (21 to 100)':5,'Money':6,'Let us Measure':7},'2':{'Shall we count':1,'Let us Add · How much left':2,'Play with Numbers':4,'How many Times?':5,'Share it':6,'Let us Measure':7,'Time':8,'Shapes around us':9},'6':CH6,'7':CH7,'8':CH8}[cls]||{};const num=c=>CHM[c]||0;chs.sort((a,b)=>(num(a)||99)-(num(b)||99));
   const rev=tiles.filter(t=>/^Review/.test(G(t).chapter||''));const tabs=chs.map((c,i)=>({c,n:num(c)||i+1,ts:tiles.filter(t=>G(t).chapter===c)}));if(rev.length)tabs.push({c:'Review',n:'★',ts:rev});
   const ref=document.createComment('g');gl.insertBefore(ref,tiles[0]);
   const nav=document.createElement('div');nav.className='chpills';nav.innerHTML=tabs.map((T,i)=>'<button data-j="'+i+'" title="'+T.c.replace(/"/g,'')+'">'+(T.c==='Review'?'★ Review':'Ch '+T.n)+'</button>').join('');gl.insertBefore(nav,ref);
