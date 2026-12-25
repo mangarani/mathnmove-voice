@@ -4063,6 +4063,57 @@ GEN.t4b=function(){let t=(window.__TS?pick(window.__TS):pick([1,2,3,4,5,6,7,8,9,
  if(t===15){const d=rand(4,10),a=rand(1,d-1),ans=fr(d-a,d);return mkQ('<b>'+fr(a,d)+'</b> of a pizza is eaten. What fraction is left?',ans,uniq([fr(a,d),fr(d-a,a),fr(d-a+1,d)],ans),'Whole = '+fr(d,d)+'; '+fr(d,d)+' − '+fr(a,d)+' = '+ans+'.',ans,FIG(120,120,F.pie(60,60,58,d,a,'#94a3b8')));}
  const d=rand(3,8),ans=fr(d,d);return mkQ('How many '+fr(1,d)+' parts make one whole?',d,uniq([d-1,d+1,1,2*d],d),fr(d,d)+' = 1 whole.',d,shp(d,d));};
 })();
+// --- Class 4 Sem 2 · Unit 7 · Data Handling: collecting data, tally and frequency tables, pictographs with a key, bar graphs with a scale, reading most / least / total / difference ---
+(()=>{const{SIMS,sv,T}=window.MM_SIM;if(!SIMS||!window.MM_DH3)return;const H=window.MM_DH3;
+ const cap=s=>T(200,224,s,'text-anchor="middle" font-size="17" font-weight="900" fill="#14313a"');
+ const COL=['#ef4444','#f59e0b','#22c55e','#3b82f6','#a855f7'];
+ // vertical bar graph: data [[label,value]], scale step, max
+ const barG=(x,y,w,h,data,step,mx)=>{let b='';const n=Math.ceil(mx/step);for(let i=0;i<=n;i++){const yy=y+h-i*h/n;b+='<line x1="'+x+'" y1="'+yy+'" x2="'+(x+w)+'" y2="'+yy+'" stroke="#e2e8f0" stroke-width="1"/>'+T(x-6,yy+4,i*step,'text-anchor="end" font-size="11" font-weight="800" fill="#475569"');}
+  b+='<line x1="'+x+'" y1="'+y+'" x2="'+x+'" y2="'+(y+h)+'" stroke="#14313a" stroke-width="2"/><line x1="'+x+'" y1="'+(y+h)+'" x2="'+(x+w)+'" y2="'+(y+h)+'" stroke="#14313a" stroke-width="2"/>';
+  const bw=w/data.length;data.forEach((d,i)=>{const bh=d[1]/(n*step)*h;b+='<rect x="'+(x+i*bw+bw*0.2)+'" y="'+(y+h-bh)+'" width="'+(bw*0.6)+'" height="'+bh+'" fill="'+COL[i%5]+'" stroke="#14313a" stroke-width="1.5"/>'+T(x+i*bw+bw/2,y+h+15,d[0],'text-anchor="middle" font-size="11" font-weight="800" fill="#14313a"');});return b;};
+ window.MM_DH4={barG,COL};
+ const D0=[['Mon',20],['Tue',35],['Wed',15],['Thu',40],['Fri',25]];
+ SIMS.data4={c:[{id:'m',l:'Explore (as in the textbook)',opts:['Bar graph (scale)','Pictograph with a key','Tally → frequency'],v:0},
+  {id:'s',l:'Scale: 1 unit =',min:5,max:10,step:5,v:5,show:V=>V.m===0},{id:'k',l:'Key: 1 picture =',min:2,max:10,v:5,show:V=>V.m===1},{id:'n',l:'Tally count',min:1,max:30,v:17,show:V=>V.m===2}],
+ d:V=>{let b='';
+  if(V.m===0){b+=barG(60,14,320,160,D0,V.s,40)+T(14,100,'Books','font-size="12" font-weight="900" fill="#14313a" transform="rotate(-90 14 100)"');return [sv(400,232,b+cap('Most: Thu (40) · Least: Wed (15)')),'<p>Read a bar with the scale on the left. Here 1 line = '+V.s+' books. Total = 135 books.</p>'];}
+  if(V.m===1){const k=V.k,dt=[['🍎','Ravi',3*k],['🍌','Sita',2*k+Math.floor(k/2)],['🥭','Anu',4*k]];b+=H.pict(20,30,dt,k,'🌸')+T(200,160,'Key: 🌸 = '+k+' flowers','text-anchor="middle" font-size="16" font-weight="900" fill="#7c3aed"');return [sv(400,232,b+cap('Ravi '+dt[0][2]+' · Sita '+dt[1][2]+' · Anu '+dt[2][2])),'<p>Multiply the number of pictures by the key. Half a picture = half the key.</p>'];}
+  b+=H.tally(40,60,V.n,34)+T(300,86,'= '+V.n,'font-size="30" font-weight="900" fill="#dc2626"');return [sv(400,232,b+cap('Each bundle of 5 tally marks = 5')),'<p>Group tally marks in fives (the 5th mark crosses the four). Count the bundles by 5s, then add the rest.</p>'];}};
+})();
+(()=>{const MS=window.MM_SIM;const{GEN,CONCEPT,mkQ,rand,pick,T}=MS;if(!GEN||!GEN.t4c||!window.MM_DH4)return;const G0=GEN.t4c;const H=window.MM_DH3,B=window.MM_DH4;
+ const FIG=(w,h,b)=>'<div class="anglecard" style="background:#fff;text-align:center"><svg viewBox="-6 -10 '+(w+12)+' '+(h+20)+'" style="width:min(100%,'+Math.round((w+12)*1.1)+'px);height:auto">'+b+'</svg></div>';
+ const uniq=(a,ans)=>a.filter((v,i,A)=>A.indexOf(v)===i&&v!==ans&&v!=null&&!/NaN|undefined/.test(String(v))&&!(typeof v==='number'&&v<=0));
+ const SETS=[['Mon','Tue','Wed','Thu','Fri'],['Red','Blue','Green','Pink','White'],['6th','7th','8th','9th','10th'],['Mango','Apple','Guava','Grapes','Banana']];
+ const mkData=(step)=>{const L=pick(SETS),n=rand(4,5),out=[];const used=[];for(let i=0;i<n;i++){let v;do{v=rand(1,8)*step;}while(used.includes(v));used.push(v);out.push([L[i],v]);}return out;};
+ const bar=(d,step)=>FIG(330,200,B.barG(40,8,280,160,d,step,Math.max(...d.map(x=>x[1]))));
+ const SYM=['🌸','⭐','⚽','📘'];
+ const pic=(d,k,s)=>FIG(330,d.length*34+30,H.pict(0,0,d.map(x=>['',x[0],x[1]]),k,s)+T(165,d.length*34+18,'Key: '+s+' = '+k,'text-anchor="middle" font-size="14" font-weight="900" fill="#7c3aed"'));
+CONCEPT.t4c={t:'Data Handling (Unit 7)',te:'దత్తాంశ నిర్వహణ',p:['Collect data and record it with tally marks; group them in fives.','A frequency table shows how many times each item occurs.','A pictograph uses pictures; the key tells what one picture stands for (half a picture = half the key).','A bar graph shows data with bars; the scale tells the value of each line.','From a graph find most, least, total and difference.'],
+ e:['Key 🌸 = 5: four 🌸 = 20','Scale 1 line = 10: a bar at 3 lines = 30','Most − least gives the difference'],
+ steps:['Read the key or scale first.','Find each value.','Compare or add as asked.'],
+ mis:'Counting pictures without using the key: 4 pictures with key 5 is 20, not 4.',sim:'data4'};
+GEN.t4c=function(){let t=(window.__TS?pick(window.__TS):pick([1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16]));
+ if(t===0){let Q,g=0;do{Q=G0();}while(Q.opts.length<3&&g++<20);if(Q.opts.length>=3)return Q;t=1;}
+ if(t<=6){const step=pick([5,10]),d=mkData(step);const mx=d.reduce((a,b)=>b[1]>a[1]?b:a),mn=d.reduce((a,b)=>b[1]<a[1]?b:a),tot=d.reduce((a,b)=>a+b[1],0);const it=pick(d);const F=bar(d,step);
+  if(t===1)return mkQ('Look at the bar graph. Which has the <b>most</b>?',mx[0],d.filter(x=>x!==mx).map(x=>x[0]).slice(0,3),mx[0]+' has the tallest bar ('+mx[1]+').',mx[0],F);
+  if(t===2)return mkQ('Which has the <b>least</b>?',mn[0],d.filter(x=>x!==mn).map(x=>x[0]).slice(0,3),mn[0]+' has the shortest bar ('+mn[1]+').',mn[0],F);
+  if(t===3)return mkQ('What is the value for <b>'+it[0]+'</b>?',it[1],uniq([it[1]+step,it[1]-step,it[1]/step],it[1]),'Each line = '+step+'; the bar reaches '+it[1]+'.',it[1],F);
+  if(t===4){const ans=mx[1]-mn[1];return mkQ('How many more for <b>'+mx[0]+'</b> than <b>'+mn[0]+'</b>?',ans,uniq([mx[1]+mn[1],ans+step,ans-step],ans),mx[1]+' − '+mn[1]+' = '+ans+'.',ans,F);}
+  if(t===5)return mkQ('What is the <b>total</b>?',tot,uniq([tot+step,tot-step,tot+2*step],tot),d.map(x=>x[1]).join(' + ')+' = '+tot+'.',tot,F);
+  return mkQ('What does one line on the scale stand for?',step,uniq([1,step*2,step===5?10:5],step),'The scale goes up by '+step+'.',step,F);}
+ if(t<=11){const k=pick([2,4,5,10]),s=pick(SYM),L=pick(SETS),n=4,d=[];const used=[];for(let i=0;i<n;i++){let v;do{v=rand(1,6)*k+(k%2===0&&Math.random()<.3?k/2:0);}while(used.includes(v));used.push(v);d.push([L[i],v]);}
+  const F=pic(d,k,s),it=pick(d),mx=d.reduce((a,b)=>b[1]>a[1]?b:a),mn=d.reduce((a,b)=>b[1]<a[1]?b:a),tot=d.reduce((a,b)=>a+b[1],0);
+  if(t===7)return mkQ('Key: '+s+' = '+k+'. How many for <b>'+it[0]+'</b>?',it[1],uniq([Math.ceil(it[1]/k),it[1]+k,it[1]-k],it[1]),'Pictures × '+k+' = '+it[1]+'.',it[1],F);
+  if(t===8)return mkQ('Which has the <b>most</b>?',mx[0],d.filter(x=>x!==mx).map(x=>x[0]).slice(0,3),mx[0]+' = '+mx[1]+'.',mx[0],F);
+  if(t===9){const ans=mx[1]-mn[1];return mkQ('Difference between <b>'+mx[0]+'</b> and <b>'+mn[0]+'</b>?',ans,uniq([ans+k,(mx[1]-mn[1])/k,mx[1]+mn[1]],ans),mx[1]+' − '+mn[1]+' = '+ans+'.',ans,F);}
+  if(t===10)return mkQ('What is the <b>total</b>?',tot,uniq([tot+k,tot-k,Math.round(tot/k)],tot),d.map(x=>x[1]).join(' + ')+' = '+tot+'.',tot,F);
+  const v=rand(2,6)*k;const ans=v/k;return mkQ('Key: '+s+' = '+k+'. How many pictures show <b>'+v+'</b>?',ans,uniq([v,ans+1,ans-1,k],ans).filter(x=>x>0),v+' ÷ '+k+' = '+ans+' pictures.',ans,FIG(200,40,T(100,28,s+' = '+k,'text-anchor="middle" font-size="24" font-weight="900" fill="#7c3aed"')));}
+ if(t===12){const n=rand(7,28);return mkQ('How many do these tally marks show?',n,uniq([n+1,n-1,n+5,Math.floor(n/5)],n),Math.floor(n/5)+' bundles of 5 + '+n%5+' = '+n+'.',n,FIG(Math.ceil(n/5)*38+40,40,H.tally(4,4,n,30)));}
+ if(t===13){const n=rand(6,23),L=['Tally for '+n,'Bundles: '+Math.floor(n/5)];return mkQ('To show <b>'+n+'</b> with tally marks, how many full bundles of 5?',Math.floor(n/5),uniq([n%5,Math.floor(n/5)+1,n],Math.floor(n/5)),n+' = '+Math.floor(n/5)+' × 5 + '+n%5+'.',Math.floor(n/5),FIG(260,40,T(130,28,n+' = ? bundles + extra','text-anchor="middle" font-size="20" font-weight="900" fill="#1e3a8a"')));}
+ if(t===14){const L=pick(SETS),d=L.slice(0,4).map(x=>[x,rand(3,20)]);const it=pick(d);return mkQ('From the table, how many for <b>'+it[0]+'</b>?',it[1],uniq(d.map(x=>x[1]).concat([it[1]+1]),it[1]),'Read the row for '+it[0]+'.',it[1],FIG(240,4*28+28,H.table(0,0,d.map(x=>['',x[0],x[1]]),['Item','Number'])));}
+ if(t===15){const k=pick([2,4,10]);return mkQ('Key: one picture = '+k+'. What does <b>half</b> a picture show?',k/2,uniq([k,k*2,1],k/2),'Half of '+k+' = '+k/2+'.',k/2,FIG(200,40,T(100,28,'½ picture = ?','text-anchor="middle" font-size="22" font-weight="900" fill="#7c3aed"')));}
+ const step=10,d=mkData(step);const a=pick(d);let b2;do{b2=pick(d);}while(b2===a);const ans=a[1]+b2[1];return mkQ('Together, how many for <b>'+a[0]+'</b> and <b>'+b2[0]+'</b>?',ans,uniq([Math.abs(a[1]-b2[1]),ans+10,ans-10],ans),a[1]+' + '+b2[1]+' = '+ans+'.',ans,bar(d,step));};
+})();
 // ===== Class 7: three concept games per chapter + chapter-wise arrangement with quick navigation =====
 (()=>{const M=window.MM_SIM;if(!M||!M.GAMES||!M.CLASSG)return;const{GEN,CONCEPT,GAMES,CLASSG,CLASSG2,MECH}=M;
  const CH7={'Large Numbers Around Us':1,'Arithmetic Expressions':2,'A Peek Beyond the Point':3,'Expressions using Letter-Numbers':4,'Parallel and Intersecting Lines':5,'Number Play':6,'A Tale of Three Intersecting Lines':7,'Working with Fractions':8,'Geometric Twins':9,'Operations with Integers':10,'Finding Common Ground':11,'Another Peek Beyond the Point':12,'Connecting the Dots':13,'Constructions and Tilings':14,'Finding the Unknown':15};
@@ -4122,6 +4173,7 @@ NEW.push(['c4d',1,[['Column Subtraction Balloons','balloon',[1,2,3,4,13]],['Miss
 NEW.push(['c4b',1,[['Long Multiplication Balloons','balloon',[1,2,3,4,14]],['Partial Products Catch','catch',[6,7,8,12,15]],['Tens & Estimate Arrows','arrow',[5,9,10,11,13,16]]]]);
 NEW.push(['t4a',2,[['Long Division Balloons','balloon',[1,2,3,4,16]],['Quotient & Remainder Catch','catch',[5,6,7,9,14,15]],['Check & Estimate Arrows','arrow',[8,10,11,12,13]]]]);
 NEW.push(['t4b',2,[['Fraction Pizza Balloons','balloon',[1,2,3,13,15,16]],['Compare & Order Catch','catch',[4,5,6,7,14]],['Add, Subtract & Equal Arrows','arrow',[8,9,10,11,12]]]]);
+NEW.push(['t4c',2,[['Bar Graph Balloons','balloon',[1,2,3,4,5,6,16]],['Pictograph Key Catch','catch',[7,8,9,10,11,15]],['Tally & Table Arrows','arrow',[12,13,14]]]]);
 NEW.push(['t2a',2,[['Hundreds & Blocks Balloons','balloon',[1,2,3,10,15]],['Place Value Catch','catch',[4,5,8,9,11]],['Compare & Round Arrows','arrow',[6,7,12,13,14]]]]);
 NEW.push(['t2b',2,[['Equal Groups Balloons','balloon',[1,2,7,14,15]],['Times Table Catch','catch',[5,6,13,3,4]],['Multiply Arrows','arrow',[8,9,10,11,12]]]]);
 NEW.push(['t2c',2,[['Sharing Plates Balloons','balloon',[1,2,6,7,12]],['Division Facts Catch','catch',[3,5,8,9,10]],['Repeated Subtraction Arrows','arrow',[4,11,13,14,15]]]]);
